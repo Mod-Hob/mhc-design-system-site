@@ -10,7 +10,7 @@ export class PWTextField extends LitElement {
         theme: { type: String, reflect: true }, required: { type: Boolean, reflect: true },
         disabled: { type: Boolean, reflect: true }, readonly: { type: Boolean, reflect: true },
         invalid: { type: Boolean, reflect: true }, error: { type: String },
-        helper: { type: String }, info: { type: String }, autocomplete: { type: String },
+        helper: { type: String }, success: { type: String }, variant: { type: String, reflect: true }, info: { type: String }, autocomplete: { type: String },
         minlength: { type: Number }, maxlength: { type: Number }, pattern: { type: String },
         min: { type: String }, max: { type: String }, step: { type: String },
         options: { type: Array }, prefixIcon: { type: String, attribute: "prefix-icon" },
@@ -23,7 +23,7 @@ export class PWTextField extends LitElement {
         this.type = "text"; this.name = ""; this.value = ""; this.label = "";
         this.placeholder = ""; this.theme = "light"; this.required = false;
         this.disabled = false; this.readonly = false; this.invalid = false;
-        this.error = ""; this.helper = ""; this.info = ""; this.autocomplete = "";
+        this.error = ""; this.helper = ""; this.success = ""; this.variant = "default"; this.info = ""; this.autocomplete = "";
         this.minlength = null; this.maxlength = null; this.pattern = "";
         this.min = ""; this.max = ""; this.step = ""; this.options = [];
         this.prefixIcon = ""; this.suffixIcon = ""; this.currency = "$";
@@ -77,7 +77,7 @@ export class PWTextField extends LitElement {
     icon(path) { return path ? html`<img class="control__image" src=${new URL("../../../images/icons/" + path.replace(/^\/+/, ""), import.meta.url).href} alt="" aria-hidden="true">` : nothing; }
     renderControl() {
         const invalid = this.invalid || (this._showError && !this.validity.valid);
-        const describedBy = [this.helper ? "helper" : "", invalid ? "error" : ""].filter(Boolean).join(" ");
+        const describedBy = [this.helper ? "helper" : "", invalid ? "error" : this.success ? "success" : ""].filter(Boolean).join(" ");
         const type = this.type === "currency" ? "number" : this.type === "password" && this._revealed ? "text" : this.type;
         if (this.type === "select") return html`<select id="field" aria-label=${this.label || this.getAttribute("aria-label") || this.name || "Select"} aria-describedby=${describedBy || nothing} aria-invalid=${String(invalid)} ?required=${this.required} ?disabled=${this.isDisabled || this.readonly} @input=${this.onInput} @change=${this.onChange}>
             ${this.placeholder ? html`<option value="" .selected=${this.value === ""}>${this.placeholder}</option>` : nothing}
@@ -101,7 +101,7 @@ export class PWTextField extends LitElement {
             ${this.type === "password" ? html`<button type="button" class="control__toggle" ?disabled=${this.isDisabled} aria-label=${this._revealed ? "Hide password" : "Show password"} aria-pressed=${String(this._revealed)} @click=${() => this._revealed = !this._revealed}>${this.icon(this._revealed ? "status/VisibilityOff.svg" : "status/Visibility.svg")}</button>` : nothing}
           </div>
           ${this.helper ? html`<div id="helper" class="control__helper">${this.helper}</div>` : nothing}
-          ${invalid ? html`<div id="error" class="control__error" aria-live="polite">${this.error || this.validationMessage || "Please check this field."}</div>` : nothing}`;
+          ${invalid ? html`<div id="error" class="control__error" aria-live="polite">${this.error || this.validationMessage || "Please check this field."}</div>` : this.success ? html`<div id="success" class="control__success" role="status">${this.success}</div>` : nothing}`;
     }
 }
 customElements.define("pw-text-field", PWTextField);

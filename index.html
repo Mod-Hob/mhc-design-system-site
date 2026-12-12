@@ -74,6 +74,7 @@
     .atom-inline { display:inline-flex;align-items:center;gap:var(--space-2); }
     .slot-example { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,24rem);border:var(--border-width-default) solid var(--color-secondary); }
     .atom-list { list-style:none;display:grid;gap:var(--space-4);margin:0;padding:0; }
+    .molecule-tip-demo { padding: 3rem 1rem; min-height: 9rem; }
     /* Theme overrides follow all showcase layout and surface rules. */
     .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
     .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }
@@ -116,6 +117,22 @@
   <script type="module" src="./components/atoms/tab-item/tab-item.js"></script>
   <script type="module" src="./components/atoms/setting-menu-row/setting-menu-row.js"></script>
   <script type="module" src="./components/atoms/slider-dots/slider-dots.js"></script>
+  <script type="module" src="./components/molecules/input/input.js"></script>
+  <script type="module" src="./components/molecules/radio-card/radio-card.js"></script>
+  <script type="module" src="./components/molecules/view-options/view-options.js"></script>
+  <script type="module" src="./components/molecules/tooltip/tooltip.js"></script>
+  <script type="module" src="./components/molecules/slider-arrow/slider-arrow.js"></script>
+  <script type="module" src="./components/molecules/copy-block/copy-block.js"></script>
+  <script type="module" src="./components/molecules/article-preview-card/article-preview-card.js"></script>
+  <script type="module" src="./components/molecules/mailing-list/mailing-list.js"></script>
+  <script type="module" src="./components/molecules/report-feedback/report-feedback.js"></script>
+  <script type="module" src="./components/molecules/success-banner/success-banner.js"></script>
+  <script type="module" src="./components/molecules/tags/tags.js"></script>
+  <script type="module" src="./components/molecules/setting-menu/setting-menu.js"></script>
+  <script type="module" src="./components/molecules/timezone-selector/timezone-selector.js"></script>
+  <script type="module" src="./components/molecules/event-date-header/event-date-header.js"></script>
+  <script type="module" src="./components/molecules/event-pill/event-pill.js"></script>
+  <script type="module" src="./components/molecules/cta-button-group/cta-button-group.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -181,6 +198,22 @@
         <a class="nav-category" href="#molecules">Molecules</a>
         <ul>
           <li><a href="#countdown-timer">Countdown timer</a></li>
+          <li><a href="#molecule-input">Input (labelled field)</a></li>
+          <li><a href="#molecule-radio-card">Radio cards</a></li>
+          <li><a href="#molecule-view-options">View options</a></li>
+          <li><a href="#molecule-tooltip">Tooltips</a></li>
+          <li><a href="#molecule-slider-arrow">Slider arrows</a></li>
+          <li><a href="#molecule-copy-block">Copy blocks</a></li>
+          <li><a href="#molecule-article-preview-card">Article preview cards</a></li>
+          <li><a href="#molecule-mailing-list">Mailing list</a></li>
+          <li><a href="#molecule-report-feedback">Report feedback</a></li>
+          <li><a href="#molecule-success-banner">Success banners</a></li>
+          <li><a href="#molecule-tags">Game information tags</a></li>
+          <li><a href="#molecule-setting-menu">Settings menus</a></li>
+          <li><a href="#molecule-timezone-selector">Timezone selectors</a></li>
+          <li><a href="#molecule-event-date-header">Event date headers</a></li>
+          <li><a href="#molecule-event-pill">Event pills</a></li>
+          <li><a href="#molecule-cta-button-group">CTA button groups</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -1343,6 +1376,120 @@
           <pw-countdown target-date="2027-01-01T00:00:00-05:00" theme="dark"></pw-countdown>
         </div>
       </section>
+      <section id="molecule-input" aria-labelledby="molecule-input-title"><h3 id="molecule-input-title">Input (labelled field)</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-input label="Label" placeholder="Default"></pw-input>
+<pw-input label="Label" helper="Helper message"></pw-input>
+<pw-input label="Label" invalid error="Error message"></pw-input>
+<pw-input label="Label" value="Valid value" success="Success message"></pw-input>
+<pw-input label="Label" disabled></pw-input></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-input theme="dark" label="Label" placeholder="Default"></pw-input>
+<pw-input theme="dark" label="Label" helper="Helper message"></pw-input>
+<pw-input theme="dark" label="Label" invalid error="Error message"></pw-input>
+<pw-input theme="dark" label="Label" value="Valid value" success="Success message"></pw-input>
+<pw-input theme="dark" label="Label" disabled></pw-input></div></div>
+      </section>
+      <section id="molecule-radio-card" aria-labelledby="molecule-radio-card-title"><h3 id="molecule-radio-card-title">Radio cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-radio-card name="demo-radio-light" value="standard" label="Standard" description="A standard plan." checked></pw-radio-card>
+<pw-radio-card name="demo-radio-light" value="pro" label="Pro" description="A different plan."></pw-radio-card>
+<pw-radio-card label="Disabled" description="Unavailable option" disabled></pw-radio-card></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-radio-card theme="dark" tone="alternate" name="demo-radio-dark" value="standard" label="Standard" description="A standard plan." checked></pw-radio-card>
+<pw-radio-card theme="dark" tone="alternate" name="demo-radio-dark" value="pro" label="Pro" description="A different plan."></pw-radio-card>
+<pw-radio-card theme="dark" tone="alternate" label="Disabled" description="Unavailable option" disabled></pw-radio-card></div></div>
+      </section>
+      <section id="molecule-view-options" aria-labelledby="molecule-view-options-title"><h3 id="molecule-view-options-title">View options</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-view-options></pw-view-options>
+<pw-view-options value="row"></pw-view-options>
+<pw-view-options disabled></pw-view-options></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-view-options theme="dark"></pw-view-options>
+<pw-view-options theme="dark" value="row"></pw-view-options>
+<pw-view-options theme="dark" disabled></pw-view-options></div></div>
+      </section>
+      <section id="molecule-tooltip" aria-labelledby="molecule-tooltip-title"><h3 id="molecule-tooltip-title">Tooltips</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="molecule-tip-demo"><div class="samples"><pw-tooltip text="More information about this option." placement="top"></pw-tooltip>
+<pw-tooltip text="Details appear below." placement="bottom"></pw-tooltip>
+<pw-tooltip variant="rich" placement="right" heading="Tooltip title" text="More information about this feature." tone="alternate"></pw-tooltip></div></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="molecule-tip-demo"><div class="samples"><pw-tooltip theme="dark" text="More information about this option." placement="top"></pw-tooltip>
+<pw-tooltip theme="dark" text="Details appear below." placement="bottom"></pw-tooltip>
+<pw-tooltip theme="dark" variant="rich" placement="right" heading="Tooltip title" text="More information about this feature." tone="alternate"></pw-tooltip></div></div></div>
+      </section>
+      <section id="molecule-slider-arrow" aria-labelledby="molecule-slider-arrow-title"><h3 id="molecule-slider-arrow-title">Slider arrows</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-slider-arrow size="small" direction="previous"></pw-slider-arrow>
+<pw-slider-arrow size="small" direction="next"></pw-slider-arrow>
+<pw-slider-arrow size="large" direction="previous"></pw-slider-arrow>
+<pw-slider-arrow size="large" direction="next"></pw-slider-arrow>
+<pw-slider-arrow disabled direction="next"></pw-slider-arrow></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-slider-arrow theme="dark" size="small" direction="previous"></pw-slider-arrow>
+<pw-slider-arrow theme="dark" size="small" direction="next"></pw-slider-arrow>
+<pw-slider-arrow theme="dark" size="large" direction="previous"></pw-slider-arrow>
+<pw-slider-arrow theme="dark" size="large" direction="next"></pw-slider-arrow>
+<pw-slider-arrow theme="dark" disabled direction="next"></pw-slider-arrow></div></div>
+      </section>
+      <section id="molecule-copy-block" aria-labelledby="molecule-copy-block-title"><h3 id="molecule-copy-block-title">Copy blocks</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-copy-block heading="h2" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h3" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h4" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h5" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h2-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h3-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h4-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block heading="h5-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-copy-block theme="dark" heading="h2" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h3" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h4" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h5" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h2-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h3-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h4-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block>
+<pw-copy-block theme="dark" heading="h5-mobile" title="Header" align="center">A reusable heading and supporting paragraph.</pw-copy-block></div></div>
+      </section>
+      <section id="molecule-article-preview-card" aria-labelledby="molecule-article-preview-card-title"><h3 id="molecule-article-preview-card-title">Article preview cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-article-preview-card title="Story title" pattern="Plot Pattern" duration="15 min" byline="Date · Byline" src="./images/logos/logo-wordmark-light-large.svg" alt="Sample artwork">A brief introduction to the story and its plot pattern.</pw-article-preview-card></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-article-preview-card theme="dark" title="Story title" pattern="Plot Pattern" duration="15 min" byline="Date · Byline" src="./images/logos/logo-wordmark-light-large.svg" alt="Sample artwork">A brief introduction to the story and its plot pattern.</pw-article-preview-card></div>
+      </section>
+      <section id="molecule-mailing-list" aria-labelledby="molecule-mailing-list-title"><h3 id="molecule-mailing-list-title">Mailing list</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-mailing-list></pw-mailing-list>
+<pw-mailing-list state="signed-up"></pw-mailing-list>
+<pw-mailing-list state="error" message="Example error: please try again."></pw-mailing-list>
+<pw-mailing-list state="submitting"></pw-mailing-list></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-mailing-list theme="dark"></pw-mailing-list>
+<pw-mailing-list theme="dark" state="signed-up"></pw-mailing-list>
+<pw-mailing-list theme="dark" state="error" message="Example error: please try again."></pw-mailing-list>
+<pw-mailing-list theme="dark" state="submitting"></pw-mailing-list></div></div>
+      </section>
+      <section id="molecule-report-feedback" aria-labelledby="molecule-report-feedback-title"><h3 id="molecule-report-feedback-title">Report feedback</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-report-feedback></pw-report-feedback>
+<pw-report-feedback size="mobile"></pw-report-feedback></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-report-feedback theme="dark"></pw-report-feedback>
+<pw-report-feedback theme="dark" size="mobile"></pw-report-feedback></div></div>
+      </section>
+      <section id="molecule-success-banner" aria-labelledby="molecule-success-banner-title"><h3 id="molecule-success-banner-title">Success banners</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-success-banner title="Well Done, BigWeaver!">Your story <strong>“A Manual for a Soul”</strong> has been successfully saved to your dashboard.</pw-success-banner></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-success-banner theme="dark" title="Well Done, BigWeaver!">Your story <strong>“A Manual for a Soul”</strong> has been successfully saved to your dashboard.</pw-success-banner></div>
+      </section>
+      <section id="molecule-tags" aria-labelledby="molecule-tags-title"><h3 id="molecule-tags-title">Game information tags</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-tags></pw-tags></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-tags theme="dark"></pw-tags></div>
+      </section>
+      <section id="molecule-setting-menu" aria-labelledby="molecule-setting-menu-title"><h3 id="molecule-setting-menu-title">Settings menus</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-setting-menu value="privacy"></pw-setting-menu></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-setting-menu theme="dark" value="privacy"></pw-setting-menu></div>
+      </section>
+      <section id="molecule-timezone-selector" aria-labelledby="molecule-timezone-selector-title"><h3 id="molecule-timezone-selector-title">Timezone selectors</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-timezone-selector value="America/New_York" date="2026-08-04T23:00:00Z"></pw-timezone-selector></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-timezone-selector theme="dark" value="America/New_York" date="2026-08-04T23:00:00Z"></pw-timezone-selector></div>
+      </section>
+      <section id="molecule-event-date-header" aria-labelledby="molecule-event-date-header-title"><h3 id="molecule-event-date-header-title">Event date headers</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-event-date-header start="2026-08-04T23:00:00Z" end="2026-08-05T01:00:00Z" timezone="America/New_York"></pw-event-date-header></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-event-date-header theme="dark" start="2026-08-04T23:00:00Z" end="2026-08-05T01:00:00Z" timezone="America/New_York"></pw-event-date-header></div>
+      </section>
+      <section id="molecule-event-pill" aria-labelledby="molecule-event-pill-title"><h3 id="molecule-event-pill-title">Event pills</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-event-pill host-name="Matt Gardner" start="7:00 pm" end="9:00 pm"></pw-event-pill></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-event-pill theme="dark" host-name="Matt Gardner" start="7:00 pm" end="9:00 pm"></pw-event-pill></div>
+      </section>
+      <section id="molecule-cta-button-group" aria-labelledby="molecule-cta-button-group-title"><h3 id="molecule-cta-button-group-title">CTA button groups</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-cta-button-group></pw-cta-button-group></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-cta-button-group theme="dark"></pw-cta-button-group></div>
+      </section>
     </section>
     <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
       <h2 id="implementation-examples-title">Implementation examples</h2>
@@ -1388,6 +1535,9 @@
         if (row.localName !== "pw-setting-menu-row") return;
         for (const item of group.querySelectorAll("pw-setting-menu-row")) item.active = item === row;
       });
+    }
+    for (const mailing of document.querySelectorAll("pw-mailing-list")) {
+      mailing.addEventListener("subscribe", () => { mailing.message = "Demo only: no subscription has been submitted."; });
     }
     form.addEventListener("submit", event => {
       event.preventDefault();
