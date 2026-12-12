@@ -107,6 +107,15 @@
   <script type="module" src="./components/atoms/success-icon/success-icon.js"></script>
   <script type="module" src="./components/atoms/time-slot-cell/time-slot-cell.js"></script>
   <script type="module" src="./components/atoms/list-item/list-item.js"></script>
+  <script type="module" src="./components/atoms/toggle/toggle.js"></script>
+  <script type="module" src="./components/atoms/range-input/range-input.js"></script>
+  <script type="module" src="./components/atoms/color-picker/color-picker.js"></script>
+  <script type="module" src="./components/atoms/date-picker/date-picker.js"></script>
+  <script type="module" src="./components/atoms/language-selector/language-selector.js"></script>
+  <script type="module" src="./components/atoms/filter-chip/filter-chip.js"></script>
+  <script type="module" src="./components/atoms/tab-item/tab-item.js"></script>
+  <script type="module" src="./components/atoms/setting-menu-row/setting-menu-row.js"></script>
+  <script type="module" src="./components/atoms/slider-dots/slider-dots.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -157,6 +166,15 @@
           <li><a href="#success-icon-examples">Success icons</a></li>
           <li><a href="#time-slot-cell-examples">Time slot cells</a></li>
           <li><a href="#list-item-examples">Benefit list items</a></li>
+          <li><a href="#toggle-examples">Toggles</a></li>
+          <li><a href="#range-input-examples">Range inputs</a></li>
+          <li><a href="#color-picker-examples">Colour pickers</a></li>
+          <li><a href="#date-picker-examples">Date pickers</a></li>
+          <li><a href="#language-selector-examples">Language selectors</a></li>
+          <li><a href="#filter-chip-examples">Filter chips</a></li>
+          <li><a href="#tab-item-examples">Tab items</a></li>
+          <li><a href="#setting-menu-row-examples">Settings menu rows</a></li>
+          <li><a href="#slider-dots-examples">Slider dots</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -182,6 +200,11 @@
         <div class="foundation-panel">
           <h4>Primitive colours</h4>
           <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-700)" aria-hidden="true"></div><code>--color-secondary-700</code><span class="token-value">#993854</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-filter-border)" aria-hidden="true"></div><code>--color-filter-border</code><span class="token-value">rgb(56 46 7 / 13.33%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-slider-dot)" aria-hidden="true"></div><code>--color-slider-dot</code><span class="token-value">rgb(56 46 7 / 20%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-slider-dot-dark)" aria-hidden="true"></div><code>--color-slider-dot-dark</code><span class="token-value">rgb(237 234 223 / 40%)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-menu-hover)" aria-hidden="true"></div><code>--color-menu-hover</code><span class="token-value">rgb(242 193 133 / 15%)</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-success)" aria-hidden="true"></div><code>--color-status-success</code><span class="token-value">#729a3f</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-unread)" aria-hidden="true"></div><code>--color-status-unread</code><span class="token-value">#ae360e</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-quote-ink)" aria-hidden="true"></div><code>--color-quote-ink</code><span class="token-value">#3b121d</span></div>
@@ -1173,6 +1196,139 @@
           <ul class="atom-list"><li><pw-list-item theme="dark">Create your own story</pw-list-item></li><li><pw-list-item theme="dark">Explore different plot patterns</pw-list-item></li></ul>
         </div>
       </section>
+      <section id="toggle-examples" aria-labelledby="toggle-examples-title">
+        <h3 id="toggle-examples-title">Toggles</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-toggle label="Notifications"></pw-toggle>
+            <pw-toggle label="Notifications" checked></pw-toggle>
+            <pw-toggle label="Disabled" disabled></pw-toggle>
+            <pw-toggle label="Disabled on" checked disabled></pw-toggle></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-toggle theme="dark" label="Notifications"></pw-toggle>
+            <pw-toggle theme="dark" label="Notifications" checked></pw-toggle>
+            <pw-toggle theme="dark" label="Disabled" disabled></pw-toggle>
+            <pw-toggle theme="dark" label="Disabled on" checked disabled></pw-toggle></div>
+        </div>
+      </section>
+      <section id="range-input-examples" aria-labelledby="range-input-examples-title">
+        <h3 id="range-input-examples-title">Range inputs</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-range-input aria-label="Volume" value="50"></pw-range-input>
+            <pw-range-input aria-label="Custom range" min="10" max="70" step="5" value="35"></pw-range-input>
+            <pw-range-input aria-label="Disabled value" value="75" disabled></pw-range-input></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-range-input theme="dark" aria-label="Volume" value="50"></pw-range-input>
+            <pw-range-input theme="dark" aria-label="Custom range" min="10" max="70" step="5" value="35"></pw-range-input>
+            <pw-range-input theme="dark" aria-label="Disabled value" value="75" disabled></pw-range-input></div>
+        </div>
+      </section>
+      <section id="color-picker-examples" aria-labelledby="color-picker-examples-title">
+        <h3 id="color-picker-examples-title">Colour pickers</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-color-picker value="#993854"></pw-color-picker>
+            <pw-color-picker value="#e5b80b"></pw-color-picker>
+            <pw-color-picker value="#aa556a" disabled></pw-color-picker></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-color-picker theme="dark" value="#993854"></pw-color-picker>
+            <pw-color-picker theme="dark" value="#e5b80b"></pw-color-picker>
+            <pw-color-picker theme="dark" value="#aa556a" disabled></pw-color-picker></div>
+        </div>
+      </section>
+      <section id="date-picker-examples" aria-labelledby="date-picker-examples-title">
+        <h3 id="date-picker-examples-title">Date pickers</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-date-picker aria-label="Select date"></pw-date-picker>
+            <pw-date-picker value="2027-01-04" aria-label="Selected date"></pw-date-picker>
+            <pw-date-picker value="2027-01-04" disabled aria-label="Disabled date"></pw-date-picker></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-date-picker theme="dark" aria-label="Select date"></pw-date-picker>
+            <pw-date-picker theme="dark" value="2027-01-04" aria-label="Selected date"></pw-date-picker>
+            <pw-date-picker theme="dark" value="2027-01-04" disabled aria-label="Disabled date"></pw-date-picker></div>
+        </div>
+      </section>
+      <section id="language-selector-examples" aria-labelledby="language-selector-examples-title">
+        <h3 id="language-selector-examples-title">Language selectors</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-language-selector value="en"></pw-language-selector>
+            <pw-language-selector value="fr"></pw-language-selector>
+            <pw-language-selector value="de" disabled></pw-language-selector></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-language-selector theme="dark" value="en"></pw-language-selector>
+            <pw-language-selector theme="dark" value="fr"></pw-language-selector>
+            <pw-language-selector theme="dark" value="de" disabled></pw-language-selector></div>
+        </div>
+      </section>
+      <section id="filter-chip-examples" aria-labelledby="filter-chip-examples-title">
+        <h3 id="filter-chip-examples-title">Filter chips</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-filter-chip value="one" selected>Category one</pw-filter-chip>
+            <pw-filter-chip value="two">Category two</pw-filter-chip>
+            <pw-filter-chip disabled>Disabled</pw-filter-chip></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-filter-chip theme="dark" value="one" selected>Category one</pw-filter-chip>
+            <pw-filter-chip theme="dark" value="two">Category two</pw-filter-chip>
+            <pw-filter-chip theme="dark" disabled>Disabled</pw-filter-chip></div>
+        </div>
+      </section>
+      <section id="tab-item-examples" aria-labelledby="tab-item-examples-title">
+        <h3 id="tab-item-examples-title">Tab items</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples tab-demo" role="group" aria-label="Example views"><pw-tab-item value="one" selected>Tab one</pw-tab-item><pw-tab-item value="two">Tab two</pw-tab-item><pw-tab-item disabled value="three">Disabled</pw-tab-item></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples tab-demo" role="group" aria-label="Example views"><pw-tab-item theme="dark" value="one" selected>Tab one</pw-tab-item><pw-tab-item theme="dark" value="two">Tab two</pw-tab-item><pw-tab-item theme="dark" disabled value="three">Disabled</pw-tab-item></div>
+        </div>
+      </section>
+      <section id="setting-menu-row-examples" aria-labelledby="setting-menu-row-examples-title">
+        <h3 id="setting-menu-row-examples-title">Settings menu rows</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples settings-row-demo" role="group" aria-label="Settings options"><pw-setting-menu-row icon="setting/Settings.svg">Settings</pw-setting-menu-row>
+            <pw-setting-menu-row icon="setting/Security.svg" active>Security</pw-setting-menu-row>
+            <pw-setting-menu-row icon="communication/Notifications.svg" disabled>Notifications</pw-setting-menu-row></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples settings-row-demo" role="group" aria-label="Settings options"><pw-setting-menu-row theme="dark" icon="setting/Settings.svg">Settings</pw-setting-menu-row>
+            <pw-setting-menu-row theme="dark" icon="setting/Security.svg" active>Security</pw-setting-menu-row>
+            <pw-setting-menu-row theme="dark" icon="communication/Notifications.svg" disabled>Notifications</pw-setting-menu-row></div>
+        </div>
+      </section>
+      <section id="slider-dots-examples" aria-labelledby="slider-dots-examples-title">
+        <h3 id="slider-dots-examples-title">Slider dots</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-slider-dots count="9" current="1"></pw-slider-dots>
+            <pw-slider-dots count="9" current="5"></pw-slider-dots>
+            <pw-slider-dots count="9" current="3" interactive></pw-slider-dots></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-slider-dots theme="dark" count="9" current="1"></pw-slider-dots>
+            <pw-slider-dots theme="dark" count="9" current="5"></pw-slider-dots>
+            <pw-slider-dots theme="dark" count="9" current="3" interactive></pw-slider-dots></div>
+        </div>
+      </section>
     </section>
     <section class="showcase-category" id="molecules" aria-labelledby="molecules-title">
       <h2 id="molecules-title">Molecules</h2>
@@ -1195,6 +1351,13 @@
           <pw-text-field name="email" type="email" label="Email" required autocomplete="email" placeholder="name@example.com"></pw-text-field>
           <pw-text-field name="password" type="password" label="Password" required minlength="8" autocomplete="new-password" helper="At least 8 characters"></pw-text-field>
           <pw-checkbox name="updates" value="yes" label="Send me updates"></pw-checkbox>
+          <pw-toggle name="notifications" value="yes" label="Notifications" checked></pw-toggle>
+          <pw-range-input name="volume" label="Volume" min="0" max="100" value="50"></pw-range-input>
+          <div class="samples">
+            <pw-color-picker name="colour" value="#993854" aria-label="Story colour"></pw-color-picker>
+            <pw-date-picker name="eventDate" aria-label="Event date" value="2027-01-04"></pw-date-picker>
+            <pw-language-selector name="language" value="en"></pw-language-selector>
+          </div>
           <fieldset class="choice-demo">
             <legend>Plan (required)</legend>
             <pw-radio name="plan" value="starter" label="Starter" required></pw-radio>
@@ -1211,9 +1374,26 @@
     // Demonstrate form events without sending any entered values to a server.
     const form = document.getElementById("demo-form");
     const result = document.getElementById("result");
+    // TabItem is a standalone pressed-state atom; the demo supplies single-selection group behavior.
+    for (const group of document.querySelectorAll(".tab-demo")) {
+      group.addEventListener("change", event => {
+        const tab = event.target;
+        if (tab.localName !== "pw-tab-item") return;
+        for (const item of group.querySelectorAll("pw-tab-item")) item.selected = item === tab;
+      });
+    }
+    for (const group of document.querySelectorAll(".settings-row-demo")) {
+      group.addEventListener("select", event => {
+        const row = event.target;
+        if (row.localName !== "pw-setting-menu-row") return;
+        for (const item of group.querySelectorAll("pw-setting-menu-row")) item.active = item === row;
+      });
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
-      result.textContent = "Valid form submitted locally.";
+      const data = new FormData(form);
+      result.textContent = "Valid form submitted locally. Interactive fields: " +
+        ["notifications", "volume", "colour", "eventDate", "language"].map(name => name + ": " + (data.get(name) ?? "(not selected)")).join("; ");
     });
     form.addEventListener("reset", () => { result.textContent = "Form reset."; });
   </script>

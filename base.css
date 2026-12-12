@@ -240,6 +240,25 @@
   --stroke-spinner-large: 5px;
   --shadow-quote-glow: 0 0 12px var(--color-white), 0 0 25px var(--color-white);
 
+  /* Interactive atom tokens */
+  --color-secondary-700: #993854;
+  --color-filter-border: rgb(56 46 7 / 13.33%);
+  --color-slider-dot: rgb(56 46 7 / 20%);
+  --color-slider-dot-dark: rgb(237 234 223 / 40%);
+  --color-menu-hover: rgb(242 193 133 / 15%);
+  --shadow-range-active: 0 0 8px 2px rgb(153 56 84 / 30%);
+  --size-control-44: 2.75rem;
+  --size-date-picker-width: 10rem;
+  --size-date-picker-height: 2.5625rem;
+  --size-range-width: 15rem;
+  --size-filter-min: 7.5rem;
+  --size-menu-row-width: 10.375rem;
+  --size-tab-min: 6.3125rem;
+  --size-tab-height: 2.1875rem;
+  --space-slider-dot-gap: 0.5625rem;
+  --opacity-picker-disabled: 0.5;
+  --duration-toggle: 150ms;
+
   /* Effects */
   --shadow-none: none;
   --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 5%);

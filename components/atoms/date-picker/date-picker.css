@@ -1,0 +1,8 @@
+pw-date-picker {display:inline-block;max-width:100%;}
+pw-date-picker .pw-date-picker {display:inline-flex;align-items:center;gap:var(--space-2);width:max-content;min-width:var(--size-date-picker-width);max-width:100%;min-height:var(--size-date-picker-height);padding:0 var(--space-3);border:var(--border-width-default) solid var(--color-accent);border-radius:var(--radius-full);background:var(--color-surface-page);color:var(--color-text-primary);}
+pw-date-picker .pw-date-picker pw-icon {flex:none;}
+pw-date-picker input {min-width:0;width:8.5rem;max-width:100%;padding:0;border:0;background:transparent;color:inherit;font:var(--font-weight-medium) var(--text-small)/var(--line-height-small) var(--font-family-barlow);color-scheme:light;}
+pw-date-picker input:focus {outline:none;box-shadow:none;}
+pw-date-picker .pw-date-picker:focus-within {box-shadow:var(--focus-ring);outline:2px solid transparent;}
+pw-date-picker .pw-date-picker:has(input:disabled){opacity:var(--opacity-disabled);}
+pw-date-picker input:disabled{cursor:not-allowed;}

@@ -1,0 +1,11 @@
+:host{display:inline-block;max-width:100%;width:var(--size-menu-row-width);}
+*,*::before,*::after{box-sizing:border-box;}
+.setting-row{display:flex;align-items:center;gap:var(--size-status-dot);width:100%;min-height:var(--size-control-44);padding:var(--space-1-5) var(--space-4);border:0;margin:0;background:transparent;text-decoration:none;text-align:start;color:var(--color-secondary);font:var(--font-weight-semibold) var(--text-regular)/1.1875 var(--font-family-barlow);cursor:pointer;}
+.setting-row pw-icon{flex:none;}
+.setting-row:not(:disabled):hover{background:var(--color-menu-hover);}
+:host([active]) .setting-row:not(:disabled){background:var(--color-accent-highlight);color:var(--color-text-primary);box-shadow:inset 0 -2px var(--color-accent);}
+.setting-row:focus-visible{outline:var(--border-width-medium) solid var(--color-accent);outline-offset:2px;}
+.setting-row:disabled{opacity:var(--opacity-disabled);cursor:not-allowed;color:var(--color-text-primary);}
+:host([theme="dark"]) .setting-row{color:var(--color-secondary-300);}
+:host([theme="dark"][active]) .setting-row:not(:disabled){color:var(--color-text-primary);}
+:host([theme="dark"]) .setting-row:disabled{color:var(--color-text-on-dark);}
