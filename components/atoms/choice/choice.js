@@ -1,4 +1,5 @@
 import { LitElement, html, nothing } from "lit";
+import { installStylesheet } from "../native-control/styles.js";
 
 // Light DOM is intentional: native radio groups must share a tree and form owner.
 // The native input handles form submission, reset, validation and keyboard interaction.
@@ -19,12 +20,7 @@ export class PWChoice extends LitElement {
     createRenderRoot() { return this; }
     connectedCallback() {
         super.connectedCallback();
-        const doc = this.ownerDocument;
-        const href = new URL("./choice.css", import.meta.url).href;
-        if (!Array.from(doc.querySelectorAll('link[rel="stylesheet"]')).some(link => link.href === href)) {
-            const link = doc.createElement("link");
-            link.rel = "stylesheet"; link.href = href; doc.head.append(link);
-        }
+        installStylesheet(this, new URL("./choice.css", import.meta.url).href);
     }
     get input() { return this.querySelector("input.pw-choice__input"); }
     get checked() { return this.input?.checked ?? this._pendingChecked ?? this.defaultChecked; }
@@ -54,7 +50,7 @@ export class PWChoice extends LitElement {
                 name=${this.name || nothing} value=${this.value}
                 form=${this.formId || nothing} ?checked=${this.defaultChecked}
                 ?disabled=${this.disabled} ?required=${this.required}
-                aria-label=${this.accessibleName || nothing}>
+                aria-label=${this.accessibleName || (!this.label ? (this.constructor.inputType === "radio" ? "Option" : "Checkbox") : nothing)}>
             ${this.label ? html`<span class="pw-choice__label">${this.label}</span>` : nothing}
         </label>`;
     }

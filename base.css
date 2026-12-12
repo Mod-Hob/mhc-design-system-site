@@ -273,6 +273,12 @@
   --size-profile-nav-mobile: 23.4375rem;
   --size-profile-nav-mobile-item: 2.875rem;
 
+  /* Accessible foregrounds; original brand colours retained. */
+  --color-text-secondary-strong: var(--color-secondary-700);
+  --color-text-standards-strong: #675e4b;
+  --color-text-success-strong: #376d25;
+  --color-text-error-dark: var(--color-word-pill-genre);
+
   /* Effects */
   --shadow-none: none;
   --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 5%);

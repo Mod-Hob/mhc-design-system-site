@@ -10,7 +10,7 @@ pw-checkbox, pw-radio {
     --choice-border: var(--color-accent);
     --choice-background: var(--color-accent);
     --choice-checked-background: var(--color-accent);
-    --choice-label-color: var(--color-standards-warm-white);
+    --choice-label-color: var(--color-standards-background);
 }
 :is(pw-checkbox,pw-radio) .pw-choice {
     display: inline-flex; align-items: center; gap: var(--space-2);
@@ -51,3 +51,6 @@ pw-radio .pw-choice__input:checked:focus-visible {
     :is(pw-checkbox,pw-radio) .pw-choice__input { appearance: auto; }
     pw-checkbox .pw-choice__input::before { display: none; }
 }
+
+/* Keep the dark theme gold fill and use a contrasting ink checkmark. */
+pw-checkbox[theme="dark"] .pw-choice__input::before { border-color:var(--color-text-primary); }

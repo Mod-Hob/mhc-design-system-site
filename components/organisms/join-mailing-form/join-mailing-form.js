@@ -17,7 +17,8 @@ export class PWJoinMailingForm extends LitElement {
     }
     get busy(){return this.state==="submitting";}
     get form(){return this.renderRoot.querySelector("form");}
-    reset(){this.form?.reset();this.message="";}
+    reset(){this.form?.reset();}
+    onReset(event){const form=event.currentTarget;queueMicrotask(()=>{if(event.defaultPrevented)return;this.nameValue=form.querySelector('[name="name"]').value;this.emailValue=form.querySelector('[name="email"]').value;this.message="";});}
     submit(event){
         event.preventDefault(); if(this.busy)return;
         const form=event.currentTarget, name=form.querySelector('[name="name"]'), email=form.querySelector('[name="email"]');
@@ -27,7 +28,7 @@ export class PWJoinMailingForm extends LitElement {
     }
     render(){
         return html`<link rel="stylesheet" href=${new URL("./join-mailing-form.css",import.meta.url).href}>
-            <form @submit=${this.submit} aria-busy=${String(this.busy)}>
+            <form @submit=${this.submit} @reset=${this.onReset} aria-busy=${String(this.busy)}>
                 <div class="fields">
                     <pw-input name="name" label="Name" autocomplete="name" placeholder="Your Name" .theme=${this.theme}
                         .value=${this.nameValue} required ?disabled=${this.busy} @input=${e=>{e.currentTarget.setCustomValidity("");this.nameValue=e.currentTarget.value;}}></pw-input>

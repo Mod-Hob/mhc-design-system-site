@@ -80,6 +80,9 @@
     .organism-note { font-size:var(--text-small);line-height:var(--line-height-small); }
     .organism-narrow { width:min(100%,20rem); }
     .organism-action-result { display:block;font-size:var(--text-small); }
+    .foundation-panel,.showcase-category,.organism-example,.samples { min-width:0; }
+    .foundation-panel > *, .samples > * { max-width:100%;min-width:0; }
+    .showcase-nav .nav-category { color:var(--color-text-secondary-strong); }
     /* Theme overrides follow all showcase layout and surface rules. */
     .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
     .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }

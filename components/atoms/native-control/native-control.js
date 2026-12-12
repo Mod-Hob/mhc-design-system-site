@@ -1,4 +1,5 @@
 import { LitElement } from "lit";
+import { installStylesheet } from "./styles.js";
 
 export class PWNativeControl extends LitElement {
     static properties = {
@@ -16,9 +17,7 @@ export class PWNativeControl extends LitElement {
     connectedCallback(){
         super.connectedCallback();
         const href=this.constructor.stylesheet;
-        if(href&&!Array.from(this.ownerDocument.querySelectorAll('link[rel="stylesheet"]')).some(l=>l.href===href)){
-            const link=this.ownerDocument.createElement("link");link.rel="stylesheet";link.href=href;this.ownerDocument.head.append(link);
-        }
+        if(href) installStylesheet(this,href);
         this.requestUpdate();
     }
     disconnectedCallback(){this._form?.removeEventListener("reset",this._onReset);this._form=null;super.disconnectedCallback();}

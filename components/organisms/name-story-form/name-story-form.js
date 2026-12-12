@@ -13,7 +13,8 @@ export class PWNameStoryForm extends LitElement {
     }
     get busy(){return this.state==="submitting";}
     get form(){return this.renderRoot.querySelector("form");}
-    reset(){this.form?.reset();this.message="";}
+    reset(){this.form?.reset();}
+    onReset(event){const form=event.currentTarget;queueMicrotask(()=>{if(event.defaultPrevented)return;this.title=form.querySelector("pw-input").value;this.message="";});}
     submit(event){
         event.preventDefault();if(this.busy)return;
         const field=event.currentTarget.querySelector("pw-input");
@@ -22,7 +23,7 @@ export class PWNameStoryForm extends LitElement {
         this.dispatchEvent(new CustomEvent("save-story",{detail:{title:field.value.trim()},bubbles:true,composed:true}));
     }
     render(){return html`<link rel="stylesheet" href=${new URL("./name-story-form.css",import.meta.url).href}>
-        <form @submit=${this.submit} aria-busy=${String(this.busy)}>
+        <form @submit=${this.submit} @reset=${this.onReset} aria-busy=${String(this.busy)}>
             <div class="fields">
                 <h2>${this.heading}</h2><p class="description">${this.description}</p>
                 <pw-input name="title" label="Story Title" placeholder="Placeholder text" .theme=${this.theme} .value=${this.title}

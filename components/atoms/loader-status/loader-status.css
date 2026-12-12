@@ -1,7 +1,7 @@
 :host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
 *, *::before, *::after { box-sizing: border-box; }
 :host { --loader-color:var(--color-status-loading);--loader-dot:var(--color-accent); }
-:host([state="success"]) { --loader-color:var(--color-status-success);--loader-dot:var(--color-status-success); }
+:host([state="success"]) { --loader-color:var(--color-text-success-strong);--loader-dot:var(--color-status-success); }
 :host([state="error"]) { --loader-color:var(--color-error);--loader-dot:var(--color-error); }
 :host([theme="dark"]) { --loader-color:var(--color-accent); }
 :host([theme="dark"][state="success"]) { --loader-color:var(--color-status-online); }
