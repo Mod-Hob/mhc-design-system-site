@@ -20,6 +20,7 @@ export class PWLabel extends LitElement {
           <span class="label ${this.disabled ? "label--disabled" : ""}">
             <span class="label__row">
               <span @click=${this.activate}><slot>${this.text}</slot></span>
+              <slot name="info"></slot>
               ${this.required ? html`<span class="label__required" aria-hidden="true">*</span>` : nothing}
               ${this.info ? html`<button type="button" class="label__info" aria-label="More information" aria-expanded=${String(this._open)}
                 aria-controls="label-info" ?disabled=${this.disabled}

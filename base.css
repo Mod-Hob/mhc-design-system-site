@@ -262,6 +262,17 @@
   --opacity-picker-disabled: 0.5;
   --duration-toggle: 150ms;
 
+  /* Organism dimensions */
+  --size-join-mailing-vertical: 24rem;
+  --size-join-mailing-horizontal: 25.5625rem;
+  --size-name-story: 29.0625rem;
+  --size-brand-hero-desktop: 25rem;
+  --size-brand-hero-mobile: 20rem;
+  --size-auth-welcome: 50rem;
+  --size-profile-nav-desktop: 10.5rem;
+  --size-profile-nav-mobile: 23.4375rem;
+  --size-profile-nav-mobile-item: 2.875rem;
+
   /* Effects */
   --shadow-none: none;
   --shadow-2xs: 0 1px 2px 0 rgb(0 0 0 / 5%);

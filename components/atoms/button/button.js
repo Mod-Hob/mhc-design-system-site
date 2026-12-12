@@ -8,14 +8,14 @@ export class PWButton extends LitElement {
         icon: { type: String }, trailingIcon: { type: String, attribute: "trailing-icon" },
         iconOnly: { type: Boolean, attribute: "icon-only" },
         dropdown: { type: Boolean }, expanded: { type: Boolean },
-        accessibleName: { type: String, attribute: "aria-label" }
+        accessibleName: { type: String, attribute: "aria-label" }, current: { type: Boolean, reflect: true }
     };
     constructor() {
         super();
         this.type = "button"; this.href = null; this.variant = "primary";
         this.size = "large"; this.disabled = false; this.icon = "";
         this.trailingIcon = ""; this.iconOnly = false; this.dropdown = false;
-        this.expanded = false; this.accessibleName = "";
+        this.expanded = false; this.accessibleName = ""; this.current = false;
     }
     handleClick(event) {
         if (this.disabled) { event.preventDefault(); event.stopImmediatePropagation(); return; }
@@ -55,10 +55,10 @@ export class PWButton extends LitElement {
             ${this.iconOnly ? nothing : html`<slot></slot>`}
             <slot name="trailing" @slotchange=${this.handleIconSlot}>${this.renderIcon(this.trailingIcon || (this.dropdown ? "navigation/ArrowDropDown.svg" : ""))}</slot>`;
         return html`<link rel="stylesheet" href=${new URL("./button.css", import.meta.url).href}>
-            ${this.href !== null ? html`<a class=${classes} href=${this.disabled ? nothing : this.href} role=${this.disabled ? "link" : nothing}
+            ${this.href !== null ? html`<a part="button" class=${classes} aria-current=${this.current ? "page" : nothing} href=${this.disabled ? nothing : this.href} role=${this.disabled ? "link" : nothing}
                 aria-disabled=${String(this.disabled)} tabindex=${this.disabled ? -1 : 0} aria-label=${this.accessibleName || nothing}
                 aria-expanded=${this.dropdown ? String(this.expanded) : nothing} @click=${this.handleClick}>${content}</a>`
-            : html`<button class=${classes} type="button" ?disabled=${this.disabled} aria-label=${this.accessibleName || nothing}
+            : html`<button part="button" class=${classes} aria-current=${this.current ? "page" : nothing} type="button" ?disabled=${this.disabled} aria-label=${this.accessibleName || nothing}
                 aria-expanded=${this.dropdown ? String(this.expanded) : nothing} @click=${this.handleClick}>${content}</button>`}`;
     }
 }

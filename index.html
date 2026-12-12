@@ -75,6 +75,11 @@
     .slot-example { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,24rem);border:var(--border-width-default) solid var(--color-secondary); }
     .atom-list { list-style:none;display:grid;gap:var(--space-4);margin:0;padding:0; }
     .molecule-tip-demo { padding: 3rem 1rem; min-height: 9rem; }
+    .organism-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));align-items:start;gap:var(--space-6); }
+    .organism-example { display:grid;justify-items:start;gap:var(--space-4);min-width:0; }
+    .organism-note { font-size:var(--text-small);line-height:var(--line-height-small); }
+    .organism-narrow { width:min(100%,20rem); }
+    .organism-action-result { display:block;font-size:var(--text-small); }
     /* Theme overrides follow all showcase layout and surface rules. */
     .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
     .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }
@@ -150,6 +155,11 @@
   <script type="module" src="./components/molecules/credits-and-subscription/credits-and-subscription.js"></script>
   <script type="module" src="./components/molecules/warning-banner/warning-banner.js"></script>
   <script type="module" src="./components/molecules/modal-header/modal-header.js"></script>
+  <script type="module" src="./components/organisms/join-mailing-form/join-mailing-form.js"></script>
+  <script type="module" src="./components/organisms/name-story-form/name-story-form.js"></script>
+  <script type="module" src="./components/organisms/brand-hero-block/brand-hero-block.js"></script>
+  <script type="module" src="./components/organisms/auth-welcome-panel/auth-welcome-panel.js"></script>
+  <script type="module" src="./components/organisms/profile-nav/profile-nav.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -248,6 +258,16 @@
           <li><a href="#molecule-credits-and-subscription">Credits and subscriptions</a></li>
           <li><a href="#molecule-warning-banner">Warning banners</a></li>
           <li><a href="#molecule-modal-header">Modal headers</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#organisms">Organisms</a>
+        <ul>
+          <li><a href="#organism-join-mailing-form">Join mailing forms</a></li>
+          <li><a href="#organism-name-story-form">Name story forms</a></li>
+          <li><a href="#organism-brand-hero-block">Brand hero blocks</a></li>
+          <li><a href="#organism-auth-welcome-panel">Authentication welcome panels</a></li>
+          <li><a href="#organism-profile-nav">Profile navigation</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -1628,6 +1648,52 @@
         <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-modal-header theme="dark" title="Insufficient Credits">Ledger update required to complete this booking.</pw-modal-header></div>
       </section>
     </section>
+    <section class="showcase-category" id="organisms" aria-labelledby="organisms-title">
+      <h2 id="organisms-title">Organisms</h2>
+      <section id="organism-join-mailing-form" aria-labelledby="organism-join-mailing-form-title">
+        <h3 id="organism-join-mailing-form-title">Join mailing forms</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><p class="organism-note">Sample privacy wording from the design document; not a confirmed privacy policy. Submissions stay local to this showcase.</p>
+<div class="organism-grid">
+  <div class="organism-example"><h5>Horizontal</h5><pw-join-mailing-form theme="light" layout="horizontal" email-help="Your information stays private and is never shared."><span slot="privacy">Your information stays private and is never shared.<br>We respect your privacy. Unsubscribe at any time.</span></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Vertical</h5><pw-join-mailing-form theme="light" layout="vertical" email-help="Your information stays private and is never shared."><span slot="privacy">Your information stays private and is never shared.<br>We respect your privacy. Unsubscribe at any time.</span></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Submitting</h5><pw-join-mailing-form theme="light" layout="vertical" state="submitting"></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Error</h5><pw-join-mailing-form theme="light" layout="vertical" state="error" message="Example error: please try again."></pw-join-mailing-form></div>
+</div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><p class="organism-note">Sample privacy wording from the design document; not a confirmed privacy policy. Submissions stay local to this showcase.</p>
+<div class="organism-grid">
+  <div class="organism-example"><h5>Horizontal</h5><pw-join-mailing-form theme="dark" layout="horizontal" email-help="Your information stays private and is never shared."><span slot="privacy">Your information stays private and is never shared.<br>We respect your privacy. Unsubscribe at any time.</span></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Vertical</h5><pw-join-mailing-form theme="dark" layout="vertical" email-help="Your information stays private and is never shared."><span slot="privacy">Your information stays private and is never shared.<br>We respect your privacy. Unsubscribe at any time.</span></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Submitting</h5><pw-join-mailing-form theme="dark" layout="vertical" state="submitting"></pw-join-mailing-form></div>
+  <div class="organism-example"><h5>Error</h5><pw-join-mailing-form theme="dark" layout="vertical" state="error" message="Example error: please try again."></pw-join-mailing-form></div>
+</div></div>
+      </section>
+      <section id="organism-name-story-form" aria-labelledby="organism-name-story-form-title">
+        <h3 id="organism-name-story-form-title">Name story forms</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><p class="organism-note">The membership limit is sample copy from the design document, not a verified plan entitlement.</p>
+<div class="organism-grid"><div class="organism-example"><h5>Default</h5><pw-name-story-form theme="light"><span slot="note">With a <strong>free membership</strong> you can save up to 3 story boards.</span></pw-name-story-form></div>
+<div class="organism-example"><h5>Saving</h5><pw-name-story-form theme="light" title="A Manual for a Soul" state="submitting"></pw-name-story-form></div>
+<div class="organism-example"><h5>Error</h5><pw-name-story-form theme="light" title="A Manual for a Soul" state="error" message="Example error: unable to save the story."></pw-name-story-form></div></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><p class="organism-note">The membership limit is sample copy from the design document, not a verified plan entitlement.</p>
+<div class="organism-grid"><div class="organism-example"><h5>Default</h5><pw-name-story-form theme="dark"><span slot="note">With a <strong>free membership</strong> you can save up to 3 story boards.</span></pw-name-story-form></div>
+<div class="organism-example"><h5>Saving</h5><pw-name-story-form theme="dark" title="A Manual for a Soul" state="submitting"></pw-name-story-form></div>
+<div class="organism-example"><h5>Error</h5><pw-name-story-form theme="dark" title="A Manual for a Soul" state="error" message="Example error: unable to save the story."></pw-name-story-form></div></div></div>
+      </section>
+      <section id="organism-brand-hero-block" aria-labelledby="organism-brand-hero-block-title">
+        <h3 id="organism-brand-hero-block-title">Brand hero blocks</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-brand-hero-block theme="light" size="desktop"></pw-brand-hero-block></div><div class="organism-example"><h5>Mobile</h5><pw-brand-hero-block theme="light" size="mobile"></pw-brand-hero-block></div></div><div class="organism-example"><h5>Automatic layout</h5><div class="organism-narrow"><pw-brand-hero-block theme="light" size="auto"></pw-brand-hero-block></div></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-brand-hero-block theme="dark" size="desktop"></pw-brand-hero-block></div><div class="organism-example"><h5>Mobile</h5><pw-brand-hero-block theme="dark" size="mobile"></pw-brand-hero-block></div></div><div class="organism-example"><h5>Automatic layout</h5><div class="organism-narrow"><pw-brand-hero-block theme="dark" size="auto"></pw-brand-hero-block></div></div></div>
+      </section>
+      <section id="organism-auth-welcome-panel" aria-labelledby="organism-auth-welcome-panel-title">
+        <h3 id="organism-auth-welcome-panel-title">Authentication welcome panels</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><p class="organism-note">Illustrative benefit copy. The document repeats an ambiguous consent statement; approved consent wording should be provided before production use.</p><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-auth-welcome-panel theme="light" size="desktop" benefits='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-auth-welcome-panel></div><div class="organism-example"><h5>Mobile</h5><pw-auth-welcome-panel theme="light" size="mobile" benefits='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-auth-welcome-panel></div></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><p class="organism-note">Illustrative benefit copy. The document repeats an ambiguous consent statement; approved consent wording should be provided before production use.</p><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-auth-welcome-panel theme="dark" size="desktop" benefits='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-auth-welcome-panel></div><div class="organism-example"><h5>Mobile</h5><pw-auth-welcome-panel theme="dark" size="mobile" benefits='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-auth-welcome-panel></div></div></div>
+      </section>
+      <section id="organism-profile-nav" aria-labelledby="organism-profile-nav-title">
+        <h3 id="organism-profile-nav-title">Profile navigation</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-profile-nav theme="light" size="desktop"></pw-profile-nav></div><div class="organism-example"><h5>Tablet</h5><pw-profile-nav theme="light" size="tablet"></pw-profile-nav></div><div class="organism-example"><h5>Mobile</h5><pw-profile-nav theme="light" size="mobile"></pw-profile-nav></div></div><div class="organism-example"><h5>Automatic layout (narrow container)</h5><div class="organism-narrow"><pw-profile-nav theme="light" size="auto"></pw-profile-nav></div></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-profile-nav theme="dark" size="desktop"></pw-profile-nav></div><div class="organism-example"><h5>Tablet</h5><pw-profile-nav theme="dark" size="tablet"></pw-profile-nav></div><div class="organism-example"><h5>Mobile</h5><pw-profile-nav theme="dark" size="mobile"></pw-profile-nav></div></div><div class="organism-example"><h5>Automatic layout (narrow container)</h5><div class="organism-narrow"><pw-profile-nav theme="dark" size="auto"></pw-profile-nav></div></div></div>
+      </section>
+    </section>
     <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
       <h2 id="implementation-examples-title">Implementation examples</h2>
       <section id="native-form" aria-labelledby="native-form-title"><h3 id="native-form-title">Native form example</h3>
@@ -1687,6 +1753,29 @@
       }
       output.textContent = "Demo action: " + event.detail.action;
     });
+    // Organism demos do not submit personal information or persist stories.
+    for (const mailing of document.querySelectorAll("pw-join-mailing-form")) {
+      mailing.addEventListener("subscribe", () => {
+        mailing.message = "Demo only: no subscription was submitted.";
+      });
+    }
+    for (const story of document.querySelectorAll("pw-name-story-form")) {
+      story.addEventListener("save-story", () => {
+        story.message = "Demo only: no story was saved.";
+      });
+    }
+    for (const nav of document.querySelectorAll("pw-profile-nav")) {
+      nav.addEventListener("change", event => {
+        let output = nav.nextElementSibling;
+        if (!output || !output.classList.contains("organism-action-result")) {
+          output = document.createElement("output");
+          output.className = "organism-action-result";
+          output.setAttribute("aria-live", "polite");
+          nav.after(output);
+        }
+        output.textContent = "Demo selection: " + event.detail.value;
+      });
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(form);
