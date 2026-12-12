@@ -240,6 +240,9 @@
   --stroke-spinner-large: 5px;
   --shadow-quote-glow: 0 0 12px var(--color-white), 0 0 25px var(--color-white);
 
+  /* Molecule palette */
+  --color-breadcrumb-active: #841132;
+
   /* Interactive atom tokens */
   --color-secondary-700: #993854;
   --color-filter-border: rgb(56 46 7 / 13.33%);

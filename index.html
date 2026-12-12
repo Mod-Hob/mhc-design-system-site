@@ -133,6 +133,23 @@
   <script type="module" src="./components/molecules/event-date-header/event-date-header.js"></script>
   <script type="module" src="./components/molecules/event-pill/event-pill.js"></script>
   <script type="module" src="./components/molecules/cta-button-group/cta-button-group.js"></script>
+  <script type="module" src="./components/molecules/badge-card/badge-card.js"></script>
+  <script type="module" src="./components/molecules/badge/badge.js"></script>
+  <script type="module" src="./components/molecules/paywall-card/paywall-card.js"></script>
+  <script type="module" src="./components/molecules/pricing-card/pricing-card.js"></script>
+  <script type="module" src="./components/molecules/path-card/path-card.js"></script>
+  <script type="module" src="./components/molecules/feature-benefit-list/feature-benefit-list.js"></script>
+  <script type="module" src="./components/molecules/breadcrumbs/breadcrumbs.js"></script>
+  <script type="module" src="./components/molecules/filter-bar/filter-bar.js"></script>
+  <script type="module" src="./components/molecules/filters/filters.js"></script>
+  <script type="module" src="./components/molecules/nav-group/nav-group.js"></script>
+  <script type="module" src="./components/molecules/day-slot/day-slot.js"></script>
+  <script type="module" src="./components/molecules/profile-avatar/profile-avatar.js"></script>
+  <script type="module" src="./components/molecules/credit-counter/credit-counter.js"></script>
+  <script type="module" src="./components/molecules/plan-info/plan-info.js"></script>
+  <script type="module" src="./components/molecules/credits-and-subscription/credits-and-subscription.js"></script>
+  <script type="module" src="./components/molecules/warning-banner/warning-banner.js"></script>
+  <script type="module" src="./components/molecules/modal-header/modal-header.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -214,6 +231,23 @@
           <li><a href="#molecule-event-date-header">Event date headers</a></li>
           <li><a href="#molecule-event-pill">Event pills</a></li>
           <li><a href="#molecule-cta-button-group">CTA button groups</a></li>
+          <li><a href="#molecule-badge-card">Badge cards</a></li>
+          <li><a href="#molecule-badge">Badges</a></li>
+          <li><a href="#molecule-paywall-card">Paywall cards</a></li>
+          <li><a href="#molecule-pricing-card">Pricing cards</a></li>
+          <li><a href="#molecule-path-card">Path cards</a></li>
+          <li><a href="#molecule-feature-benefit-list">Feature benefit lists</a></li>
+          <li><a href="#molecule-breadcrumbs">Breadcrumbs</a></li>
+          <li><a href="#molecule-filter-bar">Host filter bars</a></li>
+          <li><a href="#molecule-filters">Category filters</a></li>
+          <li><a href="#molecule-nav-group">Calendar navigation</a></li>
+          <li><a href="#molecule-day-slot">Day slots</a></li>
+          <li><a href="#molecule-profile-avatar">Profile avatars</a></li>
+          <li><a href="#molecule-credit-counter">Credit counters</a></li>
+          <li><a href="#molecule-plan-info">Plan information</a></li>
+          <li><a href="#molecule-credits-and-subscription">Credits and subscriptions</a></li>
+          <li><a href="#molecule-warning-banner">Warning banners</a></li>
+          <li><a href="#molecule-modal-header">Modal headers</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -233,6 +267,7 @@
         <div class="foundation-panel">
           <h4>Primitive colours</h4>
           <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-breadcrumb-active)" aria-hidden="true"></div><code>--color-breadcrumb-active</code><span class="token-value">#841132</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-700)" aria-hidden="true"></div><code>--color-secondary-700</code><span class="token-value">#993854</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-filter-border)" aria-hidden="true"></div><code>--color-filter-border</code><span class="token-value">rgb(56 46 7 / 13.33%)</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-slider-dot)" aria-hidden="true"></div><code>--color-slider-dot</code><span class="token-value">rgb(56 46 7 / 20%)</span></div>
@@ -1490,6 +1525,108 @@
         <div class="foundation-panel"><h4>Light theme</h4><pw-cta-button-group></pw-cta-button-group></div>
         <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-cta-button-group theme="dark"></pw-cta-button-group></div>
       </section>
+      <section id="molecule-badge-card" aria-labelledby="molecule-badge-card-title"><h3 id="molecule-badge-card-title">Badge cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-badge-card caption="Badge name"></pw-badge-card>
+<pw-badge-card caption="Example artwork" src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-badge-card></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-badge-card theme="dark" caption="Badge name"></pw-badge-card>
+<pw-badge-card theme="dark" caption="Example artwork" src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-badge-card></div></div>
+      </section>
+      <section id="molecule-badge" aria-labelledby="molecule-badge-title"><h3 id="molecule-badge-title">Badges</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-badge caption="Badge Name"></pw-badge>
+<pw-badge caption="Sample artwork" src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-badge></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-badge theme="dark" caption="Badge Name"></pw-badge>
+<pw-badge theme="dark" caption="Sample artwork" src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-badge></div></div>
+      </section>
+      <section id="molecule-paywall-card" aria-labelledby="molecule-paywall-card-title"><h3 id="molecule-paywall-card-title">Paywall cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-paywall-card>Unlock the complete story analysis, including deep dives and our structural narrative blueprint.</pw-paywall-card></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-paywall-card theme="dark">Unlock the complete story analysis, including deep dives and our structural narrative blueprint.</pw-paywall-card></div>
+      </section>
+      <section id="molecule-pricing-card" aria-labelledby="molecule-pricing-card-title"><h3 id="molecule-pricing-card-title">Pricing cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><p>Illustrative tier examples from the design document, not actual plan pricing.</p><div class="samples"><pw-pricing-card tier="free" title="Free" price="$0" note="Forever free" features='["Up to 3 players","Basic story cards","Community events"]'></pw-pricing-card>
+<pw-pricing-card tier="pro" title="Pro" price="$9" period="/month" features='["Up to 8 players","All card types","Private events","Timer controls"]'></pw-pricing-card>
+<pw-pricing-card tier="premium" title="Premium" price="$19" period="/month" features='["Unlimited players","Custom cards","Priority support","Analytics","API access"]'></pw-pricing-card></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><p>Illustrative tier examples from the design document, not actual plan pricing.</p><div class="samples"><pw-pricing-card theme="dark" tier="free" title="Free" price="$0" note="Forever free" features='["Up to 3 players","Basic story cards","Community events"]'></pw-pricing-card>
+<pw-pricing-card theme="dark" tier="pro" title="Pro" price="$9" period="/month" features='["Up to 8 players","All card types","Private events","Timer controls"]'></pw-pricing-card>
+<pw-pricing-card theme="dark" tier="premium" title="Premium" price="$19" period="/month" features='["Unlimited players","Custom cards","Priority support","Analytics","API access"]'></pw-pricing-card></div></div>
+      </section>
+      <section id="molecule-path-card" aria-labelledby="molecule-path-card-title"><h3 id="molecule-path-card-title">Path cards</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-path-card title="Ready to share it with the world">Review your creation before sharing it.</pw-path-card></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-path-card theme="dark" title="Ready to share it with the world">Review your creation before sharing it.</pw-path-card></div>
+      </section>
+      <section id="molecule-feature-benefit-list" aria-labelledby="molecule-feature-benefit-list-title"><h3 id="molecule-feature-benefit-list-title">Feature benefit lists</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-feature-benefit-list items='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-feature-benefit-list></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-feature-benefit-list theme="dark" items='["Create your own story","Explore plot patterns","Play with friends","Develop your creativity"]'></pw-feature-benefit-list></div>
+      </section>
+      <section id="molecule-breadcrumbs" aria-labelledby="molecule-breadcrumbs-title"><h3 id="molecule-breadcrumbs-title">Breadcrumbs</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-breadcrumbs steps='["Find User","Configure Gift","Verify &amp; Submit"]' current="1"></pw-breadcrumbs>
+<pw-breadcrumbs steps='["Find User","Configure Gift","Verify &amp; Submit"]' current="2"></pw-breadcrumbs></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-breadcrumbs theme="dark" steps='["Find User","Configure Gift","Verify &amp; Submit"]' current="1"></pw-breadcrumbs>
+<pw-breadcrumbs theme="dark" steps='["Find User","Configure Gift","Verify &amp; Submit"]' current="2"></pw-breadcrumbs></div></div>
+      </section>
+      <section id="molecule-filter-bar" aria-labelledby="molecule-filter-bar-title"><h3 id="molecule-filter-bar-title">Host filter bars</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-filter-bar value="matt"></pw-filter-bar></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-filter-bar theme="dark" value="matt"></pw-filter-bar></div>
+      </section>
+      <section id="molecule-filters" aria-labelledby="molecule-filters-title"><h3 id="molecule-filters-title">Category filters</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-filters></pw-filters></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-filters theme="dark"></pw-filters></div>
+      </section>
+      <section id="molecule-nav-group" aria-labelledby="molecule-nav-group-title"><h3 id="molecule-nav-group-title">Calendar navigation</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-nav-group></pw-nav-group></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-nav-group theme="dark"></pw-nav-group></div>
+      </section>
+      <section id="molecule-day-slot" aria-labelledby="molecule-day-slot-title"><h3 id="molecule-day-slot-title">Day slots</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-day-slot cells='["","","","","","",""]'></pw-day-slot></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-day-slot theme="dark" cells='["","","","","","",""]'></pw-day-slot></div>
+      </section>
+      <section id="molecule-profile-avatar" aria-labelledby="molecule-profile-avatar-title"><h3 id="molecule-profile-avatar-title">Profile avatars</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-profile-avatar size="desktop"></pw-profile-avatar>
+<pw-profile-avatar size="desktop" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar>
+<pw-profile-avatar size="tablet"></pw-profile-avatar>
+<pw-profile-avatar size="tablet" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar>
+<pw-profile-avatar size="mobile"></pw-profile-avatar>
+<pw-profile-avatar size="mobile" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-profile-avatar theme="dark" size="desktop"></pw-profile-avatar>
+<pw-profile-avatar theme="dark" size="desktop" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar>
+<pw-profile-avatar theme="dark" size="tablet"></pw-profile-avatar>
+<pw-profile-avatar theme="dark" size="tablet" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar>
+<pw-profile-avatar theme="dark" size="mobile"></pw-profile-avatar>
+<pw-profile-avatar theme="dark" size="mobile" src="./images/logos/logo-bug-light-large.svg"></pw-profile-avatar></div></div>
+      </section>
+      <section id="molecule-credit-counter" aria-labelledby="molecule-credit-counter-title"><h3 id="molecule-credit-counter-title">Credit counters</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-credit-counter size="regular" state="purchased" value="150"></pw-credit-counter>
+<pw-credit-counter size="regular" state="unlimited" value="0"></pw-credit-counter>
+<pw-credit-counter size="regular" state="empty" value="0"></pw-credit-counter>
+<pw-credit-counter size="compact" state="purchased" value="150"></pw-credit-counter>
+<pw-credit-counter size="compact" state="unlimited" value="0"></pw-credit-counter>
+<pw-credit-counter size="compact" state="empty" value="0"></pw-credit-counter></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-credit-counter theme="dark" size="regular" state="purchased" value="150"></pw-credit-counter>
+<pw-credit-counter theme="dark" size="regular" state="unlimited" value="0"></pw-credit-counter>
+<pw-credit-counter theme="dark" size="regular" state="empty" value="0"></pw-credit-counter>
+<pw-credit-counter theme="dark" size="compact" state="purchased" value="150"></pw-credit-counter>
+<pw-credit-counter theme="dark" size="compact" state="unlimited" value="0"></pw-credit-counter>
+<pw-credit-counter theme="dark" size="compact" state="empty" value="0"></pw-credit-counter></div></div>
+      </section>
+      <section id="molecule-plan-info" aria-labelledby="molecule-plan-info-title"><h3 id="molecule-plan-info-title">Plan information</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-plan-info tier="Starter" credits="150"></pw-plan-info>
+<pw-plan-info tier="Unlimited" state="unlimited"></pw-plan-info>
+<pw-plan-info tier="Starter" state="empty" credits="0"></pw-plan-info></div></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="samples"><pw-plan-info theme="dark" tier="Starter" credits="150"></pw-plan-info>
+<pw-plan-info theme="dark" tier="Unlimited" state="unlimited"></pw-plan-info>
+<pw-plan-info theme="dark" tier="Starter" state="empty" credits="0"></pw-plan-info></div></div>
+      </section>
+      <section id="molecule-credits-and-subscription" aria-labelledby="molecule-credits-and-subscription-title"><h3 id="molecule-credits-and-subscription-title">Credits and subscriptions</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-credits-and-subscription value="starter"></pw-credits-and-subscription></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-credits-and-subscription theme="dark" value="starter"></pw-credits-and-subscription></div>
+      </section>
+      <section id="molecule-warning-banner" aria-labelledby="molecule-warning-banner-title"><h3 id="molecule-warning-banner-title">Warning banners</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-warning-banner>This action cannot be undone. Please review your changes before continuing.</pw-warning-banner></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-warning-banner theme="dark">This action cannot be undone. Please review your changes before continuing.</pw-warning-banner></div>
+      </section>
+      <section id="molecule-modal-header" aria-labelledby="molecule-modal-header-title"><h3 id="molecule-modal-header-title">Modal headers</h3>
+        <div class="foundation-panel"><h4>Light theme</h4><pw-modal-header title="Insufficient Credits">Ledger update required to complete this booking.</pw-modal-header></div>
+        <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><pw-modal-header theme="dark" title="Insufficient Credits">Ledger update required to complete this booking.</pw-modal-header></div>
+      </section>
     </section>
     <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
       <h2 id="implementation-examples-title">Implementation examples</h2>
@@ -1539,6 +1676,17 @@
     for (const mailing of document.querySelectorAll("pw-mailing-list")) {
       mailing.addEventListener("subscribe", () => { mailing.message = "Demo only: no subscription has been submitted."; });
     }
+    document.getElementById("molecules").addEventListener("pw-action", event => {
+      const target = event.target;
+      let output = target.nextElementSibling;
+      if (!output || !output.classList.contains("molecule-action-result")) {
+        output = document.createElement("output");
+        output.className = "molecule-action-result";
+        output.setAttribute("aria-live", "polite");
+        target.after(output);
+      }
+      output.textContent = "Demo action: " + event.detail.action;
+    });
     form.addEventListener("submit", event => {
       event.preventDefault();
       const data = new FormData(form);
