@@ -50,6 +50,12 @@
   --gradient-word-pill-genre: linear-gradient(180deg, var(--color-word-pill-genre) 0%, var(--color-word-pill-genre-light) 50%, var(--color-word-pill-genre) 100%);
   --gradient-word-pill-regular: linear-gradient(180deg, var(--color-standards-gold) 0%, var(--color-word-pill-regular-light) 49%, var(--color-standards-gold) 100%);
 
+  /* Status and quote colours */
+  --color-status-success: #729a3f;
+  --color-status-unread: #ae360e;
+  --color-quote-ink: #3b121d;
+  --color-success-500: #218c21;
+
   /* Colors — semantic */
   --color-text-primary: var(--color-standards-screen-black);
   --color-secondary: var(--color-secondary-500);
@@ -71,6 +77,13 @@
   --color-surface-disabled: var(--color-standards-warm-gray);
   --gradient-accent: var(--gradient-standards-gold);
   --color-accent-highlight: var(--color-standards-highlight);
+
+  /* Status and dark surface semantics */
+  --color-status-online: var(--color-word-pill-twist);
+  --color-status-offline: var(--color-gray-500);
+  --color-status-loading: var(--color-standards-coin-gold);
+  --color-success: var(--color-success-500);
+  --color-text-on-dark: var(--color-standards-background);
 
   /* Size scale — shared by spacing, radii, and type */
   --size-0: 0;
@@ -212,6 +225,20 @@
   --size-logo-pnp-dark-large: 25.625rem;
   --size-logo-pnp-character-small: 12.875rem;
   --size-logo-pnp-character-large: 19rem;
+
+  /* Presentational atom dimensions and effects */
+  --size-status-dot: 0.625rem;
+  --size-image-thumbnail: 5.625rem;
+  --size-time-slot: 3.875rem;
+  --size-game-icon-width: 1.3125rem;
+  --size-game-icon-height: 1.1875rem;
+  --size-quote-card: 36rem;
+  --size-about-card: 25rem;
+  --text-avatar-large: 1.375rem;
+  --stroke-spinner-small: 3px;
+  --stroke-spinner-medium: 4px;
+  --stroke-spinner-large: 5px;
+  --shadow-quote-glow: 0 0 12px var(--color-white), 0 0 25px var(--color-white);
 
   /* Effects */
   --shadow-none: none;

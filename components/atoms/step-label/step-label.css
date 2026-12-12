@@ -1,0 +1,7 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+:host { --step-size:var(--size-6);--step-gap:var(--space-2);--step-font-size:var(--text-badge);--step-color:var(--color-text-primary); }
+:host([size="large"]) { --step-size:var(--size-8);--step-gap:var(--space-3);--step-font-size:var(--text-regular); }
+:host([theme="dark"]) { --step-color:var(--color-text-on-dark); }
+.step { display:inline-flex;align-items:center;gap:var(--step-gap);color:var(--step-color); }
+.number { display:inline-grid;flex:0 0 var(--step-size);place-items:center;width:var(--step-size);height:var(--step-size);border-radius:var(--radius-full);background:var(--color-secondary);color:var(--color-standards-background);font:var(--font-weight-semibold) var(--step-font-size)/1.2 var(--font-family-barlow-condensed); }

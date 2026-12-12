@@ -1,0 +1,10 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+:host { --icon-size: var(--size-icon); --icon-color: var(--color-text-standards); line-height: 0; }
+:host([size="small"]) { --icon-size: var(--size-icon-small); }
+:host([size="large"]) { --icon-size: var(--size-8); }
+:host([size="xlarge"]) { --icon-size: var(--size-16); }
+:host([theme="dark"]) { --icon-color: var(--color-text-on-dark); }
+.icon { display: block; width: var(--icon-width,var(--icon-size)); height: var(--icon-height,var(--icon-size)); object-fit: contain; }
+.mask { background: var(--icon-custom-color,var(--icon-color)); mask: var(--icon-image) center / contain no-repeat; -webkit-mask: var(--icon-image) center / contain no-repeat; }
+@media (forced-colors: active) { .mask { background: CanvasText; forced-color-adjust: none; } }

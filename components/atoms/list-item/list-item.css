@@ -1,0 +1,3 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+:host { display:block;--item-color:var(--color-text-primary); }:host([theme="dark"]) { --item-color:var(--color-text-on-dark); }.item { display:flex;align-items:flex-start;gap:var(--space-4);color:var(--item-color); }pw-icon { flex:none; }

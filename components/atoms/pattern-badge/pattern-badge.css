@@ -1,0 +1,3 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+.badge { display:inline-flex;align-items:center;padding:var(--space-1-5) var(--space-3);border-radius:var(--radius-full);background:var(--color-accent);color:var(--color-text-primary);font:var(--font-weight-semibold) var(--text-tiny)/1.1667 var(--font-family-barlow-condensed);overflow-wrap:anywhere; }

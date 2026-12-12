@@ -69,6 +69,11 @@
     .logo-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-6); align-items: start; }
     .logo-example { display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
     .logo-example-wide { grid-column: 1 / -1; }
+    .atom-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:var(--space-4); }
+    .atom-example { display:grid;gap:var(--space-2);min-width:0; }
+    .atom-inline { display:inline-flex;align-items:center;gap:var(--space-2); }
+    .slot-example { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,24rem);border:var(--border-width-default) solid var(--color-secondary); }
+    .atom-list { list-style:none;display:grid;gap:var(--space-4);margin:0;padding:0; }
     /* Theme overrides follow all showcase layout and surface rules. */
     .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
     .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }
@@ -87,6 +92,21 @@
   <script type="module" src="./components/atoms/logo/logo.js"></script>
   <script type="module" src="./components/atoms/pnp-logo/pnp-logo.js"></script>
   <meta name="robots" content="noindex, nofollow">
+  <script type="module" src="./components/atoms/icon/icon.js"></script>
+  <script type="module" src="./components/atoms/avatar/avatar.js"></script>
+  <script type="module" src="./components/atoms/status-dot/status-dot.js"></script>
+  <script type="module" src="./components/atoms/loader-status/loader-status.js"></script>
+  <script type="module" src="./components/atoms/loading-spinner/loading-spinner.js"></script>
+  <script type="module" src="./components/atoms/pattern-badge/pattern-badge.js"></script>
+  <script type="module" src="./components/atoms/step-label/step-label.js"></script>
+  <script type="module" src="./components/atoms/image-thumbnail/image-thumbnail.js"></script>
+  <script type="module" src="./components/atoms/quote-card/quote-card.js"></script>
+  <script type="module" src="./components/atoms/about-card/about-card.js"></script>
+  <script type="module" src="./components/atoms/plan-badge/plan-badge.js"></script>
+  <script type="module" src="./components/atoms/game-info/game-info.js"></script>
+  <script type="module" src="./components/atoms/success-icon/success-icon.js"></script>
+  <script type="module" src="./components/atoms/time-slot-cell/time-slot-cell.js"></script>
+  <script type="module" src="./components/atoms/list-item/list-item.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -122,6 +142,21 @@
           <li><a href="#checkboxes">Checkboxes</a></li>
           <li><a href="#radio-buttons">Radio buttons</a></li>
           <li><a href="#countdown-digits">Countdown digits</a></li>
+          <li><a href="#icon-examples">Icons</a></li>
+          <li><a href="#avatar-examples">Avatars</a></li>
+          <li><a href="#status-dot-examples">Status dots</a></li>
+          <li><a href="#loader-status-examples">Loader statuses</a></li>
+          <li><a href="#loading-spinner-examples">Loading spinners</a></li>
+          <li><a href="#pattern-badge-examples">Pattern badges</a></li>
+          <li><a href="#step-label-examples">Step labels</a></li>
+          <li><a href="#image-thumbnail-examples">Image thumbnails</a></li>
+          <li><a href="#quote-card-examples">Quote cards</a></li>
+          <li><a href="#about-card-examples">About cards</a></li>
+          <li><a href="#plan-badge-examples">Plan badges</a></li>
+          <li><a href="#game-info-examples">Game information pills</a></li>
+          <li><a href="#success-icon-examples">Success icons</a></li>
+          <li><a href="#time-slot-cell-examples">Time slot cells</a></li>
+          <li><a href="#list-item-examples">Benefit list items</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -147,6 +182,10 @@
         <div class="foundation-panel">
           <h4>Primitive colours</h4>
           <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-success)" aria-hidden="true"></div><code>--color-status-success</code><span class="token-value">#729a3f</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-unread)" aria-hidden="true"></div><code>--color-status-unread</code><span class="token-value">#ae360e</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-quote-ink)" aria-hidden="true"></div><code>--color-quote-ink</code><span class="token-value">#3b121d</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-success-500)" aria-hidden="true"></div><code>--color-success-500</code><span class="token-value">#218c21</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-white)" aria-hidden="true"></div><code>--color-white</code><span class="token-value">#fff</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-black)" aria-hidden="true"></div><code>--color-black</code><span class="token-value">#000</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-white-50)" aria-hidden="true"></div><code>--color-white-50</code><span class="token-value">rgb(255 255 255 / 50%)</span></div>
@@ -179,6 +218,11 @@
           </div>
           <h4>Semantic colours</h4>
           <div class="token-grid">
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-online)" aria-hidden="true"></div><code>--color-status-online</code><span class="token-value">var(--color-word-pill-twist)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-offline)" aria-hidden="true"></div><code>--color-status-offline</code><span class="token-value">var(--color-gray-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-status-loading)" aria-hidden="true"></div><code>--color-status-loading</code><span class="token-value">var(--color-standards-coin-gold)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-success)" aria-hidden="true"></div><code>--color-success</code><span class="token-value">var(--color-success-500)</span></div>
+            <div class="token-swatch"><div class="token-sample" style="background: var(--color-text-on-dark)" aria-hidden="true"></div><code>--color-text-on-dark</code><span class="token-value">var(--color-standards-background)</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-text-primary)" aria-hidden="true"></div><code>--color-text-primary</code><span class="token-value">var(--color-standards-screen-black)</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary)" aria-hidden="true"></div><code>--color-secondary</code><span class="token-value">var(--color-secondary-500)</span></div>
             <div class="token-swatch"><div class="token-sample" style="background: var(--color-secondary-pressed)" aria-hidden="true"></div><code>--color-secondary-pressed</code><span class="token-value">var(--color-secondary-300)</span></div>
@@ -910,6 +954,223 @@
         <div class="foundation-panel showcase-dark">
           <h4>Dark theme</h4>
           <div class="samples"><pw-countdown-digit value="08" label="Days" theme="dark"></pw-countdown-digit><pw-divider orientation="vertical" variant="primary" length="60px" decorative></pw-divider><pw-countdown-digit value="14" label="Hours" theme="dark"></pw-countdown-digit></div>
+        </div>
+      </section>
+      <section id="icon-examples" aria-labelledby="icon-examples-title">
+        <h3 id="icon-examples-title">Icons</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-icon name="status/Check.svg" size="small" label="small check"></pw-icon>
+            <pw-icon name="status/Check.svg" size="medium" label="medium check"></pw-icon>
+            <pw-icon name="status/Check.svg" size="large" label="large check"></pw-icon>
+            <pw-icon name="status/Check.svg" size="xlarge" label="xlarge check"></pw-icon>
+            <pw-icon name="navigation/ArrowForward.svg" color="var(--color-secondary)" label="Next"></pw-icon>
+            <pw-icon name="navigation/SuccessIcon.svg" mode="original" size="xlarge" label="Success"></pw-icon></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-icon theme="dark" name="status/Check.svg" size="small" label="small check"></pw-icon>
+            <pw-icon theme="dark" name="status/Check.svg" size="medium" label="medium check"></pw-icon>
+            <pw-icon theme="dark" name="status/Check.svg" size="large" label="large check"></pw-icon>
+            <pw-icon theme="dark" name="status/Check.svg" size="xlarge" label="xlarge check"></pw-icon>
+            <pw-icon theme="dark" name="navigation/ArrowForward.svg" color="var(--color-secondary)" label="Next"></pw-icon>
+            <pw-icon theme="dark" name="navigation/SuccessIcon.svg" mode="original" size="xlarge" label="Success"></pw-icon></div>
+        </div>
+      </section>
+      <section id="avatar-examples" aria-labelledby="avatar-examples-title">
+        <h3 id="avatar-examples-title">Avatars</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="atom-grid"><div class="atom-example"><span>small</span><div class="samples"><pw-avatar size="small" variant="placeholder"></pw-avatar>
+            <pw-avatar size="small" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="small" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div>
+<div class="atom-example"><span>medium</span><div class="samples"><pw-avatar size="medium" variant="placeholder"></pw-avatar>
+            <pw-avatar size="medium" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="medium" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div>
+<div class="atom-example"><span>large</span><div class="samples"><pw-avatar size="large" variant="placeholder"></pw-avatar>
+            <pw-avatar size="large" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="large" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="atom-grid"><div class="atom-example"><span>small</span><div class="samples"><pw-avatar size="small" variant="placeholder"></pw-avatar>
+            <pw-avatar size="small" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="small" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div>
+<div class="atom-example"><span>medium</span><div class="samples"><pw-avatar size="medium" variant="placeholder"></pw-avatar>
+            <pw-avatar size="medium" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="medium" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div>
+<div class="atom-example"><span>large</span><div class="samples"><pw-avatar size="large" variant="placeholder"></pw-avatar>
+            <pw-avatar size="large" variant="initials" initials="PW" label="PW"></pw-avatar>
+            <pw-avatar size="large" variant="photo" src="./images/logos/logo-bug-light-large.svg" label="Example brand artwork"></pw-avatar></div></div></div>
+        </div>
+      </section>
+      <section id="status-dot-examples" aria-labelledby="status-dot-examples-title">
+        <h3 id="status-dot-examples-title">Status dots</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><span class="atom-inline"><pw-status-dot state="online"></pw-status-dot> online</span>
+            <span class="atom-inline"><pw-status-dot state="offline"></pw-status-dot> offline</span>
+            <span class="atom-inline"><pw-status-dot state="unread"></pw-status-dot> unread</span>
+            <span class="atom-inline"><pw-status-dot state="read"></pw-status-dot> read</span></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><span class="atom-inline"><pw-status-dot state="online"></pw-status-dot> online</span>
+            <span class="atom-inline"><pw-status-dot state="offline"></pw-status-dot> offline</span>
+            <span class="atom-inline"><pw-status-dot state="unread"></pw-status-dot> unread</span>
+            <span class="atom-inline"><pw-status-dot state="read"></pw-status-dot> read</span></div>
+        </div>
+      </section>
+      <section id="loader-status-examples" aria-labelledby="loader-status-examples-title">
+        <h3 id="loader-status-examples-title">Loader statuses</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-loader-status state="loading"></pw-loader-status>
+            <pw-loader-status state="success"></pw-loader-status>
+            <pw-loader-status state="error"></pw-loader-status></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-loader-status theme="dark" state="loading"></pw-loader-status>
+            <pw-loader-status theme="dark" state="success"></pw-loader-status>
+            <pw-loader-status theme="dark" state="error"></pw-loader-status></div>
+        </div>
+      </section>
+      <section id="loading-spinner-examples" aria-labelledby="loading-spinner-examples-title">
+        <h3 id="loading-spinner-examples-title">Loading spinners</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-loading-spinner size="small"></pw-loading-spinner>
+            <pw-loading-spinner size="medium"></pw-loading-spinner>
+            <pw-loading-spinner size="large"></pw-loading-spinner></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-loading-spinner theme="dark" size="small"></pw-loading-spinner>
+            <pw-loading-spinner theme="dark" size="medium"></pw-loading-spinner>
+            <pw-loading-spinner theme="dark" size="large"></pw-loading-spinner></div>
+        </div>
+      </section>
+      <section id="pattern-badge-examples" aria-labelledby="pattern-badge-examples-title">
+        <h3 id="pattern-badge-examples-title">Pattern badges</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-pattern-badge>FRAME TALE PATTERN</pw-pattern-badge>
+            <pw-pattern-badge>STORY PATTERN</pw-pattern-badge></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-pattern-badge>FRAME TALE PATTERN</pw-pattern-badge>
+            <pw-pattern-badge>STORY PATTERN</pw-pattern-badge></div>
+        </div>
+      </section>
+      <section id="step-label-examples" aria-labelledby="step-label-examples-title">
+        <h3 id="step-label-examples-title">Step labels</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-step-label size="small" number="1">Step label</pw-step-label>
+            <pw-step-label size="large" number="2">Step label</pw-step-label></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-step-label theme="dark" size="small" number="1">Step label</pw-step-label>
+            <pw-step-label theme="dark" size="large" number="2">Step label</pw-step-label></div>
+        </div>
+      </section>
+      <section id="image-thumbnail-examples" aria-labelledby="image-thumbnail-examples-title">
+        <h3 id="image-thumbnail-examples-title">Image thumbnails</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-image-thumbnail alt="No image"></pw-image-thumbnail>
+            <pw-image-thumbnail src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-image-thumbnail></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-image-thumbnail alt="No image"></pw-image-thumbnail>
+            <pw-image-thumbnail src="./images/logos/logo-bug-light-large.svg" alt="Example artwork"></pw-image-thumbnail></div>
+        </div>
+      </section>
+      <section id="quote-card-examples" aria-labelledby="quote-card-examples-title">
+        <h3 id="quote-card-examples-title">Quote cards</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <pw-quote-card attribution="Example attribution">A sample quotation about the joy of creating stories.</pw-quote-card>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <pw-quote-card theme="dark" attribution="Example attribution">A sample quotation about the joy of creating stories.</pw-quote-card>
+        </div>
+      </section>
+      <section id="about-card-examples" aria-labelledby="about-card-examples-title">
+        <h3 id="about-card-examples-title">About cards</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <pw-about-card src="./images/logos/logo-bug-light-large.svg" alt="Brand artwork used as a photo placeholder"><strong>Bold highlight</strong> with supporting text</pw-about-card>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <pw-about-card theme="dark" src="./images/logos/logo-bug-light-large.svg" alt="Brand artwork used as a photo placeholder"><strong>Bold highlight</strong> with supporting text</pw-about-card>
+        </div>
+      </section>
+      <section id="plan-badge-examples" aria-labelledby="plan-badge-examples-title">
+        <h3 id="plan-badge-examples-title">Plan badges</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-plan-badge tier="Starter" size="regular"></pw-plan-badge>
+            <pw-plan-badge tier="Starter" size="compact"></pw-plan-badge></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-plan-badge theme="dark" tier="Starter" size="regular"></pw-plan-badge>
+            <pw-plan-badge theme="dark" tier="Starter" size="compact"></pw-plan-badge></div>
+        </div>
+      </section>
+      <section id="game-info-examples" aria-labelledby="game-info-examples-title">
+        <h3 id="game-info-examples-title">Game information pills</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="samples"><pw-game-info icon="user/Diversity3.svg">1–4 Players or Teams</pw-game-info>
+            <pw-game-info icon="user/Person.svg">14+</pw-game-info>
+            <pw-game-info icon="setting/Schedule.svg">1–2 Hours</pw-game-info></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="samples"><pw-game-info icon="user/Diversity3.svg">1–4 Players or Teams</pw-game-info>
+            <pw-game-info icon="user/Person.svg">14+</pw-game-info>
+            <pw-game-info icon="setting/Schedule.svg">1–2 Hours</pw-game-info></div>
+        </div>
+      </section>
+      <section id="success-icon-examples" aria-labelledby="success-icon-examples-title">
+        <h3 id="success-icon-examples-title">Success icons</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <pw-success-icon label="Success"></pw-success-icon>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <pw-success-icon label="Success"></pw-success-icon>
+        </div>
+      </section>
+      <section id="time-slot-cell-examples" aria-labelledby="time-slot-cell-examples-title">
+        <h3 id="time-slot-cell-examples-title">Time slot cells</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <div class="slot-example"><pw-time-slot-cell></pw-time-slot-cell><pw-time-slot-cell></pw-time-slot-cell><pw-time-slot-cell last></pw-time-slot-cell></div>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <div class="slot-example"><pw-time-slot-cell></pw-time-slot-cell><pw-time-slot-cell></pw-time-slot-cell><pw-time-slot-cell last></pw-time-slot-cell></div>
+        </div>
+      </section>
+      <section id="list-item-examples" aria-labelledby="list-item-examples-title">
+        <h3 id="list-item-examples-title">Benefit list items</h3>
+        <div class="foundation-panel">
+          <h4>Light theme</h4>
+          <ul class="atom-list"><li><pw-list-item>Create your own story</pw-list-item></li><li><pw-list-item>Explore different plot patterns</pw-list-item></li></ul>
+        </div>
+        <div class="foundation-panel showcase-dark">
+          <h4>Dark theme</h4>
+          <ul class="atom-list"><li><pw-list-item theme="dark">Create your own story</pw-list-item></li><li><pw-list-item theme="dark">Explore different plot patterns</pw-list-item></li></ul>
         </div>
       </section>
     </section>

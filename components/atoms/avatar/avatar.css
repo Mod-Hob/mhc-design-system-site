@@ -1,0 +1,12 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+:host { --avatar-size: var(--size-8); --initial-size: var(--text-tiny); }
+:host([size="medium"]) { --avatar-size: var(--size-10); --initial-size: var(--text-small); }
+:host([size="large"]) { --avatar-size: var(--size-16); --initial-size: var(--text-avatar-large); }
+.avatar { position: relative; display: inline-grid; place-items: center; width: var(--avatar-size); height: var(--avatar-size); overflow: hidden; border-radius: var(--radius-full); }
+.placeholder,.photo { background: var(--color-surface-page); outline: var(--border-width-default) solid var(--color-accent); outline-offset: -1px; }
+.photo { object-fit: cover; }
+.initials { background: var(--color-secondary); color: var(--color-on-secondary); font: var(--font-weight-bold) var(--initial-size)/1 var(--font-family-quicksand); }
+.placeholder::before,.placeholder::after { content:""; position:absolute; left:50%; transform:translateX(-50%); border-radius:var(--radius-full); background:var(--color-secondary); }
+.placeholder::before { top:20%;width:28%;height:28%; }
+.placeholder::after { top:55%;width:50%;height:40%; }

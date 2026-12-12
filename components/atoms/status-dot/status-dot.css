@@ -1,0 +1,7 @@
+:host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
+*, *::before, *::after { box-sizing: border-box; }
+.dot { display:block;width:var(--size-status-dot);height:var(--size-status-dot);border-radius:var(--radius-full);background:var(--color-status-offline); }
+:host([state="online"]) .dot { background:var(--color-status-online); }
+:host([state="unread"]) .dot { background:var(--color-status-unread); }
+:host([state="read"]) .dot { background:radial-gradient(circle,transparent 35%,var(--color-status-offline) 35%); }
+@media (forced-colors:active) { .dot { border:1px solid CanvasText; } }
