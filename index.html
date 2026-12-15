@@ -79,6 +79,8 @@
     .organism-example { display:grid;justify-items:start;gap:var(--space-4);min-width:0; }
     .organism-note { font-size:var(--text-small);line-height:var(--line-height-small); }
     .organism-narrow { width:min(100%,20rem); }
+    .organism-wide { grid-template-columns:1fr; }
+    .organism-wide .organism-example { justify-items:stretch; }
     .organism-action-result { display:block;font-size:var(--text-small); }
     .foundation-panel,.showcase-category,.organism-example,.samples { min-width:0; }
     .foundation-panel > *, .samples > * { max-width:100%;min-width:0; }
@@ -163,6 +165,13 @@
   <script type="module" src="./components/organisms/brand-hero-block/brand-hero-block.js"></script>
   <script type="module" src="./components/organisms/auth-welcome-panel/auth-welcome-panel.js"></script>
   <script type="module" src="./components/organisms/profile-nav/profile-nav.js"></script>
+  <script type="module" src="./components/organisms/modal/modal.js"></script>
+  <script type="module" src="./components/organisms/cookie-banner/cookie-banner.js"></script>
+  <script type="module" src="./components/organisms/disconnect-banner/disconnect-banner.js"></script>
+  <script type="module" src="./components/organisms/empty-state/empty-state.js"></script>
+  <script type="module" src="./components/organisms/past-sessions-header/past-sessions-header.js"></script>
+  <script type="module" src="./components/organisms/session-history-card/session-history-card.js"></script>
+  <script type="module" src="./components/organisms/story-history-card/story-history-card.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#showcase-main">Skip to content</a>
@@ -271,6 +280,13 @@
           <li><a href="#organism-brand-hero-block">Brand hero blocks</a></li>
           <li><a href="#organism-auth-welcome-panel">Authentication welcome panels</a></li>
           <li><a href="#organism-profile-nav">Profile navigation</a></li>
+          <li><a href="#organism-modal">Modals</a></li>
+          <li><a href="#organism-cookie-banner">Cookie banners</a></li>
+          <li><a href="#organism-disconnect-banner">Disconnect banners</a></li>
+          <li><a href="#organism-empty-state">Empty states</a></li>
+          <li><a href="#organism-past-sessions-header">Past sessions headers</a></li>
+          <li><a href="#organism-session-history-card">Session history cards</a></li>
+          <li><a href="#organism-story-history-card">Story history cards</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -1696,6 +1712,48 @@
         <div class="foundation-panel"><h4>Light theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-profile-nav theme="light" size="desktop"></pw-profile-nav></div><div class="organism-example"><h5>Tablet</h5><pw-profile-nav theme="light" size="tablet"></pw-profile-nav></div><div class="organism-example"><h5>Mobile</h5><pw-profile-nav theme="light" size="mobile"></pw-profile-nav></div></div><div class="organism-example"><h5>Automatic layout (narrow container)</h5><div class="organism-narrow"><pw-profile-nav theme="light" size="auto"></pw-profile-nav></div></div></div>
         <div class="foundation-panel showcase-dark"><h4>Dark theme</h4><div class="organism-grid"><div class="organism-example"><h5>Desktop</h5><pw-profile-nav theme="dark" size="desktop"></pw-profile-nav></div><div class="organism-example"><h5>Tablet</h5><pw-profile-nav theme="dark" size="tablet"></pw-profile-nav></div><div class="organism-example"><h5>Mobile</h5><pw-profile-nav theme="dark" size="mobile"></pw-profile-nav></div></div><div class="organism-example"><h5>Automatic layout (narrow container)</h5><div class="organism-narrow"><pw-profile-nav theme="dark" size="auto"></pw-profile-nav></div></div></div>
       </section>
+      <section id="organism-modal" aria-labelledby="organism-modal-title">
+        <h3 id="organism-modal-title">Modals</h3>
+        <div class="foundation-panel"><p class="organism-note">Opens as a native dialog. Escape, the backdrop or an action closes it. Demo actions only close the dialog.</p>
+<div class="organism-grid"><div class="organism-example"><h5>Default</h5><pw-button class="modal-open" data-modal="demo-modal">Open modal</pw-button><pw-modal id="demo-modal" heading="Leave the session?" subtitle="Your story is saved">Your cards and story stay as they are. You can come back to this session from your dashboard.<pw-button slot="actions" variant="secondary" class="modal-close">Stay</pw-button><pw-button slot="actions" class="modal-close">Leave</pw-button></pw-modal></div><div class="organism-example"><h5>Danger</h5><pw-button class="modal-open" data-modal="demo-modal-danger">Open danger modal</pw-button><pw-modal id="demo-modal-danger" variant="danger" heading="Delete account?" subtitle="This cannot be undone">Example copy: deleting the account removes its worlds, cards and stories.<pw-button slot="actions" variant="secondary" class="modal-close">Cancel</pw-button><pw-button slot="actions" class="modal-close">Delete</pw-button></pw-modal></div></div>
+</div>
+      </section>
+      <section id="organism-cookie-banner" aria-labelledby="organism-cookie-banner-title">
+        <h3 id="organism-cookie-banner-title">Cookie banners</h3>
+        <div class="foundation-panel"><p class="organism-note">Sample copy; Accept and Manage only report the event in this showcase.</p>
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Default</h5><pw-cookie-banner>We use cookies to keep you signed in and to remember your settings.</pw-cookie-banner></div></div>
+</div>
+      </section>
+      <section id="organism-disconnect-banner" aria-labelledby="organism-disconnect-banner-title">
+        <h3 id="organism-disconnect-banner-title">Disconnect banners</h3>
+        <div class="foundation-panel">
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Default</h5><pw-disconnect-banner>Connection lost. Trying to reconnect to the session…</pw-disconnect-banner></div><div class="organism-example"><h5>Retrying</h5><pw-disconnect-banner busy>Reconnecting…</pw-disconnect-banner></div></div>
+</div>
+      </section>
+      <section id="organism-empty-state" aria-labelledby="organism-empty-state-title">
+        <h3 id="organism-empty-state-title">Empty states</h3>
+        <div class="foundation-panel">
+<div class="organism-grid"><div class="organism-example"><h5>With action</h5><pw-empty-state heading="No stories yet" action-label="Back to dashboard" action-href="#organism-empty-state">Finish a session to see its story here.</pw-empty-state></div><div class="organism-example"><h5>Message only</h5><pw-empty-state icon="status/Info.svg" heading="No sessions booked">Book a Play &amp; Ponder session to see it here.</pw-empty-state></div></div>
+</div>
+      </section>
+      <section id="organism-past-sessions-header" aria-labelledby="organism-past-sessions-header-title">
+        <h3 id="organism-past-sessions-header-title">Past sessions headers</h3>
+        <div class="foundation-panel">
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Default</h5><pw-past-sessions-header>3 stories completed · 2 saves left</pw-past-sessions-header></div></div>
+</div>
+      </section>
+      <section id="organism-session-history-card" aria-labelledby="organism-session-history-card-title">
+        <h3 id="organism-session-history-card-title">Session history cards</h3>
+        <div class="foundation-panel"><p class="organism-note">Sample hosts, dates and costs.</p>
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Confirmed</h5><pw-session-history-card status="confirmed" status-label="Confirmed" host="Avery Lane" heading="Play &amp; Ponder: Winter Tales" meta="Tue 12 Jan · 7:00 pm" reservation="2 seats" cost="4" action-label="View booking" action-href="#organism-session-history-card"></pw-session-history-card></div><div class="organism-example"><h5>Pending</h5><pw-session-history-card status="pending" status-label="Pending" host="Avery Lane" heading="Play &amp; Ponder: Myths Retold" meta="Fri 22 Jan · 6:30 pm" reservation="Waitlist" cost="2"></pw-session-history-card></div><div class="organism-example"><h5>Cancelled</h5><pw-session-history-card status="cancelled" status-label="Cancelled" host="Avery Lane" heading="Play &amp; Ponder: Sea Stories" meta="Mon 4 Jan · 7:00 pm" reservation="1 seat" cost="2"></pw-session-history-card></div><div class="organism-example"><h5>Completed</h5><pw-session-history-card status="completed" status-label="Completed" host="Avery Lane" heading="Play &amp; Ponder: First Lines" meta="Sat 19 Dec · 3:00 pm" reservation="1 seat" cost="2" action-label="Read the story" action-href="#organism-session-history-card"></pw-session-history-card></div></div>
+</div>
+      </section>
+      <section id="organism-story-history-card" aria-labelledby="organism-story-history-card-title">
+        <h3 id="organism-story-history-card-title">Story history cards</h3>
+        <div class="foundation-panel"><p class="organism-note">Sample stories.</p>
+<div class="organism-grid"><div class="organism-example"><h5>Card</h5><pw-story-history-card heading="The Lighthouse Keeper" pattern="Hero's Journey" minutes="25 min" meta="12 Dec · 4 players" excerpt="The lamp had not gone out in forty years, until the night the stranger came ashore." href="#organism-story-history-card" share-href="#organism-story-history-card"></pw-story-history-card></div><div class="organism-example"><h5>Draft</h5><pw-story-history-card heading="A Manual for a Soul" pattern="Three Acts" draft="In progress" meta="10 Dec · 2 players" excerpt="Chapter one begins with a list of instructions nobody asked for." href="#organism-story-history-card"></pw-story-history-card></div></div><div class="organism-grid organism-wide"><div class="organism-example"><h5>Row</h5><pw-story-history-card layout="row" heading="The Lighthouse Keeper" pattern="Hero's Journey" minutes="25 min" meta="12 Dec · 4 players" excerpt="The lamp had not gone out in forty years." href="#organism-story-history-card" share-href="#organism-story-history-card"></pw-story-history-card></div></div>
+</div>
+      </section>
     </section>
     <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
       <h2 id="implementation-examples-title">Implementation examples</h2>
@@ -1777,6 +1835,24 @@
           nav.after(output);
         }
         output.textContent = "Demo selection: " + event.detail.value;
+      });
+    }
+    for (const button of document.querySelectorAll(".modal-open")) {
+      button.addEventListener("click", () => document.getElementById(button.dataset.modal).showModal());
+    }
+    for (const button of document.querySelectorAll(".modal-close")) {
+      button.addEventListener("click", () => button.closest("pw-modal").close());
+    }
+    for (const banner of document.querySelectorAll("pw-cookie-banner, pw-disconnect-banner, pw-past-sessions-header")) {
+      for (const type of ["accept", "manage", "retry", "change"]) banner.addEventListener(type, event => {
+        let output = banner.nextElementSibling;
+        if (!output || !output.classList.contains("organism-action-result")) {
+          output = document.createElement("output");
+          output.className = "organism-action-result";
+          output.setAttribute("aria-live", "polite");
+          banner.after(output);
+        }
+        output.textContent = "Demo event: " + type + (event.detail ? " " + JSON.stringify(event.detail) : "");
       });
     }
     form.addEventListener("submit", event => {
