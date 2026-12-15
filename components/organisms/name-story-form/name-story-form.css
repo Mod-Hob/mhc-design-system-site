@@ -1,4 +1,4 @@
-:host { display:block; max-inline-size:100%; color:var(--color-text-primary); font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-family-barlow); }
+:host { display:block; max-inline-size:100%; color:var(--color-text-primary); font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body); }
 :host([theme="dark"]) { color:var(--color-text-on-dark); }
 *,*::before,*::after { box-sizing:border-box; }
 h2,p,ul { margin:0; }
@@ -8,11 +8,11 @@ button:disabled { cursor:not-allowed; opacity:var(--opacity-disabled); }
 :host{width:min(100%,var(--size-name-story));}
 form { display:grid;gap:var(--space-8);padding:clamp(var(--space-5),5vw,var(--space-8));border:var(--border-width-medium) solid var(--color-accent);border-radius:var(--radius-2xl);background:var(--color-white-50);color:var(--color-text-primary); }
 .fields,.submit { display:grid;gap:var(--space-4); }
-h2 { color:var(--color-secondary);font:var(--font-weight-semibold) var(--size-10)/1.2 var(--font-family-barlow-condensed); }
+h2 { color:var(--color-secondary);font:var(--font-weight-semibold) var(--size-10)/1.2 var(--font-label); }
 .description { color:var(--color-text-standards); }
 pw-input { width:100%; }
 pw-button::part(button) { width:100%;white-space:normal; }
-.note,.message { text-align:center;font:var(--font-weight-medium) var(--text-small)/var(--line-height-small) var(--font-family-barlow); }
+.note,.message { text-align:center;font:var(--font-weight-medium) var(--text-small)/var(--line-height-small) var(--font-body); }
 ::slotted([slot="note"]) { color:inherit; }
 :host([state="error"]) .message { color:var(--color-error); }
 :host([theme="dark"]) form { background:var(--color-standards-screen-black);color:var(--color-text-on-dark); }

@@ -1,6 +1,6 @@
 :host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
 *, *::before, *::after { box-sizing: border-box; }
-.plan { display:inline-grid;justify-items:center;font-family:var(--font-family-barlow-condensed); }
+.plan { display:inline-grid;justify-items:center;font-family:var(--font-label); }
 .tier { color:var(--color-secondary);font-size:var(--text-large);font-weight:var(--font-weight-medium);line-height:1.2; }
 small { color:var(--color-text-primary);font-size:var(--text-tiny);font-weight:var(--font-weight-semibold);line-height:1.1667; }
 :host([size="compact"]) .tier { font-size:var(--text-regular);line-height:1.4; }

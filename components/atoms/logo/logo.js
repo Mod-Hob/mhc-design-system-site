@@ -1,5 +1,8 @@
 import { LitElement, html } from "lit";
 
+// The game's name comes from <html data-brand> (set from BRAND_NAME), so a rebrand needs no change here.
+const brandName = () => document.documentElement.dataset.brand || "PlotWeaver";
+
 // Dimensions are the intrinsic dimensions of the original SVG brand assets.
 const assets = {
     "bug": {
@@ -75,7 +78,7 @@ export class PWLogo extends LitElement {
         this.size = "small";
         this.theme = "light";
         this.href = "";
-        this.alt = "PlotWeaver";
+        this.alt = brandName();
         this.width = "";
     }
     get asset() {
@@ -101,7 +104,7 @@ export class PWLogo extends LitElement {
         const asset = this.asset;
         const image = html`<img class="logo__image" src=${asset.src}
             width=${asset.width} height=${asset.height}
-            alt=${this.href && !this.alt ? "PlotWeaver" : this.alt ?? "PlotWeaver"}>`;
+            alt=${this.href && !this.alt ? brandName() : this.alt ?? brandName()}>`;
         return html`<link rel="stylesheet" href=${new URL("./logo.css", import.meta.url).href}>
             ${this.href ? html`<a class="logo__link" href=${this.href}>${image}</a>` : image}`;
     }

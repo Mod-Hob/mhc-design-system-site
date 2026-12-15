@@ -4,7 +4,7 @@
 :host([size="medium"]) { --spinner-size:var(--size-10);--spinner-stroke:var(--stroke-spinner-medium); }
 :host([size="large"]) { --spinner-size:var(--size-16);--spinner-stroke:var(--stroke-spinner-large); }
 :host([theme="dark"]) { --spinner-color:var(--color-secondary-300); }
-.spinner { display:block;width:var(--spinner-size);height:var(--spinner-size);border-radius:var(--radius-full);background:conic-gradient(transparent 0 25%,var(--spinner-color) 25% 100%);mask:radial-gradient(farthest-side,transparent calc(100% - var(--spinner-stroke)),#000 calc(100% - var(--spinner-stroke) + .5px));animation:spin .85s linear infinite; }
+.spinner { display:block;width:var(--spinner-size);height:var(--spinner-size);border-radius:var(--radius-full);background:conic-gradient(transparent 0 25%,var(--spinner-color) 25% 100%);mask:radial-gradient(farthest-side,transparent calc(100% - var(--spinner-stroke)),var(--color-black) calc(100% - var(--spinner-stroke) + .5px));animation:spin .85s linear infinite; }
 @keyframes spin { to { transform:rotate(1turn); } }
 @media (prefers-reduced-motion:reduce) { .spinner { animation:none; } }
 @media (forced-colors:active) { .spinner { background:none;mask:none;border:var(--spinner-stroke) solid CanvasText;border-right-color:transparent; } }

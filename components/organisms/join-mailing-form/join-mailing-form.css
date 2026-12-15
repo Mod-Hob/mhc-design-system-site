@@ -1,4 +1,4 @@
-:host { display:block; max-inline-size:100%; color:var(--color-text-primary); font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-family-barlow); }
+:host { display:block; max-inline-size:100%; color:var(--color-text-primary); font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body); }
 :host([theme="dark"]) { color:var(--color-text-on-dark); }
 *,*::before,*::after { box-sizing:border-box; }
 h2,p,ul { margin:0; }
@@ -14,7 +14,7 @@ form,.fields,.submit { display:grid;gap:var(--space-4); }
 pw-input { width:100%;min-width:0; }
 pw-button { display:block; }
 pw-button::part(button) { width:100%;white-space:normal; }
-.privacy { text-align:center;font:var(--font-weight-medium) var(--text-regular)/var(--line-height-card-copy) var(--font-family-barlow-condensed); }
+.privacy { text-align:center;font:var(--font-weight-medium) var(--text-regular)/var(--line-height-card-copy) var(--font-label); }
 .privacy:empty { display:none; }
 .message { text-align:center;overflow-wrap:anywhere; }
 :host([state="error"]) .message { color:var(--color-error); }

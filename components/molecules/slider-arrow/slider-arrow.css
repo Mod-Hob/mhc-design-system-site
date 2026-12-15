@@ -1,4 +1,4 @@
-:host {display:block;max-width:100%;color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-family-barlow);}
+:host {display:block;max-width:100%;color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body);}
 :host([theme="dark"]){color:var(--color-text-on-dark);}
 *,*::before,*::after{box-sizing:border-box;}
 h2,h3,p,figure,ul,ol{margin:0;}

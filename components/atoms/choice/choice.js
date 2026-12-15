@@ -21,6 +21,7 @@ export class PWChoice extends LitElement {
     connectedCallback() {
         super.connectedCallback();
         installStylesheet(this, new URL("./choice.css", import.meta.url).href);
+        if (this.constructor.stylesheet) installStylesheet(this, this.constructor.stylesheet);  // the checkbox's or radio's own
     }
     get input() { return this.querySelector("input.pw-choice__input"); }
     get checked() { return this.input?.checked ?? this._pendingChecked ?? this.defaultChecked; }

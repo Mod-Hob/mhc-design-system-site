@@ -33,7 +33,7 @@
     border-radius: var(--radius-word-pill);
     background: var(--word-pill-background);
     color: var(--color-text-primary);
-    font-family: var(--font-family-barlow-condensed);
+    font-family: var(--font-label);
     font-weight: var(--font-weight-semibold);
     font-size: var(--word-pill-font-size);
     line-height: 1.2;

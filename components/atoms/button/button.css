@@ -4,7 +4,7 @@
   --button-icon-color: currentColor;
   display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center;
   border: var(--border-width-default) solid transparent; color: var(--color-text-primary);
-  font-family: var(--font-family-barlow); font-weight: var(--font-weight-semibold);
+  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
   line-height: normal; text-align: center; text-decoration: none; white-space: normal; overflow-wrap:anywhere; max-inline-size:100%; cursor: pointer;
 }
 .button.large { gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-button); }

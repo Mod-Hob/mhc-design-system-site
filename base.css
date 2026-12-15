@@ -129,11 +129,72 @@
   --radius-2xl: var(--size-6);
   --radius-full: 9999px;
 
+  /* Story Element deck colours (printed cards). A World Builder theme overrides these. */
+  --deck-character: #ca7040;
+  --deck-setting: var(--color-secondary);
+  --deck-theme: #edb54c;
+  --deck-conflict: #31a4b0;
+  --deck-twist: #729a3f;
+  --deck-object: #63659f;
+  --deck-genre: #e57784;
+
+  /* More surface and text colours used by templates and pages */
+  --color-wood: #3b2a20;                 /* behind the wood texture while it loads */
+  --color-text-hint: #5b5346;            /* small hints on settings pages */
+  --color-text-placeholder: #b8ae92;     /* empty editor prompt */
+  --color-border-tabs: #b9b09a;          /* line under tab rows */
+  --color-success-soft: #9cc39f;         /* "all owned" outline */
+  --color-pattern-border: #e59501;       /* Plot Pattern card outline */
+
+  /* Colour channels for see-through shades and shadows: rgb(var(--rgb-ink) / 25%).
+     Keep them in step with the colours they come from when rebranding. */
+  --rgb-ink: 56 46 7;          /* --color-text-primary */
+  --rgb-black: 0 0 0;
+  --rgb-white: 255 255 255;
+  --rgb-gold: 224 168 0;       /* the accent gold */
+  --rgb-wood-scrim: 20 12 8;   /* dark wash over the wood texture */
+
+  /* Fine type scale: in-between sizes used by templates and pages (name = rem x 100).
+     Retune or merge them here; nothing else holds a font size. */
+  --text-scale-070: 0.7rem;
+  --text-scale-072: 0.72rem;
+  --text-scale-080: 0.8rem;
+  --text-scale-085: 0.85rem;
+  --text-scale-090: 0.9rem;
+  --text-scale-095: 0.95rem;
+  --text-scale-105: 1.05rem;
+  --text-scale-110: 1.1rem;
+  --text-scale-115: 1.15rem;
+  --text-scale-120: 1.2rem;
+  --text-scale-130: 1.3rem;
+  --text-scale-135: 1.35rem;
+  --text-scale-138: 1.375rem;
+  --text-scale-140: 1.4rem;
+  --text-scale-145: 1.45rem;
+  --text-scale-150: 1.5rem;
+  --text-scale-160: 1.6rem;
+  --text-scale-162: 1.625rem;
+  --text-scale-175: 1.75rem;
+  --text-scale-190: 1.9rem;
+  --text-scale-200: 2rem;
+  --text-scale-225: 2.25rem;
+  --text-scale-260: 2.6rem;
+  --text-scale-350: 3.5rem;
+
+  --text-relative-small: 0.85em;  /* captions sized from their parent */
+
   /* Typography — families and weights */
   --font-family-barlow: "Barlow", sans-serif;
   --font-family-barlow-condensed: "Barlow Condensed", sans-serif;
   --font-family-barlow-semi-condensed: "Barlow Semi Condensed", sans-serif;
   --font-family-quicksand: "Quicksand", sans-serif;
+
+  /* Typography — roles. Components, templates and pages use these, never a font's own name,
+     so a rebrand (or a World Builder theme) changes the families above and nothing else. */
+  --font-heading: var(--font-family-quicksand);                 /* h1, h2, h4, display text */
+  --font-subheading: var(--font-family-barlow-semi-condensed);  /* h3, h6, small caps lines */
+  --font-label: var(--font-family-barlow-condensed);            /* h5, buttons, pills, labels */
+  --font-body: var(--font-family-barlow);                       /* paragraphs and UI text */
 
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -333,7 +394,7 @@ body {
   margin: 0;
   color: var(--color-text-primary);
   background: var(--color-surface-page);
-  font-family: var(--font-family-barlow);
+  font-family: var(--font-body);
   font-size: var(--text-regular);
   font-weight: var(--font-weight-medium);
   line-height: 1.5;
@@ -362,7 +423,7 @@ button {
 
 a {
   color: var(--color-secondary);
-  font-family: var(--font-family-barlow);
+  font-family: var(--font-body);
   font-size: var(--text-link);
   font-weight: var(--font-weight-medium);
 }
@@ -379,7 +440,7 @@ p {
 
 h1 {
   color: var(--color-secondary);
-  font-family: var(--font-family-quicksand);
+  font-family: var(--font-heading);
   font-size: var(--text-h1);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-h1);
@@ -387,7 +448,7 @@ h1 {
 
 h2 {
   color: var(--color-secondary);
-  font-family: var(--font-family-quicksand);
+  font-family: var(--font-heading);
   font-size: var(--text-h2);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-h2);
@@ -395,7 +456,7 @@ h2 {
 
 h3 {
   color: var(--color-secondary);
-  font-family: var(--font-family-barlow-semi-condensed);
+  font-family: var(--font-subheading);
   font-size: var(--text-h3);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-h3);
@@ -403,7 +464,7 @@ h3 {
 
 h4 {
   color: var(--color-secondary);
-  font-family: var(--font-family-quicksand);
+  font-family: var(--font-heading);
   font-size: var(--text-h4);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-h4);
@@ -411,7 +472,7 @@ h4 {
 
 h5 {
   color: var(--color-secondary);
-  font-family: var(--font-family-barlow-condensed);
+  font-family: var(--font-label);
   font-size: var(--text-h5);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-h5);
@@ -419,14 +480,14 @@ h5 {
 
 h6 {
   color: var(--color-secondary);
-  font-family: var(--font-family-barlow-semi-condensed);
+  font-family: var(--font-subheading);
   font-size: var(--text-h6);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-h6);
 }
 
 p {
-  font-family: var(--font-family-barlow);
+  font-family: var(--font-body);
   font-size: var(--text-paragraph);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-paragraph);

@@ -1,5 +1,5 @@
 pw-toggle {display:inline-block;max-width:100%;}
-pw-toggle .pw-toggle {display:inline-flex;align-items:center;gap:var(--space-2);color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-family-barlow);cursor:pointer;}
+pw-toggle .pw-toggle {display:inline-flex;align-items:center;gap:var(--space-2);color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body);cursor:pointer;}
 pw-toggle[theme="dark"] .pw-toggle {color:var(--color-text-on-dark);}
 pw-toggle .pw-toggle__input {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 pw-toggle .pw-toggle__track {position:relative;display:inline-block;flex:0 0 auto;width:var(--size-10);height:var(--size-6);border-radius:var(--radius-full);background:var(--color-secondary);}

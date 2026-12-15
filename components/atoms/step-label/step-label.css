@@ -4,4 +4,4 @@
 :host([size="large"]) { --step-size:var(--size-8);--step-gap:var(--space-3);--step-font-size:var(--text-regular); }
 :host([theme="dark"]) { --step-color:var(--color-text-on-dark); }
 .step { display:inline-flex;align-items:center;gap:var(--step-gap);color:var(--step-color); }
-.number { display:inline-grid;flex:0 0 var(--step-size);place-items:center;width:var(--step-size);height:var(--step-size);border-radius:var(--radius-full);background:var(--color-secondary);color:var(--color-standards-background);font:var(--font-weight-semibold) var(--step-font-size)/1.2 var(--font-family-barlow-condensed); }
+.number { display:inline-grid;flex:0 0 var(--step-size);place-items:center;width:var(--step-size);height:var(--step-size);border-radius:var(--radius-full);background:var(--color-secondary);color:var(--color-standards-background);font:var(--font-weight-semibold) var(--step-font-size)/1.2 var(--font-label); }

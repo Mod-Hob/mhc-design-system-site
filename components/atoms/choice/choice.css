@@ -1,4 +1,5 @@
-/* Shared checkbox and radio atom styles, scoped to their custom elements. */
+/* Shared checkbox and radio atom styles, scoped to their custom elements.
+   What only a checkbox or only a radio needs lives in checkbox.css and radio.css. */
 pw-checkbox, pw-radio {
     display: inline-block;
     --choice-border: var(--color-secondary);
@@ -15,7 +16,7 @@ pw-checkbox, pw-radio {
 :is(pw-checkbox,pw-radio) .pw-choice {
     display: inline-flex; align-items: center; gap: var(--space-2);
     width: fit-content; color: var(--choice-label-color);
-    font-family: var(--font-family-barlow); font-size: var(--text-regular);
+    font-family: var(--font-body); font-size: var(--text-regular);
     line-height: 1.25; cursor: pointer;
 }
 :is(pw-checkbox,pw-radio) .pw-choice__input {
@@ -24,24 +25,8 @@ pw-checkbox, pw-radio {
     margin: 0; border: var(--border-width-default) solid var(--choice-border);
     background: var(--choice-background); cursor: inherit;
 }
-pw-checkbox .pw-choice__input { border-radius: var(--radius-none); }
-pw-checkbox .pw-choice__input::before {
-    content: ""; width: 0.3rem; height: 0.55rem;
-    border: solid var(--color-white); border-width: 0 2px 2px 0;
-    transform: rotate(45deg) scale(0);
-}
-pw-checkbox .pw-choice__input:checked { background: var(--choice-checked-background); }
-pw-checkbox .pw-choice__input:checked::before { transform: rotate(45deg) scale(1); }
-pw-radio .pw-choice__input { border-radius: var(--radius-full); }
-pw-radio .pw-choice__input:checked {
-    background: var(--choice-background);
-    box-shadow: inset 0 0 0 var(--size-radio-ring) var(--color-secondary);
-}
 :is(pw-checkbox,pw-radio) .pw-choice__input:focus-visible {
     outline: 0; box-shadow: var(--focus-ring);
-}
-pw-radio .pw-choice__input:checked:focus-visible {
-    box-shadow: inset 0 0 0 var(--size-radio-ring) var(--color-secondary), var(--focus-ring);
 }
 :is(pw-checkbox,pw-radio) .pw-choice:has(.pw-choice__input:disabled) {
     opacity: var(--opacity-disabled); cursor: not-allowed;
@@ -49,8 +34,4 @@ pw-radio .pw-choice__input:checked:focus-visible {
 :is(pw-checkbox,pw-radio) .pw-choice__input:disabled { cursor: not-allowed; }
 @media (forced-colors: active) {
     :is(pw-checkbox,pw-radio) .pw-choice__input { appearance: auto; }
-    pw-checkbox .pw-choice__input::before { display: none; }
 }
-
-/* Keep the dark theme gold fill and use a contrasting ink checkmark. */
-pw-checkbox[theme="dark"] .pw-choice__input::before { border-color:var(--color-text-primary); }
