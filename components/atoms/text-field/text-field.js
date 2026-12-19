@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from "lit";
 import { live } from "lit/directives/live.js";
 import "../label/label.js";
+import { styleUrl } from "../../styles.js";
 
 export class PWTextField extends LitElement {
     static formAssociated = true;
@@ -92,7 +93,7 @@ export class PWTextField extends LitElement {
     }
     render() {
         const invalid = this.invalid || (this._showError && !this.validity.valid);
-        return html`<link rel="stylesheet" href=${new URL("./text-field.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/text-field", new URL("./text-field.css", import.meta.url))}>
           ${this.label ? html`<pw-label theme=${this.theme} text=${this.label} for="field" ?required=${this.required} ?disabled=${this.isDisabled} info=${this.info}><slot name="label-info" slot="info"></slot></pw-label>` : nothing}
           <div class="control ${invalid ? "control--invalid" : ""} ${this.isDisabled ? "control--disabled" : ""}">
             <slot name="prefix">${this.type === "currency" ? html`<span class="control__currency">${this.currency}</span>` : this.icon(this.prefixIcon)}</slot>

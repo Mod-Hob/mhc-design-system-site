@@ -1,4 +1,5 @@
 import { LitElement, html, nothing } from "lit";
+import { styleUrl } from "../../styles.js";
 
 export class PWLabel extends LitElement {
     static properties = {
@@ -16,7 +17,7 @@ export class PWLabel extends LitElement {
         if (!this.disabled && this.htmlFor) this.getRootNode().getElementById(this.htmlFor)?.focus();
     }
     render() {
-        return html`<link rel="stylesheet" href=${new URL("./label.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/label", new URL("./label.css", import.meta.url))}>
           <span class="label ${this.disabled ? "label--disabled" : ""}">
             <span class="label__row">
               <span @click=${this.activate}><slot>${this.text}</slot></span>

@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@400;500;600;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./themes/plotweaver.css" id="theme-stylesheet">
   <style>
     .showcase-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); }
     .showcase-header h1 { font-size: var(--text-h4); line-height: var(--line-height-h4); }
@@ -75,6 +76,7 @@
     .slot-example { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,24rem);border:var(--border-width-default) solid var(--color-secondary); }
     .atom-list { list-style:none;display:grid;gap:var(--space-4);margin:0;padding:0; }
     .molecule-tip-demo { padding: 3rem 1rem; min-height: 9rem; }
+    .template-area { padding:var(--space-4);border:1px dashed var(--color-text-primary);border-radius:var(--radius-md); }
     .organism-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));align-items:start;gap:var(--space-6); }
     .organism-example { display:grid;justify-items:start;gap:var(--space-4);min-width:0; }
     .organism-note { font-size:var(--text-small);line-height:var(--line-height-small); }
@@ -88,6 +90,8 @@
     /* Theme overrides follow all showcase layout and surface rules. */
     .showcase-dark { background: var(--color-standards-screen-black); color: var(--color-standards-warm-white); }
     .showcase-dark :is(h1, h2, h3, h4, h5, h6, legend) { color: var(--color-secondary-300); }
+    .theme-picker { display: flex; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-semibold); color: var(--color-text-on-dark); }
+    .theme-picker select { min-height: var(--size-10); padding-inline: var(--space-2); border-radius: var(--radius-md); }
   </style>
   <script type="importmap">{"imports":{"lit":"https://cdn.jsdelivr.net/npm/lit@3/+esm","lit/directives/live.js":"https://cdn.jsdelivr.net/npm/lit@3/directives/live.js/+esm"}}</script>
   <script type="module" src="./components/atoms/button/button.js"></script>
@@ -132,6 +136,17 @@
   <script type="module" src="./components/molecules/view-options/view-options.js"></script>
   <script type="module" src="./components/molecules/tooltip/tooltip.js"></script>
   <script type="module" src="./components/molecules/slider-arrow/slider-arrow.js"></script>
+  <script type="module" src="./components/molecules/selection-item/selection-item.js"></script>
+  <script type="module" src="./components/atoms/progress-bar/progress-bar.js"></script>
+  <script type="module" src="./components/molecules/stat-card/stat-card.js"></script>
+  <script type="module" src="./components/molecules/notice/notice.js"></script>
+  <script type="module" src="./components/molecules/side-menu/side-menu.js"></script>
+  <script type="module" src="./components/organisms/data-table/data-table.js"></script>
+  <script type="module" src="./components/organisms/site-header/site-header.js"></script>
+  <script type="module" src="./components/organisms/site-footer/site-footer.js"></script>
+  <script type="module" src="./components/templates/auth/auth.js"></script>
+  <script type="module" src="./components/templates/sidebar/sidebar.js"></script>
+  <script type="module" src="./components/templates/page/page.js"></script>
   <script type="module" src="./components/molecules/copy-block/copy-block.js"></script>
   <script type="module" src="./components/molecules/article-preview-card/article-preview-card.js"></script>
   <script type="module" src="./components/molecules/mailing-list/mailing-list.js"></script>
@@ -161,6 +176,7 @@
   <script type="module" src="./components/molecules/warning-banner/warning-banner.js"></script>
   <script type="module" src="./components/molecules/modal-header/modal-header.js"></script>
   <script type="module" src="./components/organisms/join-mailing-form/join-mailing-form.js"></script>
+  <script type="module" src="./components/organisms/feedback-form/feedback-form.js"></script>
   <script type="module" src="./components/organisms/name-story-form/name-story-form.js"></script>
   <script type="module" src="./components/organisms/brand-hero-block/brand-hero-block.js"></script>
   <script type="module" src="./components/organisms/auth-welcome-panel/auth-welcome-panel.js"></script>
@@ -178,6 +194,16 @@
   <header class="showcase-header showcase-dark">
     <pw-logo variant="wordmark" size="small" theme="dark" href="#showcase-main"></pw-logo>
     <h1>PlotWeaver Design System</h1>
+    <label class="theme-picker">Theme
+      <select id="theme-picker">
+        <option value="plotweaver">PlotWeaver</option>
+        <option value="modhob">Mod Hob light</option>
+        <option value="modhob-dark">Mod Hob dark</option>
+        <option value="modhob-light-hc">Mod Hob high contrast light</option>
+        <option value="modhob-dark-hc">Mod Hob high contrast dark</option>
+        <option value="wireframe">Wireframe (no theme)</option>
+      </select>
+    </label>
   </header>
   <div class="showcase-layout">
   <nav class="showcase-nav" aria-label="Design system sections">
@@ -242,6 +268,7 @@
           <li><a href="#molecule-view-options">View options</a></li>
           <li><a href="#molecule-tooltip">Tooltips</a></li>
           <li><a href="#molecule-slider-arrow">Slider arrows</a></li>
+          <li><a href="#molecule-selection-item">Selection items</a></li>
           <li><a href="#molecule-copy-block">Copy blocks</a></li>
           <li><a href="#molecule-article-preview-card">Article preview cards</a></li>
           <li><a href="#molecule-mailing-list">Mailing list</a></li>
@@ -284,9 +311,30 @@
           <li><a href="#organism-cookie-banner">Cookie banners</a></li>
           <li><a href="#organism-disconnect-banner">Disconnect banners</a></li>
           <li><a href="#organism-empty-state">Empty states</a></li>
+          <li><a href="#organism-feedback-form">Feedback forms</a></li>
           <li><a href="#organism-past-sessions-header">Past sessions headers</a></li>
           <li><a href="#organism-session-history-card">Session history cards</a></li>
           <li><a href="#organism-story-history-card">Story history cards</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#app-shell">App parts (Mod Hob tools)</a>
+        <ul>
+          <li><a href="#app-site-header">Site headers</a></li>
+          <li><a href="#app-side-menu">Side menus</a></li>
+          <li><a href="#app-stat-card">Stat cards</a></li>
+          <li><a href="#app-notice">Notices</a></li>
+          <li><a href="#app-progress-bar">Progress bars</a></li>
+          <li><a href="#app-data-table">Data tables</a></li>
+          <li><a href="#app-site-footer">Site footers</a></li>
+        </ul>
+      </div>
+      <div class="nav-group">
+        <a class="nav-category" href="#templates">Templates</a>
+        <ul>
+          <li><a href="#template-auth">Sign-in template</a></li>
+          <li><a href="#template-sidebar">Sidebar template</a></li>
+          <li><a href="#template-page">Page template</a></li>
         </ul>
       </div>
       <div class="nav-group">
@@ -1486,6 +1534,12 @@
 <pw-tooltip theme="dark" text="Details appear below." placement="bottom"></pw-tooltip>
 <pw-tooltip theme="dark" variant="rich" placement="right" heading="Tooltip title" text="More information about this feature." tone="alternate"></pw-tooltip></div></div></div>
       </section>
+      <section id="molecule-selection-item" aria-labelledby="molecule-selection-item-title"><h3 id="molecule-selection-item-title">Selection items</h3>
+        <div class="foundation-panel"><h4>Pick a player</h4><div class="samples" role="radiogroup" aria-label="Players">
+<pw-selection-item name="showcase-player" value="1" label="Player 1" icon="user/Person.svg" checked></pw-selection-item>
+<pw-selection-item name="showcase-player" value="2" label="Player 2" icon="user/Person.svg"></pw-selection-item>
+<pw-selection-item name="showcase-player" value="3" label="Player 3" icon="user/Person.svg" disabled></pw-selection-item></div></div>
+      </section>
       <section id="molecule-slider-arrow" aria-labelledby="molecule-slider-arrow-title"><h3 id="molecule-slider-arrow-title">Slider arrows</h3>
         <div class="foundation-panel"><h4>Light theme</h4><div class="samples"><pw-slider-arrow size="small" direction="previous"></pw-slider-arrow>
 <pw-slider-arrow size="small" direction="next"></pw-slider-arrow>
@@ -1736,6 +1790,11 @@
 <div class="organism-grid"><div class="organism-example"><h5>With action</h5><pw-empty-state heading="No stories yet" action-label="Back to dashboard" action-href="#organism-empty-state">Finish a session to see its story here.</pw-empty-state></div><div class="organism-example"><h5>Message only</h5><pw-empty-state icon="status/Info.svg" heading="No sessions booked">Book a Play &amp; Ponder session to see it here.</pw-empty-state></div></div>
 </div>
       </section>
+      <section id="organism-feedback-form" aria-labelledby="organism-feedback-form-title">
+        <h3 id="organism-feedback-form-title">Feedback forms</h3>
+        <p>One form for every Mod Hob app. With <code>action</code> it posts its fields (kind, title, observation, affected, journey, desired_outcome, pod, urgency, proposed_solution, evidence, can_contact, page). Without it, it fires <code>feedback-submit</code> for the page to send.</p>
+<div class="organism-grid"><div class="organism-example"><h5>In an app (pod decided by the app)</h5><pw-feedback-form show-heading show-contact cancel-href="#organism-feedback-form"></pw-feedback-form></div><div class="organism-example"><h5>In the tracker, after a failed check</h5><pw-feedback-form pods='[{"value":"pw","label":"PlotWeaver"},{"value":"house","label":"The House"}]' values='{"observation":"The timer froze at the end of act two.","urgency":"blocker"}' errors='{"title":"Please add a short title."}'></pw-feedback-form></div></div>
+      </section>
       <section id="organism-past-sessions-header" aria-labelledby="organism-past-sessions-header-title">
         <h3 id="organism-past-sessions-header-title">Past sessions headers</h3>
         <div class="foundation-panel">
@@ -1753,6 +1812,56 @@
         <div class="foundation-panel"><p class="organism-note">Sample stories.</p>
 <div class="organism-grid"><div class="organism-example"><h5>Card</h5><pw-story-history-card heading="The Lighthouse Keeper" pattern="Hero's Journey" minutes="25 min" meta="12 Dec · 4 players" excerpt="The lamp had not gone out in forty years, until the night the stranger came ashore." href="#organism-story-history-card" share-href="#organism-story-history-card"></pw-story-history-card></div><div class="organism-example"><h5>Draft</h5><pw-story-history-card heading="A Manual for a Soul" pattern="Three Acts" draft="In progress" meta="10 Dec · 2 players" excerpt="Chapter one begins with a list of instructions nobody asked for." href="#organism-story-history-card"></pw-story-history-card></div></div><div class="organism-grid organism-wide"><div class="organism-example"><h5>Row</h5><pw-story-history-card layout="row" heading="The Lighthouse Keeper" pattern="Hero's Journey" minutes="25 min" meta="12 Dec · 4 players" excerpt="The lamp had not gone out in forty years." href="#organism-story-history-card" share-href="#organism-story-history-card"></pw-story-history-card></div></div>
 </div>
+      </section>
+    </section>
+    <section class="showcase-category" id="app-shell" aria-labelledby="app-shell-title">
+      <h2 id="app-shell-title">App parts (Mod Hob tools)</h2>
+      <p>Parts from the Mod Hob Platform page in Figma, shared by the internal tools and future sites. Pick "Mod Hob light" in the Theme menu to see them as designed.</p>
+      <section id="app-site-header" aria-labelledby="app-site-header-title"><h3 id="app-site-header-title">Site headers</h3>
+        <div class="foundation-panel"><pw-site-header id="demo-site-header" logo="./images/logos/mhc-logo-horizontal-white.svg" logo-alt="Mod Hob Cooperative home" home="#app-site-header" app-title="Task &amp; effort workspace">
+          <pw-button slot="actions" variant="secondary" size="small" href="#app-site-header">Log out</pw-button></pw-site-header></div>
+      </section>
+      <section id="app-side-menu" aria-labelledby="app-side-menu-title"><h3 id="app-side-menu-title">Side menus</h3>
+        <div class="foundation-panel"><pw-side-menu id="demo-side-menu" label="Workspace" style="max-width:16rem"></pw-side-menu></div>
+      </section>
+      <section id="app-stat-card" aria-labelledby="app-stat-card-title"><h3 id="app-stat-card-title">Stat cards</h3>
+        <div class="foundation-panel"><div class="samples">
+<pw-stat-card label="Quarter EP balance" value="42 EP" hint="Confirmed · pending 3 EP kept separate"></pw-stat-card>
+<pw-stat-card label="Current bi-weekly sprint" value="12 / 21 EP" hint="Demo sprint 19 · Oct 5–18"></pw-stat-card>
+<pw-stat-card label="Active assignments" value="4 tasks" hint="2 In Dev · 1 In QA · 1 Backlog" tone="attention"></pw-stat-card></div></div>
+      </section>
+      <section id="app-notice" aria-labelledby="app-notice-title"><h3 id="app-notice-title">Notices</h3>
+        <div class="foundation-panel" style="display:grid;gap:var(--space-4)">
+<pw-notice heading="One contribution needs your attention">Review the welcome checklist: your contribution is not logged yet. Missing effort is unknown, not 0 EP.</pw-notice>
+<pw-notice heading="Deadline passed" tone="danger">Effort for sprint 18 closed on 4 October.</pw-notice>
+<pw-notice tone="plain">Confirmed contributions only.</pw-notice></div>
+      </section>
+      <section id="app-progress-bar" aria-labelledby="app-progress-bar-title"><h3 id="app-progress-bar-title">Progress bars</h3>
+        <div class="foundation-panel" style="display:grid;gap:var(--space-4);max-width:24rem">
+<pw-progress-bar label="PlotWeaver" value="30" max="42" value-text="30 EP"></pw-progress-bar>
+<pw-progress-bar label="Annual minimum" value="42" max="21" value-text="42 / 21 EP" tone="success"></pw-progress-bar>
+<pw-progress-bar label="Auxiliary to full" value="84" max="100" value-text="84 / 100 EP" tone="warning"></pw-progress-bar></div>
+      </section>
+      <section id="app-data-table" aria-labelledby="app-data-table-title"><h3 id="app-data-table-title">Data tables</h3>
+        <div class="foundation-panel"><pw-data-table id="demo-data-table" caption="Your active tasks" selectable></pw-data-table></div>
+      </section>
+      <section id="app-site-footer" aria-labelledby="app-site-footer-title"><h3 id="app-site-footer-title">Site footers</h3>
+        <div class="foundation-panel"><pw-site-footer id="demo-site-footer" logo="./images/logos/mhc-logo-horizontal.svg" logo-dark="./images/logos/mhc-logo-horizontal-white.svg" logo-alt="Mod Hob Cooperative"></pw-site-footer></div>
+      </section>
+    </section>
+    <section class="showcase-category" id="templates" aria-labelledby="templates-title">
+      <h2 id="templates-title">Templates</h2>
+      <section id="template-auth" aria-labelledby="template-auth-title"><h3 id="template-auth-title">Sign-in template</h3>
+        <p>For sign in, sign up and password pages. The welcome is optional.</p>
+        <div class="foundation-panel"><pw-auth-template><div class="template-area"><h4>Welcome</h4><p>What this place is, and what people should know first.</p></div><div class="template-area"><h4>Form</h4><p>Fields, one main button and a way to get help.</p></div></pw-auth-template></div>
+      </section>
+      <section id="template-sidebar" aria-labelledby="template-sidebar-title"><h3 id="template-sidebar-title">Sidebar template</h3>
+        <p>For settings, dashboards and workspaces. The side comes first.</p>
+        <div class="foundation-panel"><pw-sidebar-template side="large" width="wide"><div class="template-area"><h4>Side</h4><p>A menu or a profile.</p></div><div class="template-area"><h4>Main content</h4><p>The page itself.</p></div></pw-sidebar-template></div>
+      </section>
+      <section id="template-page" aria-labelledby="template-page-title"><h3 id="template-page-title">Page template</h3>
+        <p>For standard pages: full width, narrow for forms, or article for long reading.</p>
+        <div class="foundation-panel"><pw-page-template><div class="template-area"><h4>Section</h4><p>Full width.</p></div><div class="template-area"><h4>Section</h4><p>Stacked below.</p></div></pw-page-template><pw-page-template width="narrow"><div class="template-area"><h4>Narrow</h4><p>Forms and short notices.</p></div></pw-page-template><pw-page-template width="article"><div class="template-area"><h4>Article</h4><p>Long reading.</p></div></pw-page-template></div>
       </section>
     </section>
     <section class="showcase-category" id="implementation-examples" aria-labelledby="implementation-examples-title">
@@ -1862,6 +1971,49 @@
         ["notifications", "volume", "colour", "eventDate", "language"].map(name => name + ": " + (data.get(name) ?? "(not selected)")).join("; ");
     });
     form.addEventListener("reset", () => { result.textContent = "Form reset."; });
+  </script>
+  <script>
+    // Showcase theme picker: base.css alone is the wireframe; a theme file adds a brand's colours and fonts.
+    // ?theme=modhob-dark (or any value below) in the address picks one, so a link can show a given theme.
+    (() => {
+      const link = document.getElementById("theme-stylesheet");
+      const picker = document.getElementById("theme-picker");
+      // "modhob-dark" = themes/modhob.css with <html data-theme="dark">
+      const apply = (theme) => {
+        const [file, ...mode] = theme.split("-");
+        link.disabled = theme === "wireframe";
+        if (theme !== "wireframe") link.href = "./themes/" + file + ".css";
+        if (mode.length) document.documentElement.dataset.theme = mode.join("-");
+        else delete document.documentElement.dataset.theme;
+        picker.value = theme;
+      };
+      const start = new URLSearchParams(location.search).get("theme");
+      if (start && [...picker.options].some(o => o.value === start)) apply(start);
+      picker.addEventListener("change", () => {
+        apply(picker.value);
+        const url = new URL(location.href); url.searchParams.set("theme", picker.value); history.replaceState(null, "", url);
+      });
+    })();
+  </script>
+  <script>
+    // Sample data for the App parts demos.
+    customElements.whenDefined("pw-data-table").then(() => {
+      const here = "#app-shell";
+      document.getElementById("demo-site-header").links = [
+        {label: "Circles of interest", href: here}, {label: "Product pods", href: here}, {label: "Storefront", href: here}, {label: "Tate Young", href: here, current: true}];
+      document.getElementById("demo-side-menu").sections = [
+        {heading: "Collective work", items: [{label: "My workspace", href: here, current: true}, {label: "Pod sprint board", href: here}, {label: "Quarterly planning", href: here}, {label: "Member effort ledger", href: here}]},
+        {heading: "Tools & documents", items: [{label: "Nextcloud", href: "https://nextcloud.com/", external: true}, {label: "GitHub", href: "https://github.com/", external: true}]}];
+      document.getElementById("demo-data-table").columns = [
+        {key: "task", label: "Task / linked milestone"}, {key: "phase", label: "Phase / pod"}, {key: "status", label: "Status"}, {key: "effort", label: "Your effort", align: "right"}];
+      document.getElementById("demo-data-table").rows = [
+        {task: "Draft shared onboarding checklist", phase: "Design · The House", status: "In Dev", effort: "Not logged"},
+        {task: "Review story acceptance criteria", phase: "Scoping · PlotWeaver", status: "In QA", effort: "3 EP"},
+        {task: "Test collaborator invitations", phase: "Execute · PlotWeaver", status: "In Dev", effort: "5 EP"},
+        {task: "Total", phase: "", status: "", effort: "8 EP", total: true}];
+      document.getElementById("demo-site-footer").links = [
+        {label: "About", href: here}, {label: "Community guidelines", href: here}, {label: "Contact & support", href: here}, {label: "Privacy", href: here}];
+    });
   </script>
 </body>
 </html>

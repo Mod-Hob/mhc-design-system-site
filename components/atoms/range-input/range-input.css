@@ -2,7 +2,7 @@ pw-range-input {display:inline-block;max-width:100%;width:var(--size-range-width
 pw-range-input .pw-range-label {display:grid;gap:var(--space-2);color:var(--color-text-primary);}
 pw-range-input[theme="dark"] .pw-range-label {color:var(--color-text-on-dark);}
 pw-range-input .pw-range {--range-fill:50%;--range-color:var(--color-secondary);appearance:none;-webkit-appearance:none;width:100%;height:var(--size-6);margin:0;background:transparent;cursor:pointer;}
-pw-range-input[theme="dark"] .pw-range {--range-color:var(--color-secondary-300);}
+pw-range-input[theme="dark"] .pw-range {--range-color:var(--color-highlight-on-dark,var(--color-secondary-300));}
 pw-range-input .pw-range:disabled {--range-color:var(--color-gray-500);cursor:not-allowed;}
 pw-range-input .pw-range::-webkit-slider-runnable-track {height:var(--size-1);border-radius:var(--size-0-5);background:linear-gradient(to right,var(--range-color) 0 var(--range-fill),var(--color-border-subtle) var(--range-fill) 100%);}
 pw-range-input .pw-range::-moz-range-track {height:var(--size-1);border-radius:var(--size-0-5);background:var(--color-border-subtle);}
@@ -11,5 +11,5 @@ pw-range-input .pw-range::-webkit-slider-thumb {appearance:none;-webkit-appearan
 pw-range-input .pw-range::-moz-range-thumb {box-sizing:border-box;width:var(--size-5);height:var(--size-5);border:var(--border-width-medium) solid var(--color-white);border-radius:var(--radius-full);background:var(--range-color);}
 pw-range-input .pw-range:is(:active,:focus-visible):not(:disabled)::-webkit-slider-thumb {box-shadow:var(--shadow-range-active);}
 pw-range-input .pw-range:is(:active,:focus-visible):not(:disabled)::-moz-range-thumb {box-shadow:var(--shadow-range-active);}
-pw-range-input .pw-range:focus-visible {outline:2px solid var(--color-accent);outline-offset:2px;box-shadow:none;}
+pw-range-input .pw-range:focus-visible {outline:2px solid var(--color-focus);outline-offset:2px;box-shadow:none;}
 @media(forced-colors:active){pw-range-input .pw-range{appearance:auto;-webkit-appearance:auto;}}

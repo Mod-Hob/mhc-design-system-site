@@ -3,7 +3,7 @@
 :host { --spinner-size:var(--size-6);--spinner-stroke:var(--stroke-spinner-small);--spinner-color:var(--color-secondary); }
 :host([size="medium"]) { --spinner-size:var(--size-10);--spinner-stroke:var(--stroke-spinner-medium); }
 :host([size="large"]) { --spinner-size:var(--size-16);--spinner-stroke:var(--stroke-spinner-large); }
-:host([theme="dark"]) { --spinner-color:var(--color-secondary-300); }
+:host([theme="dark"]) { --spinner-color:var(--color-highlight-on-dark,var(--color-secondary-300)); }
 .spinner { display:block;width:var(--spinner-size);height:var(--spinner-size);border-radius:var(--radius-full);background:conic-gradient(transparent 0 25%,var(--spinner-color) 25% 100%);mask:radial-gradient(farthest-side,transparent calc(100% - var(--spinner-stroke)),var(--color-black) calc(100% - var(--spinner-stroke) + .5px));animation:spin .85s linear infinite; }
 @keyframes spin { to { transform:rotate(1turn); } }
 @media (prefers-reduced-motion:reduce) { .spinner { animation:none; } }

@@ -1,5 +1,6 @@
 import { LitElement, html, nothing } from "lit";
 import { installStylesheet } from "../native-control/styles.js";
+import { styleUrl } from "../../styles.js";
 
 // Light DOM is intentional: native radio groups must share a tree and form owner.
 // The native input handles form submission, reset, validation and keyboard interaction.
@@ -20,7 +21,7 @@ export class PWChoice extends LitElement {
     createRenderRoot() { return this; }
     connectedCallback() {
         super.connectedCallback();
-        installStylesheet(this, new URL("./choice.css", import.meta.url).href);
+        installStylesheet(this, styleUrl("atoms/choice", new URL("./choice.css", import.meta.url)));
         if (this.constructor.stylesheet) installStylesheet(this, this.constructor.stylesheet);  // the checkbox's or radio's own
     }
     get input() { return this.querySelector("input.pw-choice__input"); }

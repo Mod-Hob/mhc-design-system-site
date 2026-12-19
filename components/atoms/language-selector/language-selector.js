@@ -1,8 +1,9 @@
 import {html,nothing} from "lit";
 import {PWNativeControl} from "../native-control/native-control.js";
 import "../icon/icon.js";
+import { styleUrl } from "../../styles.js";
 export class PWLanguageSelector extends PWNativeControl {
-    static stylesheet=new URL("./language-selector.css",import.meta.url).href;
+    static stylesheet=styleUrl("atoms/language-selector", new URL("./language-selector.css", import.meta.url));
     static properties={options:{type:Array}};
     constructor(){super();this.defaultValue="en";this.options=[{value:"en",label:"EN"},{value:"fr",label:"FR"},{value:"de",label:"DE"}];}
     updated(changed){

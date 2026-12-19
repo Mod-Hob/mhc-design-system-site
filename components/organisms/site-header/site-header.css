@@ -1,0 +1,20 @@
+:host{display:block;max-width:100%;font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body);}
+*,*::before,*::after{box-sizing:border-box;}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6);min-block-size:var(--size-20);padding:var(--space-3) var(--space-6);background:var(--color-header-background);color:var(--color-header-text);}
+.brand{display:flex;align-items:center;color:inherit;text-decoration:none;}
+.brand img{display:block;block-size:var(--size-14);inline-size:auto;}
+.title{color:var(--color-header-accent);font-family:var(--font-heading);font-size:var(--text-scale-150);font-weight:var(--font-weight-medium);}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4) var(--space-6);margin-inline-start:auto;}
+ul{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-6);margin:0;padding:0;list-style:none;}
+nav a{display:inline-flex;align-items:center;justify-content:center;min-block-size:var(--size-target-min);min-inline-size:var(--size-target-min);padding-block:var(--space-1);border-bottom:var(--border-width-medium) solid transparent;color:var(--color-header-text);font-family:var(--font-label);font-weight:var(--font-weight-bold);letter-spacing:.02em;text-decoration:none;text-transform:uppercase;}
+nav a:hover{text-decoration:underline;}
+nav a[aria-current="page"]{border-bottom-color:var(--color-header-accent);}
+a:focus-visible,button:focus-visible{outline:2px solid var(--color-header-accent);outline-offset:3px;}
+.actions{display:flex;align-items:center;gap:var(--space-3);}
+.menu{display:none;min-block-size:var(--size-control-44);margin-inline-start:auto;padding-inline:var(--space-4);border:var(--border-width-error) solid var(--color-header-accent);border-radius:var(--radius-md);background:transparent;color:var(--color-header-text);font:var(--font-weight-bold) var(--text-regular) var(--font-label);text-transform:uppercase;cursor:pointer;}
+@media (max-width:48rem){
+  .menu{display:inline-flex;align-items:center;}
+  .links{display:none;flex-basis:100%;flex-direction:column;align-items:flex-start;margin-inline-start:0;}
+  .links[data-open]{display:flex;}
+  ul{flex-direction:column;}
+}

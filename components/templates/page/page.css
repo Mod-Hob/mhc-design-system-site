@@ -1,0 +1,4 @@
+/* Page template, wireframe: sections stacked in one centred column. */
+pw-page-template { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); max-width: 72rem; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+pw-page-template[width="narrow"] { max-width: 40rem; }
+pw-page-template[width="article"] { max-width: 44rem; }

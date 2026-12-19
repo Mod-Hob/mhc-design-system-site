@@ -1,7 +1,8 @@
 import {html,nothing} from "lit";
 import {PWNativeControl} from "../native-control/native-control.js";
+import { styleUrl } from "../../styles.js";
 export class PWColorPicker extends PWNativeControl {
-    static stylesheet=new URL("./color-picker.css",import.meta.url).href;
+    static stylesheet=styleUrl("atoms/color-picker", new URL("./color-picker.css", import.meta.url));
     constructor(){super();this.defaultValue="#993854";}
     sync(){const c=this.control;if(!c)return;const swatch=this.querySelector(".pw-color-swatch"),text=this.querySelector(".pw-color-value");if(swatch)swatch.style.backgroundColor=c.value;if(text)text.textContent=c.value.toUpperCase();}
     render(){return html`<label class="pw-color-picker">

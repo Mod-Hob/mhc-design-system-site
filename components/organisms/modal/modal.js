@@ -1,5 +1,6 @@
 import { LitElement, html } from "lit";
 import "../../molecules/modal-header/modal-header.js";
+import { styleUrl } from "../../styles.js";
 
 // Figma Organisms > Modals & Dialogs (4903:73548): warm white card, gold frame, ModalHeader, gold divider,
 // the message, then the actions. variant="danger" (DeleteAccountModal) frames it in rose.
@@ -14,7 +15,7 @@ export class PWModal extends LitElement {
     get open(){ return !!this.dialog?.open; }
     onClose(){ this.dispatchEvent(new CustomEvent("close",{bubbles:true,composed:true})); }
     onClick(e){ if(e.target===this.dialog) this.close(); } // a click on the backdrop
-    render(){ return html`<link rel="stylesheet" href=${new URL("./modal.css", import.meta.url).href}>
+    render(){ return html`<link rel="stylesheet" href=${styleUrl("organisms/modal", new URL("./modal.css", import.meta.url))}>
         <dialog aria-label=${this.heading} @close=${this.onClose} @click=${this.onClick}><div class="card">
             <pw-modal-header .title=${this.heading} .icon=${this.icon}>${this.subtitle}</pw-modal-header>
             <hr>

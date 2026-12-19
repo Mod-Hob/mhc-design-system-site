@@ -4,12 +4,14 @@
   --button-icon-color: currentColor;
   display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center;
   border: var(--border-width-default) solid transparent; color: var(--color-text-primary);
-  font-family: var(--font-body); font-weight: var(--font-weight-semibold);
+  font-family: var(--font-button); font-weight: var(--font-weight-semibold); text-transform: var(--text-transform-button);
   line-height: normal; text-align: center; text-decoration: none; white-space: normal; overflow-wrap:anywhere; max-inline-size:100%; cursor: pointer;
 }
+.button { min-block-size: var(--size-target-min); }
+.button.icon-only { min-inline-size: var(--size-target-min); }
 .button.large { gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-button); }
 .button.small { gap: var(--space-1-5); padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-button-medium); }
-.button.primary { border-color: var(--color-accent); background: var(--gradient-accent); }
+.button.primary { border-color: var(--color-control-edge); color: var(--color-on-accent); background: var(--gradient-accent); }
 .button.primary:is(:hover,[data-state="hover"]):not(:disabled,.disabled) { box-shadow: var(--shadow-inset-hover); }
 .button.primary:is(:active,[data-state="pressed"]):not(:disabled,.disabled) { background: var(--color-accent); box-shadow: var(--shadow-inset-pressed); }
 .button.primary:is(:disabled,.disabled) { border-color: var(--color-border-subtle); color: var(--color-text-muted); background: var(--color-surface-warm); }
@@ -24,7 +26,7 @@
 .button.text:is(:active,[data-state="pressed"]):not(:disabled,.disabled) { background: var(--color-accent-highlight); }
 .button.text:is(:disabled,.disabled) { color: var(--color-text-muted); background: transparent; }
 .button:is(:disabled,.disabled) { cursor: not-allowed; box-shadow: none; }
-.button:focus-visible, .button[data-state="focus"] { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.button:focus-visible, .button[data-state="focus"] { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 .button__icon, ::slotted([slot="leading"]), ::slotted([slot="trailing"]) { display: inline-block; width: var(--size-icon); height: var(--size-icon); flex: none; object-fit: contain; }
 .small .button__icon, .small ::slotted([slot="leading"]), .small ::slotted([slot="trailing"]) { width: var(--size-icon-small); height: var(--size-icon-small); }
 .button__icon {

@@ -1,10 +1,11 @@
 import {html,nothing} from "lit";
 import {PWChoice} from "../choice/choice.js";
 import {installStylesheet} from "../native-control/styles.js";
+import { styleUrl } from "../../styles.js";
 export class PWToggle extends PWChoice {
     static inputType="checkbox";
     connectedCallback(){
-        super.connectedCallback();installStylesheet(this,new URL("./toggle.css",import.meta.url).href);
+        super.connectedCallback();installStylesheet(this,styleUrl("atoms/toggle", new URL("./toggle.css", import.meta.url)));
     }
     render(){return html`<label class="pw-toggle">
         <input class="pw-choice__input pw-toggle__input" type="checkbox" role="switch" name=${this.name||nothing}

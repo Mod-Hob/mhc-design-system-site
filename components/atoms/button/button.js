@@ -1,8 +1,9 @@
 import { LitElement, html, nothing } from "lit";
+import { styleUrl } from "../../styles.js";
 
 export class PWButton extends LitElement {
     static properties = {
-        type: { type: String }, href: { type: String },
+        type: { type: String }, href: { type: String }, target: { type: String },
         variant: { type: String }, size: { type: String },
         disabled: { type: Boolean, reflect: true },
         icon: { type: String }, trailingIcon: { type: String, attribute: "trailing-icon" },
@@ -54,8 +55,8 @@ export class PWButton extends LitElement {
             <slot name="leading" @slotchange=${this.handleIconSlot}>${this.renderIcon(this.icon)}</slot>
             ${this.iconOnly ? nothing : html`<slot></slot>`}
             <slot name="trailing" @slotchange=${this.handleIconSlot}>${this.renderIcon(this.trailingIcon || (this.dropdown ? "navigation/ArrowDropDown.svg" : ""))}</slot>`;
-        return html`<link rel="stylesheet" href=${new URL("./button.css", import.meta.url).href}>
-            ${this.href !== null ? html`<a part="button" class=${classes} aria-current=${this.current ? "page" : nothing} href=${this.disabled ? nothing : this.href} role=${this.disabled ? "link" : nothing}
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/button", new URL("./button.css", import.meta.url))}>
+            ${this.href !== null ? html`<a part="button" class=${classes} aria-current=${this.current ? "page" : nothing} href=${this.disabled ? nothing : this.href} target=${this.target || nothing} rel=${this.target === "_blank" ? "noopener" : nothing} role=${this.disabled ? "link" : nothing}
                 aria-disabled=${String(this.disabled)} tabindex=${this.disabled ? -1 : 0} aria-label=${this.accessibleName || nothing}
                 aria-expanded=${this.dropdown ? String(this.expanded) : nothing} @click=${this.handleClick}>${content}</a>`
             : html`<button part="button" class=${classes} aria-current=${this.current ? "page" : nothing} type="button" ?disabled=${this.disabled} aria-label=${this.accessibleName || nothing}

@@ -1,0 +1,82 @@
+/* PlotWeaver theme. Load it after base.css.
+   base.css is the unstyled wireframe; this file gives every colour and font its PlotWeaver value.
+   Change the look of PlotWeaver here, never in components. */
+
+:root {
+  --color-white: #fff;
+  --color-black: #000;
+  --color-gray-500: #999;
+  --color-standards-highlight: #f7deb0;
+  --color-standards-screen-black: #382e07;
+  --color-standards-gold: #e5b80b;
+  --color-standards-background: #edeadf;
+  --color-standards-warm-white: #f7f5f0;
+  --color-standards-muted-text: #807660;
+  --color-standards-gold-light: #e9cf72;
+  --color-standards-warm-gray: #d4cfbe;
+  --color-standards-coin-gold: #8b6914;
+  --color-secondary-500: #aa556a;
+  --color-secondary-300: #d4a0a7;
+  --color-genre-primary: #cd3252;
+  --gradient-secondary-500: linear-gradient(0deg, #dbb575 3.5%, #aa556a 84.84%);
+  --gradient-standards-gold: linear-gradient(180deg, #e59501 0%, #e9cf72 49%, #e59500 100%);
+  --color-word-pill-character: #f2c185;
+  --color-word-pill-character-light: #ffe0b9;
+  --color-word-pill-setting-light: #f8dde1;
+  --color-word-pill-conflict: #5ce1e6;
+  --color-word-pill-conflict-light: #dbf1f2;
+  --color-word-pill-twist: #b6d461;
+  --color-word-pill-twist-light: #eaf3d2;
+  --color-word-pill-object: #b3ceed;
+  --color-word-pill-object-light: #f5f7f9;
+  --color-word-pill-genre: #f8a9a9;
+  --color-word-pill-genre-light: #fbecec;
+  --color-word-pill-regular-light: #e9e1c3;
+  --color-status-success: #729a3f;
+  --color-status-unread: #ae360e;
+  --color-quote-ink: #3b121d;
+  --color-success-500: #218c21;
+  --deck-character: #ca7040;
+  --deck-theme: #edb54c;
+  --deck-conflict: #31a4b0;
+  --deck-twist: #729a3f;
+  --deck-object: #63659f;
+  --deck-genre: #e57784;
+  --color-wood: #3b2a20;                 /* behind the wood texture while it loads */
+  --color-text-hint: #4e473a;            /* small hints on settings pages */
+  --color-text-placeholder: #b8ae92;     /* empty editor prompt */
+  --color-border-tabs: #b9b09a;          /* line under tab rows */
+  --color-success-soft: #9cc39f;         /* "all owned" outline */
+  --color-pattern-border: #e59501;       /* Plot Pattern card outline */
+  --rgb-ink: 56 46 7;          /* --color-text-primary */
+  --rgb-gold: 224 168 0;       /* the accent gold */
+  --rgb-wood-scrim: 20 12 8;   /* dark wash over the wood texture */
+  --font-family-barlow: "Barlow", sans-serif;
+  --font-family-barlow-condensed: "Barlow Condensed", sans-serif;
+  --font-family-barlow-semi-condensed: "Barlow Semi Condensed", sans-serif;
+  --font-family-quicksand: "Quicksand", sans-serif;
+  --color-breadcrumb-active: #841132;
+  --color-secondary-700: #993854;
+  --color-filter-border: rgb(56 46 7 / 13.33%);
+  --color-slider-dot: rgb(56 46 7 / 20%);
+  --color-slider-dot-dark: rgb(237 234 223 / 40%);
+  --color-menu-hover: rgb(242 193 133 / 15%);
+  --shadow-range-active: 0 0 8px 2px rgb(153 56 84 / 30%);
+  --color-text-standards-strong: #4f4634;
+  --color-text-success-strong: #1c5303;
+
+  /* WCAG AAA (Matt chose option B, 17 Dec 2026): text 7:1 on the page and on cards, edges and focus 3:1.
+     Same hues as the brand colours above, only darker. Logos and the gold button fill keep their colours. */
+  --color-text-muted: #4d4d4d;
+  --color-text-standards: #564c38;
+  --color-secondary: #823148;
+  --color-error: #9d002d;
+  --color-text-secondary-strong: #832342;
+  --color-control-edge: #8c6100;
+  --color-focus: #8c6100;
+  --focus-ring: 0 0 0 0.1875rem #8c6100;
+  --color-highlight-on-dark: #e0b5bb;   /* the light rose, a step lighter for text on dark panels (AAA) */
+  --color-label-finished: #a3c873;   /* AAA with the dark label text; the status colour itself is unchanged */
+  --color-label-cancelled: #96300d;
+  --color-status-loading: #5f480c;
+}

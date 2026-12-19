@@ -1,6 +1,7 @@
 import { LitElement, html } from "lit";
 import "../../atoms/countdown-digit/countdown-digit.js";
 import "../../atoms/divider/divider.js";
+import { styleUrl } from "../../styles.js";
 
 // Calculate from the absolute clock rather than decrementing a counter.
 export function countdownParts(target, now = Date.now()) {
@@ -51,8 +52,9 @@ export class PWCountdown extends LitElement {
         this._timer = setInterval(tick, 1000); tick();
     }
     render() {
-        const labels = ["Days", "Hours", "Minutes", "Seconds"];
-        return html`<link rel="stylesheet" href=${new URL("./countdown.css", import.meta.url).href}>
+        const gettext = globalThis.gettext || ((s) => s);
+        const labels = [gettext("Days"), gettext("Hours"), gettext("Minutes"), gettext("Seconds")];
+        return html`<link rel="stylesheet" href=${styleUrl("molecules/countdown", new URL("./countdown.css", import.meta.url))}>
             ${this._invalid ? html`<span class="countdown__error">Invalid or missing target date.</span>` :
                 html`<div class="countdown" role="timer" aria-live="off">
                     ${this._parts.map((value, i) => html`

@@ -1,0 +1,23 @@
+/* pw-feedback-form: light DOM, so every rule is scoped to the element. Tokens only.
+   AAA: body text uses the primary text colour (7:1), and every control is at least 44 by 44 px (2.5.5). */
+pw-feedback-form { display: block; max-width: 42rem; color: var(--color-text-primary); font-family: var(--font-body); }
+pw-feedback-form .pw-feedback { display: grid; gap: var(--space-4); }
+pw-feedback-form .pw-feedback__title { margin: 0; font-size: var(--text-scale-150); line-height: 1.25; }
+pw-feedback-form .pw-feedback__intro, pw-feedback-form .pw-feedback__help { margin: 0; color: var(--color-text-primary); }
+pw-feedback-form form { display: grid; gap: var(--space-6); padding: var(--space-6); border: 1px solid var(--color-card-border); border-radius: var(--radius-lg); background: var(--color-card-background); }
+pw-feedback-form fieldset { display: grid; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
+pw-feedback-form .pw-feedback__note { margin: 0; }
+pw-feedback-form .pw-feedback__fields { display: grid; gap: var(--space-6); padding-block-start: var(--space-4); }
+pw-feedback-form .pw-feedback__more summary { display: list-item; min-height: 2.75rem; line-height: 2.75rem; cursor: pointer; font-weight: var(--font-weight-semibold); }
+pw-feedback-form .pw-feedback__summary ul { margin: var(--space-2) 0 0; padding-inline-start: var(--space-6); }
+pw-feedback-form legend { margin-block-end: var(--space-2); font-weight: var(--font-weight-semibold); }
+pw-feedback-form :is(pw-radio, pw-checkbox) .pw-choice { min-height: 2.75rem; }
+pw-feedback-form .pw-feedback__contact { display: grid; gap: var(--space-1); }
+pw-feedback-form .pw-feedback__help { font-size: var(--text-regular); }
+pw-feedback-form .pw-feedback__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+pw-feedback-form .pw-feedback__cancel { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; color: inherit; font-weight: var(--font-weight-semibold); }
+pw-feedback-form .pw-feedback__summary { padding: var(--space-3) var(--space-4); border: 2px solid var(--color-error); border-radius: var(--radius-lg); background: var(--color-surface-page); }
+pw-feedback-form .pw-feedback__summary p, pw-feedback-form .pw-feedback__done { margin: 0; color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+pw-feedback-form :is(a, summary, .pw-feedback__summary):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+pw-feedback-form[theme="dark"] { color: var(--color-text-on-dark); }
+pw-feedback-form[theme="dark"] :is(.pw-feedback__intro, .pw-feedback__help, .pw-feedback__note, .pw-feedback__summary p, .pw-feedback__done) { color: var(--color-text-on-dark); }

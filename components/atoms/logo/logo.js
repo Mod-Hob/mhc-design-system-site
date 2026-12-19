@@ -1,4 +1,5 @@
 import { LitElement, html } from "lit";
+import { styleUrl } from "../../styles.js";
 
 // The game's name comes from <html data-brand> (set from BRAND_NAME), so a rebrand needs no change here.
 const brandName = () => document.documentElement.dataset.brand || "PlotWeaver";
@@ -105,7 +106,7 @@ export class PWLogo extends LitElement {
         const image = html`<img class="logo__image" src=${asset.src}
             width=${asset.width} height=${asset.height}
             alt=${this.href && !this.alt ? brandName() : this.alt ?? brandName()}>`;
-        return html`<link rel="stylesheet" href=${new URL("./logo.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/logo", new URL("./logo.css", import.meta.url))}>
             ${this.href ? html`<a class="logo__link" href=${this.href}>${image}</a>` : image}`;
     }
 }

@@ -1,0 +1,400 @@
+/* Mod Hob theme. Load it after base.css.
+   Colours and fonts from the Mod Hob Cooperative Brand Quick Reference and the Mod Hob Platform page in Figma
+   ("Proposal to the Board of Directors"). Four modes, picked with <html data-theme="...">:
+     (none) or "light"  Mod Hob light: cream page, teal and terracotta
+     "dark"             Mod Hob dark: the brand on deep navy
+     "light-hc"         High contrast light: black on white, text at least 7:1
+     "dark-hc"          High contrast dark: white on black, text at least 7:1
+   themes/theme.js sets data-theme from the member's choice or their system settings.
+   Every text colour here meets WCAG AAA (7:1, or 4.5:1 for large headings) on the surfaces it sits on:
+   npm run test:contrast.
+   Fonts are self-hosted under the SIL Open Font License (fonts/LICENSE-OFL.txt). */
+
+@font-face { font-family: "National Park"; src: url("../fonts/national-park-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("../fonts/barlow-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("../fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Mod Hob light (the default)
+   --------------------------------------------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Brand palette, by its names in the Brand Quick Reference. Other themes do not have these. */
+  --mhc-terracotta: #ae360e;  --mhc-terracotta-hover: #992f0c;  --mhc-terracotta-active: #7f290a;
+  --mhc-teal: #1a5a67;  --mhc-teal-deep: #164b56;
+  --mhc-forest: #4b6b3b;  --mhc-moss: #8baa79;  --mhc-clay: #b36a4e;
+  --mhc-orange: #e55d28;  --mhc-gold: #d89b2c;  --mhc-turquoise: #60a2b3;  --mhc-yellow: #f3d87c;
+  --mhc-cream: #f6ecd4;  --mhc-off-white: #f6f1e8;  --mhc-charcoal: #3b2b1f;  --mhc-slate: #556368;  --mhc-stone: #7a7a7a;
+
+  /* Fonts: National Park headings, Barlow text, Barlow Semi Condensed for buttons, labels and tags */
+  --font-family-barlow: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-family-barlow-condensed: "Barlow Semi Condensed", "Barlow", "Arial Narrow", sans-serif;
+  --font-family-barlow-semi-condensed: "Barlow Semi Condensed", "Barlow", "Arial Narrow", sans-serif;
+  --font-family-quicksand: "National Park", "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-button: var(--font-label);   /* buttons: Semi Condensed, semibold, capitals */
+  --text-transform-button: uppercase;
+  --size-target-min: 2.75rem;   /* 44px targets: WCAG AAA 2.5.5 */
+
+  /* Design system primitives, given Mod Hob values */
+  --color-white: #fff;
+  --color-black: #000;
+  --color-gray-500: #3f4b50;
+  --color-standards-highlight: #f8ebc8;
+  --color-standards-screen-black: #3b2b1f;
+  --color-standards-gold: #d89b2c;
+  --color-standards-background: #f6ecd4;
+  --color-standards-warm-white: #f6f1e8;
+  --color-standards-near-white: #fffdfa;
+  --color-standards-muted-text: #3f4b50;
+  --color-standards-gold-light: #f3d87c;
+  --color-standards-warm-gray: #e6c98e;
+  --color-standards-coin-gold: #8a5d0a;
+  --color-secondary-500: #164b56;
+  --color-secondary-300: #d3e5e8;
+  --color-secondary-700: #164b56;
+  --color-genre-primary: #7f290a;
+  --gradient-secondary-500: linear-gradient(180deg, #1a5a67 0%, #164b56 100%);
+  --gradient-standards-gold: linear-gradient(180deg, #f3d87c 0%, #d89b2c 100%);
+
+  /* Word pills and deck colours keep their PlotWeaver card colours: they print on cards */
+  --color-word-pill-character: #f2c185;  --color-word-pill-character-light: #ffe0b9;  --color-word-pill-setting-light: #f8dde1;
+  --color-word-pill-conflict: #5ce1e6;  --color-word-pill-conflict-light: #dbf1f2;  --color-word-pill-twist: #b6d461;
+  --color-word-pill-twist-light: #eaf3d2;  --color-word-pill-object: #b3ceed;  --color-word-pill-object-light: #f5f7f9;
+  --color-word-pill-genre: #f8a9a9;  --color-word-pill-genre-light: #fbecec;  --color-word-pill-regular-light: #e9e1c3;
+  --deck-character: #ca7040;  --deck-theme: #edb54c;  --deck-conflict: #31a4b0;  --deck-twist: #729a3f;  --deck-object: #63659f;  --deck-genre: #e57784;
+
+  --color-status-success: #4b6b3b;
+  --color-status-unread: #ae360e;
+  --color-quote-ink: #3b2b1f;
+  --color-success-500: #34502a;
+  --color-wood: #3b2b1f;
+  --color-text-hint: #3f4b50;
+  --color-text-placeholder: #6b6b6b;
+  --color-border-tabs: #b36a4e;
+  --color-success-soft: #8baa79;
+  --color-pattern-border: #d89b2c;
+  --rgb-ink: 59 43 31;
+  --rgb-gold: 216 155 44;
+  --rgb-wood-scrim: 22 75 86;
+  --color-breadcrumb-active: #7f290a;
+  --color-filter-border: rgb(59 43 31 / 13%);
+  --color-slider-dot: rgb(59 43 31 / 20%);
+  --color-slider-dot-dark: rgb(246 236 212 / 40%);
+  --color-menu-hover: rgb(243 216 124 / 25%);
+  --shadow-range-active: 0 0 8px 2px rgb(26 90 103 / 30%);
+  --color-text-standards-strong: #3f4b50;
+  --color-text-success-strong: #34502a;
+
+  /* Roles that differ from PlotWeaver: terracotta primary buttons with white text, teal secondary,
+     gold card edges, a darker Slate for quiet text, a teal focus ring (Pale yellow on cream is too faint to see).
+     Text meets WCAG AAA (7:1), so small text uses the guide's darker shades: Darker Teal #164b56 for links
+     and secondary buttons, Darker / Deeper Terracotta for buttons and small labels, Slate darkened to #3f4b50.
+     Large headings keep the guide's own colours (AAA for large text is 4.5:1). */
+  --color-accent: #992f0c;
+  --color-accent-light: #f3d87c;
+  --gradient-accent: linear-gradient(180deg, #992f0c 0%, #7f290a 100%);
+  --color-on-accent: #fff;
+  --color-text-muted: #3f4b50;
+  --color-border-subtle: #e6c98e;
+  --color-surface-disabled: #efe7d6;
+  --color-secondary-disabled: #7a7a7a;
+  --focus-ring: 0 0 0 0.1875rem #164b56;
+
+  /* Headings follow the Brand Quick Reference: H1 Teal, H2 Terracotta, H3 Forest, H4 Charcoal, H5 Slate */
+  --color-heading-1: #1a5a67;
+  --color-heading-2: #ae360e;
+  --color-heading-3: #4b6b3b;
+  --color-heading-4: #3b2b1f;
+  --color-heading-5: #3f4b50;
+  --color-heading-6: #3f4b50;
+
+  /* App shell, cards and tables, as on the Mod Hob Platform page in Figma */
+  --color-header-background: #164b56;
+  --color-header-text: #ffffff;
+  --color-header-accent: #f3d87c;
+  --color-card-background: #f6f1e8;
+  --color-card-border: #d89b2c;
+  --color-table-head: #164b56;
+  --color-on-table-head: #ffffff;
+  --color-table-row-alt: #f6ecd4;
+  --color-notice-background: #f8ebc8;
+  --color-notice-text: #3f4b50;
+  --color-notice-heading: #7f290a;
+  --color-menu-current: #164b56;
+  --color-on-menu-current: #ffffff;
+  --color-menu-heading: #7f290a;
+  --color-progress-track: #d7d1c5;
+  --color-progress-fill: #164b56;
+
+  /* Labels, pills and panels that keep their own fill in every mode, with text to match (AAA) */
+  --color-on-word-pill: #3b2b1f;
+  --color-on-chosen: #3b2b1f;
+  --color-heading-on-dark: #f3d87c;
+  --color-label-ink: #3b2b1f;
+  --color-label-waiting: #f3d87c;
+  --color-label-finished: #b4cfa3;
+  --color-label-cancelled: #8a2300;
+  --color-label-cancelled-ink: #fff;
+  --color-status-loading: #6b4705;
+}
+
+h1 { color: var(--color-heading-1); }
+h2 { color: var(--color-heading-2); }
+h3 { color: var(--color-heading-3); }
+h4 { color: var(--color-heading-4); }
+h5 { color: var(--color-heading-5); }
+h6 { color: var(--color-heading-6); }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   Mod Hob dark: the brand on deep navy. Fills turn light, so text on them turns dark.
+   --------------------------------------------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-gray-500: #b4c2cd;
+  --color-standards-highlight: #2e2b1f;
+  --color-standards-screen-black: #f4ecdc;
+  --color-standards-gold: #b8893a;
+  --color-standards-background: #0e1a2b;
+  --color-standards-warm-white: #15243a;
+  --color-standards-near-white: #1a2c45;
+  --color-standards-muted-text: #b4c2cd;
+  --color-standards-gold-light: #f3d87c;
+  --color-standards-warm-gray: #3b4f69;
+  --color-standards-coin-gold: #f0c25e;
+  --color-secondary-500: #7fc8d6;
+  --color-secondary-300: #173e4b;
+  --color-secondary-700: #a6dbe5;
+  --color-genre-primary: #f6a888;
+  --gradient-secondary-500: linear-gradient(180deg, #a6dbe5 0%, #7fc8d6 100%);
+  --gradient-standards-gold: linear-gradient(180deg, #f3d87c 0%, #b8893a 100%);
+  --color-status-success: #a3c98c;
+  --color-status-unread: #f2906b;
+  --color-quote-ink: #f4ecdc;
+  --color-success-500: #b5d6a0;
+  --color-wood: #091321;
+  --color-text-hint: #b4c2cd;
+  --color-text-placeholder: #8592a0;
+  --color-border-tabs: #e2a089;
+  --color-success-soft: #6f8f5f;
+  --color-pattern-border: #b8893a;
+  --rgb-ink: 244 236 220;
+  --rgb-gold: 184 137 58;
+  --rgb-wood-scrim: 0 0 0;
+  --color-breadcrumb-active: #f2906b;
+  --color-filter-border: rgb(244 236 220 / 20%);
+  --color-slider-dot: rgb(244 236 220 / 25%);
+  --color-slider-dot-dark: rgb(14 26 43 / 40%);
+  --color-menu-hover: rgb(243 216 124 / 12%);
+  --shadow-range-active: 0 0 8px 2px rgb(127 200 214 / 35%);
+  --color-text-standards-strong: #c9d4dc;
+  --color-text-success-strong: #b5d6a0;
+  --color-on-secondary: #0e1a2b;
+  --color-accent: #f2906b;
+  --color-accent-light: #f3d87c;
+  --gradient-accent: linear-gradient(180deg, #f5a587 0%, #f2906b 100%);
+  --color-on-accent: #0e1a2b;
+  --color-text-muted: #b4c2cd;
+  --color-border-subtle: #3b4f69;
+  --color-surface-disabled: #1b2738;
+  --color-secondary-disabled: #8592a0;
+  --focus-ring: 0 0 0 0.1875rem #7fc8d6;
+  --color-heading-1: #7fc8d6;
+  --color-heading-2: #f2906b;
+  --color-heading-3: #a3c98c;
+  --color-heading-4: #f4ecdc;
+  --color-heading-5: #b4c2cd;
+  --color-heading-6: #b4c2cd;
+  --color-header-background: #091321;
+  --color-header-text: #ffffff;
+  --color-header-accent: #f3d87c;
+  --color-card-background: #15243a;
+  --color-card-border: #b8893a;
+  --color-table-head: #165765;
+  --color-on-table-head: #ffffff;
+  --color-table-row-alt: #132236;
+  --color-notice-background: #2e2b1f;
+  --color-menu-current: #165765;
+  --color-on-menu-current: #ffffff;
+  --color-menu-heading: #f2906b;
+  --color-progress-track: #2e415c;
+  --color-progress-fill: #7fc8d6;
+  --logo-on-light: none;  --logo-on-dark: block;   /* footers show the white logo */
+  --color-notice-text: #b4c2cd;
+  --color-field-light: #0f1d30;   /* text fields and selects */
+  --color-field-dark: #15243a;
+  --color-notice-heading: #f8b9a0;
+  --color-white-panel: #1a2c45;
+  --color-dark-panel: #1a2c45;
+  --color-highlight-on-dark: #a6dbe5;
+  --color-text-on-dark: #f4ecdc;
+  --color-status-loading: #f0c25e;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   High contrast light: black on white, every text colour at least 7:1 (WCAG AAA), strong black edges.
+   --------------------------------------------------------------------------------------------------------------- */
+:root[data-theme="light-hc"] {
+  color-scheme: light;
+  --color-gray-500: #333333;
+  --color-standards-highlight: #fff3c4;
+  --color-standards-screen-black: #000000;
+  --color-standards-gold: #000000;
+  --color-standards-background: #ffffff;
+  --color-standards-warm-white: #ffffff;
+  --color-standards-near-white: #ffffff;
+  --color-standards-muted-text: #333333;
+  --color-standards-gold-light: #ffd84d;
+  --color-standards-warm-gray: #575757;
+  --color-standards-coin-gold: #5c3d00;
+  --color-secondary-500: #00434f;
+  --color-secondary-300: #d6eef2;
+  --color-secondary-700: #00353e;
+  --color-genre-primary: #8a2300;
+  --gradient-secondary-500: linear-gradient(180deg, #00434f 0%, #00434f 100%);
+  --gradient-standards-gold: linear-gradient(180deg, #ffd84d 0%, #ffd84d 100%);
+  --color-status-success: #1f4214;
+  --color-status-unread: #8a2300;
+  --color-quote-ink: #000000;
+  --color-success-500: #1a3a10;
+  --color-wood: #000000;
+  --color-text-hint: #333333;
+  --color-text-placeholder: #595959;
+  --color-border-tabs: #000000;
+  --color-success-soft: #1f4214;
+  --color-pattern-border: #000000;
+  --rgb-ink: 0 0 0;
+  --rgb-gold: 0 0 0;
+  --rgb-wood-scrim: 0 0 0;
+  --color-breadcrumb-active: #8a2300;
+  --color-filter-border: #000000;
+  --color-slider-dot: rgb(0 0 0 / 45%);
+  --color-slider-dot-dark: rgb(255 255 255 / 60%);
+  --color-menu-hover: #f0f0f0;
+  --shadow-range-active: 0 0 0 2px #000;
+  --color-text-standards-strong: #333333;
+  --color-text-success-strong: #1a3a10;
+  --color-on-secondary: #ffffff;
+  --color-accent: #8a2300;
+  --color-accent-light: #ffd84d;
+  --gradient-accent: linear-gradient(180deg, #8a2300 0%, #8a2300 100%);
+  --color-on-accent: #ffffff;
+  --color-text-muted: #333333;
+  --color-border-subtle: #575757;
+  --color-surface-disabled: #e6e6e6;
+  --color-secondary-disabled: #595959;
+  --focus-ring: 0 0 0 0.1875rem #000;
+  --color-heading-1: #00434f;
+  --color-heading-2: #8a2300;
+  --color-heading-3: #1f4214;
+  --color-heading-4: #000000;
+  --color-heading-5: #333333;
+  --color-heading-6: #333333;
+  --color-header-background: #000000;
+  --color-header-text: #ffffff;
+  --color-header-accent: #ffd84d;
+  --color-card-background: #ffffff;
+  --color-card-border: #000000;
+  --color-table-head: #00434f;
+  --color-on-table-head: #ffffff;
+  --color-table-row-alt: #f0f0f0;
+  --color-notice-background: #fff3c4;
+  --color-menu-current: #00434f;
+  --color-on-menu-current: #ffffff;
+  --color-menu-heading: #8a2300;
+  --color-progress-track: #8c8c8c;
+  --color-progress-fill: #00434f;
+  --color-notice-text: #333333;
+  --color-notice-heading: #8a2300;
+  --color-status-loading: #4a3000;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   High contrast dark: white on black, every text colour at least 7:1 (WCAG AAA). Fills are bright with black text.
+   --------------------------------------------------------------------------------------------------------------- */
+:root[data-theme="dark-hc"] {
+  color-scheme: dark;
+  --color-gray-500: #e0e0e0;
+  --color-standards-highlight: #2b2200;
+  --color-standards-screen-black: #ffffff;
+  --color-standards-gold: #ffffff;
+  --color-standards-background: #000000;
+  --color-standards-warm-white: #0f0f0f;
+  --color-standards-near-white: #141414;
+  --color-standards-muted-text: #e0e0e0;
+  --color-standards-gold-light: #ffe066;
+  --color-standards-warm-gray: #a6a6a6;
+  --color-standards-coin-gold: #ffd54d;
+  --color-secondary-500: #66e0f0;
+  --color-secondary-300: #00303a;
+  --color-secondary-700: #8cebf7;
+  --color-genre-primary: #ffb89e;
+  --gradient-secondary-500: linear-gradient(180deg, #66e0f0 0%, #66e0f0 100%);
+  --gradient-standards-gold: linear-gradient(180deg, #ffe066 0%, #ffe066 100%);
+  --color-status-success: #a6e88a;
+  --color-status-unread: #ffa585;
+  --color-quote-ink: #ffffff;
+  --color-success-500: #b8f0a0;
+  --color-wood: #000000;
+  --color-text-hint: #e0e0e0;
+  --color-text-placeholder: #b3b3b3;
+  --color-border-tabs: #ffffff;
+  --color-success-soft: #a6e88a;
+  --color-pattern-border: #ffffff;
+  --rgb-ink: 255 255 255;
+  --rgb-gold: 255 255 255;
+  --rgb-wood-scrim: 0 0 0;
+  --color-breadcrumb-active: #ffa585;
+  --color-filter-border: #ffffff;
+  --color-slider-dot: rgb(255 255 255 / 50%);
+  --color-slider-dot-dark: rgb(0 0 0 / 60%);
+  --color-menu-hover: #1f1f1f;
+  --shadow-range-active: 0 0 0 2px #fff;
+  --color-text-standards-strong: #e0e0e0;
+  --color-text-success-strong: #b8f0a0;
+  --color-on-secondary: #000000;
+  --color-accent: #ffa585;
+  --color-accent-light: #ffe066;
+  --gradient-accent: linear-gradient(180deg, #ffa585 0%, #ffa585 100%);
+  --color-on-accent: #000000;
+  --color-text-muted: #e0e0e0;
+  --color-border-subtle: #a6a6a6;
+  --color-surface-disabled: #1f1f1f;
+  --color-secondary-disabled: #b3b3b3;
+  --focus-ring: 0 0 0 0.1875rem #fff;
+  --color-heading-1: #66e0f0;
+  --color-heading-2: #ffa585;
+  --color-heading-3: #a6e88a;
+  --color-heading-4: #ffffff;
+  --color-heading-5: #e0e0e0;
+  --color-heading-6: #e0e0e0;
+  --color-header-background: #000000;
+  --color-header-text: #ffffff;
+  --color-header-accent: #ffe066;
+  --color-card-background: #0f0f0f;
+  --color-card-border: #ffffff;
+  --color-table-head: #66e0f0;
+  --color-on-table-head: #000000;
+  --color-table-row-alt: #141414;
+  --color-notice-background: #2b2200;
+  --color-menu-current: #66e0f0;
+  --color-on-menu-current: #000000;
+  --color-menu-heading: #ffa585;
+  --color-progress-track: #595959;
+  --color-progress-fill: #66e0f0;
+  --logo-on-light: none;  --logo-on-dark: block;   /* footers show the white logo */
+  --color-notice-text: #e0e0e0;
+  --color-field-light: #000000;   /* text fields and selects */
+  --color-field-dark: #0f0f0f;
+  --color-notice-heading: #ffb89e;
+  --color-white-panel: #141414;
+  --color-dark-panel: #141414;
+  --color-highlight-on-dark: #8cebf7;
+  --color-text-on-dark: #ffffff;
+  --color-status-loading: #ffd54d;
+}

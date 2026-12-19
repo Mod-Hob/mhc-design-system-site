@@ -1,0 +1,8 @@
+:host{display:block;max-width:100%;color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body);}
+*,*::before,*::after{box-sizing:border-box;}
+p{margin:0;}
+.card{height:100%;padding:var(--space-4) var(--space-5);border:var(--border-width-error) solid var(--color-card-border);border-radius:var(--radius-md);background:var(--color-card-background);}
+:host([tone="attention"]) .card{border-left-width:var(--space-1-5);}
+.label{color:var(--color-text-muted);font-family:var(--font-label);font-size:var(--text-small);font-weight:var(--font-weight-semibold);letter-spacing:.04em;text-transform:uppercase;}
+.value{margin-block:var(--space-1);color:var(--color-secondary);font-family:var(--font-heading);font-size:var(--text-scale-200);font-weight:var(--font-weight-bold);line-height:1.15;font-variant-numeric:tabular-nums;}
+.hint{color:var(--color-text-muted);font-size:var(--text-small);}

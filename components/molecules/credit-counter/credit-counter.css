@@ -3,11 +3,11 @@
 *,*::before,*::after{box-sizing:border-box;}
 h2,h3,p,figure,ul,ol{margin:0;}
 button,select{font:inherit;}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
 button:disabled{cursor:not-allowed;opacity:var(--opacity-disabled);}
 :host{display:inline-block;}.counter{display:inline-grid;justify-items:center;color:var(--color-secondary);font-family:var(--font-label);}
 .amount{font-size:var(--text-large);font-weight:var(--font-weight-medium);line-height:1.2;}small{font:var(--font-weight-semibold) var(--text-tiny)/1.1667 var(--font-label);color:var(--color-text-primary);}
 :host([size="compact"]) .amount{font-size:var(--text-regular);line-height:1.4;}:host([size="compact"]) small{font-size:var(--text-badge);}
-:host([theme="dark"]) .counter{color:var(--color-secondary-300);}:host([theme="dark"]) small{color:var(--color-text-on-dark);}
+:host([theme="dark"]) .counter{color:var(--color-highlight-on-dark,var(--color-secondary-300));}:host([theme="dark"]) small{color:var(--color-text-on-dark);}
 :host([state="empty"]) .counter,:host([state="empty"]) small{color:var(--color-error);}
 :host([theme="dark"][state="empty"]) .counter,:host([theme="dark"][state="empty"]) small{color:var(--color-word-pill-genre);}

@@ -3,7 +3,7 @@
 *,*::before,*::after{box-sizing:border-box;}
 h2,h3,p,figure,ul,ol{margin:0;}
 button,select{font:inherit;}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
 button:disabled{cursor:not-allowed;opacity:var(--opacity-disabled);}
 :host{display:inline-block;--avatar-d:var(--size-image-thumbnail);--edit-d:var(--size-6);--avatar-border:var(--border-width-medium);}
 :host([size="tablet"]){--avatar-d:var(--size-16);--edit-d:var(--size-5);}

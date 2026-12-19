@@ -1,6 +1,7 @@
 import { LitElement, html } from "lit";
 import "../../atoms/icon/icon.js";
 import "../../atoms/button/button.js";
+import { styleUrl } from "../../styles.js";
 
 // Figma Organisms > Banners & Overlays > CookieConsentBanner (4900:23677). The message goes in the default slot.
 // Fires "accept" (Accept All) and "manage" (Manage Preferences).
@@ -11,7 +12,7 @@ export class PWCookieBanner extends LitElement {
     constructor(){ super(); this.acceptLabel="Accept All"; this.manageLabel="Manage Preferences"; this.privacyLabel="Privacy Policy"; this.privacyHref="#";
         this.cookieLabel="Cookie Policy"; this.cookieHref="#"; this.label="Cookies"; }
     fire(name){ this.dispatchEvent(new CustomEvent(name,{bubbles:true,composed:true})); }
-    render(){ return html`<link rel="stylesheet" href=${new URL("./cookie-banner.css", import.meta.url).href}>
+    render(){ return html`<link rel="stylesheet" href=${styleUrl("organisms/cookie-banner", new URL("./cookie-banner.css", import.meta.url))}>
         <section aria-label=${this.label}>
             <pw-icon name="story/PlayingCards.svg" size="large" color="var(--color-secondary)"></pw-icon>
             <div class="copy"><p><slot></slot></p>

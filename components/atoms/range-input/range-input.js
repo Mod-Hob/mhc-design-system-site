@@ -1,7 +1,8 @@
 import {html,nothing} from "lit";
 import {PWNativeControl} from "../native-control/native-control.js";
+import { styleUrl } from "../../styles.js";
 export class PWRangeInput extends PWNativeControl {
-    static stylesheet=new URL("./range-input.css",import.meta.url).href;
+    static stylesheet=styleUrl("atoms/range-input", new URL("./range-input.css", import.meta.url));
     static properties={min:{type:Number},max:{type:Number},step:{type:String}};
     constructor(){super();this.min=0;this.max=100;this.step="1";this.defaultValue="50";}
     sync(){const c=this.control;if(!c)return;const min=Number(c.min),max=Number(c.max),v=c.valueAsNumber;

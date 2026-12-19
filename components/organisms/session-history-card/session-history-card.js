@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from "lit";
 import "../../atoms/avatar/avatar.js";
 import "../../atoms/button/button.js";
+import { styleUrl } from "../../styles.js";
 
 // Figma SessionHistoryCard: one Play & Ponder booking. status = confirmed | pending | cancelled | completed.
 // Wide (row) when the card has room, stacked with a full-width button when narrow (container query).
@@ -20,7 +21,7 @@ export class PWSessionHistoryCard extends LitElement {
     initials(){ return (this.host||"").split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase(); }
     render(){
         const coin=html`<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"></circle><circle class="rim" cx="12" cy="12" r="7.5"></circle></svg>`;
-        return html`<link rel="stylesheet" href=${new URL("./session-history-card.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("organisms/session-history-card", new URL("./session-history-card.css", import.meta.url))}>
         <article>
             <div class="main">
                 <p class="host"><pw-avatar size="small" variant=${this.hostPhoto?"photo":"initials"} src=${this.hostPhoto||nothing} initials=${this.initials()} label=${this.host}></pw-avatar>

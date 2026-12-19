@@ -1,4 +1,4 @@
 :host { display: inline-block; max-inline-size: 100%; vertical-align: middle; }
 *, *::before, *::after { box-sizing: border-box; }
-.game { display:inline-flex;align-items:center;gap:var(--size-status-dot);padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);background:var(--color-accent);color:var(--color-text-primary);font:var(--font-weight-semibold) var(--text-regular)/1.1875 var(--font-label); }
+.game { display:inline-flex;align-items:center;gap:var(--size-status-dot);padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);background:var(--color-accent);color:var(--color-on-accent);font:var(--font-weight-semibold) var(--text-regular)/1.1875 var(--font-label); }
 pw-icon { flex:none;--icon-width:var(--size-game-icon-width);--icon-height:var(--size-game-icon-height); }

@@ -2,6 +2,7 @@ import { LitElement, html } from "lit";
 import "../../atoms/text-field/text-field.js";
 import "../../atoms/icon/icon.js";
 import "../../molecules/view-options/view-options.js";
+import { styleUrl } from "../../styles.js";
 
 // Figma Organisms > Navigation & Layout > PastSessionsHeader (5068:26240): heading, search, sort, Cards/Row.
 // The summary line (stories completed, saves left, Upgrade Plan) goes in the default slot.
@@ -13,7 +14,7 @@ export class PWPastSessionsHeader extends LitElement {
         this.sorts=[{value:"newest",label:"Newest"},{value:"oldest",label:"Oldest"}]; this.views=[{value:"cards",label:"Cards"},{value:"row",label:"Row"}]; }
     fire(){ this.dispatchEvent(new CustomEvent("change",{detail:{q:this.q,sort:this.sort,view:this.view},bubbles:true,composed:true})); }
     onSearch(e){ if(e.key==="Enter"){ e.preventDefault(); this.q=e.target.closest("pw-text-field").value; this.fire(); } }
-    render(){ return html`<link rel="stylesheet" href=${new URL("./past-sessions-header.css", import.meta.url).href}>
+    render(){ return html`<link rel="stylesheet" href=${styleUrl("organisms/past-sessions-header", new URL("./past-sessions-header.css", import.meta.url))}>
         <div class="bar">
             <h2>${this.heading}</h2>
             <pw-text-field class="search" type="search" prefix-icon="navigation/Search.svg" .value=${this.q} placeholder=${this.searchLabel} aria-label=${this.searchLabel}

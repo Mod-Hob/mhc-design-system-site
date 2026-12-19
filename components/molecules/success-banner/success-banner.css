@@ -3,11 +3,11 @@
 *,*::before,*::after{box-sizing:border-box;}
 h2,h3,p,figure,ul,ol{margin:0;}
 button,select{font:inherit;}
-button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
 button:disabled{cursor:not-allowed;opacity:var(--opacity-disabled);}
 .banner{display:flex;align-items:center;justify-content:center;gap:var(--space-4);width:min(100%,74rem);min-height:7.625rem;padding:var(--space-6);border-radius:var(--size-5);box-shadow:inset 0 0 0 1px var(--color-accent);background:var(--color-white-50);color:var(--color-text-primary);}
 .title{color:var(--color-secondary);font:var(--font-weight-semibold) var(--size-10)/1.2 var(--font-label);}
 ::slotted(strong){color:var(--color-secondary);}
-:host([theme="dark"]) .banner{background:var(--color-standards-screen-black);color:var(--color-text-on-dark);}
-:host([theme="dark"]) .title,:host([theme="dark"]) ::slotted(strong){color:var(--color-secondary-300);}
+:host([theme="dark"]) .banner{background:var(--color-dark-panel,var(--color-standards-screen-black));color:var(--color-text-on-dark);}
+:host([theme="dark"]) .title,:host([theme="dark"]) ::slotted(strong){color:var(--color-highlight-on-dark,var(--color-secondary-300));}
 @media(max-width:30rem){.banner{align-items:flex-start;}.title{font-size:var(--size-6);}}

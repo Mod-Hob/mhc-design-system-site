@@ -1,0 +1,5 @@
+/* Sign-in template, wireframe: one centred column, or a welcome beside the form on wide screens. */
+pw-auth-template { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); align-items: start; padding: var(--space-8) max(var(--space-4), (100% - 66rem) / 2); }
+@media (min-width: 52rem) {
+  pw-auth-template:has(> :nth-child(2)) { grid-template-columns: minmax(0, 1fr) 26rem; }
+}

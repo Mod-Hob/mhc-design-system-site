@@ -3,6 +3,6 @@
 *,*::before,*::after{box-sizing:border-box;}
 h2,h3,p,figure,ul,ol{margin:0;}
 button,select{font:inherit;}
-button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px;}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px;}
 button:disabled{cursor:not-allowed;opacity:var(--opacity-disabled);}
 :host{width:min(100%,27.375rem);}.actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:var(--space-4);} .actions pw-button{max-width:100%;}.actions{justify-content:start;}.actions pw-button{flex:1 0 auto;}

@@ -1,6 +1,7 @@
 import { LitElement, html, nothing } from "lit";
 import "../../molecules/input/input.js";
 import "../../atoms/button/button.js";
+import { styleUrl } from "../../styles.js";
 
 export class PWNameStoryForm extends LitElement {
     static properties={
@@ -22,7 +23,7 @@ export class PWNameStoryForm extends LitElement {
         if(!event.currentTarget.reportValidity())return;
         this.dispatchEvent(new CustomEvent("save-story",{detail:{title:field.value.trim()},bubbles:true,composed:true}));
     }
-    render(){return html`<link rel="stylesheet" href=${new URL("./name-story-form.css",import.meta.url).href}>
+    render(){return html`<link rel="stylesheet" href=${styleUrl("organisms/name-story-form", new URL("./name-story-form.css", import.meta.url))}>
         <form @submit=${this.submit} @reset=${this.onReset} aria-busy=${String(this.busy)}>
             <div class="fields">
                 <h2>${this.heading}</h2><p class="description">${this.description}</p>

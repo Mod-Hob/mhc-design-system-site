@@ -1,0 +1,8 @@
+/* Sidebar template, wireframe: the side above the content on small screens, beside it from 48rem. */
+pw-sidebar-template { box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); max-width: 82rem; margin: 0 auto; padding: var(--space-8) var(--space-6); }
+pw-sidebar-template[width="wide"] { max-width: 90rem; }
+pw-sidebar-template > * { min-width: 0; }
+@media (min-width: 48rem) {
+  pw-sidebar-template { grid-template-columns: 12rem minmax(0, 1fr); align-items: start; }
+  pw-sidebar-template[side="large"] { grid-template-columns: 16rem minmax(0, 1fr); }
+}

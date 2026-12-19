@@ -1,8 +1,9 @@
 import {html,nothing} from "lit";
 import {PWNativeControl} from "../native-control/native-control.js";
 import "../icon/icon.js";
+import { styleUrl } from "../../styles.js";
 export class PWDatePicker extends PWNativeControl {
-    static stylesheet=new URL("./date-picker.css",import.meta.url).href;
+    static stylesheet=styleUrl("atoms/date-picker", new URL("./date-picker.css", import.meta.url));
     static properties={min:{type:String},max:{type:String}};
     constructor(){super();this.min="";this.max="";}
     render(){return html`<label class="pw-date-picker">

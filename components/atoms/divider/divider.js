@@ -1,4 +1,5 @@
 import { LitElement, html } from "lit";
+import { styleUrl } from "../../styles.js";
 
 export class PWDivider extends LitElement {
     static properties = {
@@ -26,7 +27,7 @@ export class PWDivider extends LitElement {
         }
     }
     render() {
-        return html`<link rel="stylesheet" href=${new URL("./divider.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/divider", new URL("./divider.css", import.meta.url))}>
             <span class="divider" aria-hidden="true"></span>`;
     }
 }

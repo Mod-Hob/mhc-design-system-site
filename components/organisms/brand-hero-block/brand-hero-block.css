@@ -3,7 +3,7 @@
 *,*::before,*::after { box-sizing:border-box; }
 h2,p,ul { margin:0; }
 button,a { font:inherit; }
-button:focus-visible,a:focus-visible { outline:2px solid var(--color-accent); outline-offset:2px; }
+button:focus-visible,a:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }
 button:disabled { cursor:not-allowed; opacity:var(--opacity-disabled); }
 :host { width:min(100%,var(--size-brand-hero-desktop));container-type:inline-size; }
 :host([size="mobile"]) { width:min(100%,var(--size-brand-hero-mobile)); }

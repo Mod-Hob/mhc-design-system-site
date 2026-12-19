@@ -3,7 +3,7 @@
 :host { --loader-color:var(--color-status-loading);--loader-dot:var(--color-accent); }
 :host([state="success"]) { --loader-color:var(--color-text-success-strong);--loader-dot:var(--color-status-success); }
 :host([state="error"]) { --loader-color:var(--color-error);--loader-dot:var(--color-error); }
-:host([theme="dark"]) { --loader-color:var(--color-accent); }
+:host([theme="dark"]) { --loader-color:var(--color-heading-on-dark,var(--color-accent)); }
 :host([theme="dark"][state="success"]) { --loader-color:var(--color-status-online); }
 :host([theme="dark"][state="error"]) { --loader-color:var(--color-word-pill-genre); }
 .status { display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-2) var(--space-3);color:var(--loader-color);font:var(--font-weight-medium) var(--text-small)/var(--line-height-small) var(--font-body); }

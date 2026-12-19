@@ -1,4 +1,5 @@
 import { LitElement, html } from "lit";
+import { styleUrl } from "../../styles.js";
 
 // Original artwork identifiers and intrinsic SVG dimensions.
 const characterSizes = {
@@ -57,7 +58,7 @@ export class PWPnpLogo extends LitElement {
         const alt = this.href && !this.alt ? asset.label : this.alt ?? asset.label;
         const image = html`<img class="logo__image" src=${asset.src}
             width=${asset.width} height=${asset.height} alt=${alt}>`;
-        return html`<link rel="stylesheet" href=${new URL("./pnp-logo.css", import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("atoms/pnp-logo", new URL("./pnp-logo.css", import.meta.url))}>
             ${this.href ? html`<a class="logo__link" href=${this.href}>${image}</a>` : image}`;
     }
 }

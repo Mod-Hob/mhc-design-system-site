@@ -2,6 +2,7 @@ import { LitElement, html, nothing } from "lit";
 import "../../molecules/input/input.js";
 import "../../molecules/tooltip/tooltip.js";
 import "../../atoms/button/button.js";
+import { styleUrl } from "../../styles.js";
 
 export class PWJoinMailingForm extends LitElement {
     static properties = {
@@ -27,7 +28,7 @@ export class PWJoinMailingForm extends LitElement {
         this.dispatchEvent(new CustomEvent("subscribe",{detail:{name:name.value.trim(),email:email.value.trim()},bubbles:true,composed:true}));
     }
     render(){
-        return html`<link rel="stylesheet" href=${new URL("./join-mailing-form.css",import.meta.url).href}>
+        return html`<link rel="stylesheet" href=${styleUrl("organisms/join-mailing-form", new URL("./join-mailing-form.css", import.meta.url))}>
             <form @submit=${this.submit} @reset=${this.onReset} aria-busy=${String(this.busy)}>
                 <div class="fields">
                     <pw-input name="name" label="Name" autocomplete="name" placeholder="Your Name" .theme=${this.theme}

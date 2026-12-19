@@ -1,46 +1,49 @@
 /* base.css
-   Plotweaver design tokens and base styles.
+   Mod Hob Cooperative design system: tokens and base styles.
+   On its own this file is the unstyled wireframe: every colour is a grey of the same lightness as the
+   brand colour it stands in for, and every font is the system font. A theme file in themes/ (loaded
+   after this one) gives a brand its colours and fonts. Any new site starts from this wireframe.
    Keep raw values in primitives; use semantic tokens in components.
 */
 
 :root {
   /* Colors — primitives */
-  --color-white: #fff;
-  --color-black: #000;
+  --color-white: #ffffff;
+  --color-black: #000000;
   --color-white-50: rgb(255 255 255 / 50%);
-  --color-gray-500: #999;
+  --color-gray-500: #999999;
 
-  --color-standards-highlight: #f7deb0;
-  --color-standards-screen-black: #382e07;
-  --color-standards-gold: #e5b80b;
-  --color-standards-background: #edeadf;
-  --color-standards-warm-white: #f7f5f0;
-  --color-standards-muted-text: #807660;
-  --color-standards-gold-light: #e9cf72;
-  --color-standards-warm-gray: #d4cfbe;
+  --color-standards-highlight: #e1e1e1;
+  --color-standards-screen-black: #2f2f2f;
+  --color-standards-gold: #bdbdbd;
+  --color-standards-background: #eaeaea;
+  --color-standards-warm-white: #f5f5f5;
+  --color-standards-muted-text: #777777;
+  --color-standards-gold-light: #d0d0d0;
+  --color-standards-warm-gray: #cfcfcf;
   --color-standards-near-white: #f9f9f9;
-  --color-standards-coin-gold: #8b6914;
+  --color-standards-coin-gold: #6e6e6e;
 
-  --color-secondary-500: #aa556a;
-  --color-secondary-300: #d4a0a7;
-  --color-genre-primary: #cd3252;
-  --gradient-secondary-500: linear-gradient(0deg, #dbb575 3.5%, #aa556a 84.84%);
+  --color-secondary-500: #707070;
+  --color-secondary-300: #adadad;
+  --color-genre-primary: #6f6f6f;
+  --gradient-secondary-500: linear-gradient(0deg, #bababa 3.5%, #707070 84.84%);
 
-  --gradient-standards-gold: linear-gradient(180deg, #e59501 0%, #e9cf72 49%, #e59500 100%);
+  --gradient-standards-gold: linear-gradient(180deg, #a6a6a6 0%, #d0d0d0 49%, #a6a6a6 100%);
 
   /* Word pill palette and gradients (Figma export) */
-  --color-word-pill-character: #f2c185;
-  --color-word-pill-character-light: #ffe0b9;
-  --color-word-pill-setting-light: #f8dde1;
-  --color-word-pill-conflict: #5ce1e6;
-  --color-word-pill-conflict-light: #dbf1f2;
-  --color-word-pill-twist: #b6d461;
-  --color-word-pill-twist-light: #eaf3d2;
-  --color-word-pill-object: #b3ceed;
-  --color-word-pill-object-light: #f5f7f9;
-  --color-word-pill-genre: #f8a9a9;
-  --color-word-pill-genre-light: #fbecec;
-  --color-word-pill-regular-light: #e9e1c3;
+  --color-word-pill-character: #c9c9c9;
+  --color-word-pill-character-light: #e5e5e5;
+  --color-word-pill-setting-light: #e3e3e3;
+  --color-word-pill-conflict: #cecece;
+  --color-word-pill-conflict-light: #ededed;
+  --color-word-pill-twist: #c8c8c8;
+  --color-word-pill-twist-light: #efefef;
+  --color-word-pill-object: #cbcbcb;
+  --color-word-pill-object-light: #f7f7f7;
+  --color-word-pill-genre: #bebebe;
+  --color-word-pill-genre-light: #efefef;
+  --color-word-pill-regular-light: #e1e1e1;
   --gradient-word-pill-character: linear-gradient(180deg, var(--color-word-pill-character) 0%, var(--color-word-pill-character-light) 49%, var(--color-word-pill-character) 100%);
   --gradient-word-pill-setting: linear-gradient(180deg, var(--color-secondary-300) 0%, var(--color-word-pill-setting-light) 48%, var(--color-secondary-300) 100%);
   --gradient-word-pill-theme: linear-gradient(180deg, var(--color-standards-highlight) 0%, var(--color-white) 50%, var(--color-standards-highlight) 98%);
@@ -51,10 +54,10 @@
   --gradient-word-pill-regular: linear-gradient(180deg, var(--color-standards-gold) 0%, var(--color-word-pill-regular-light) 49%, var(--color-standards-gold) 100%);
 
   /* Status and quote colours */
-  --color-status-success: #729a3f;
-  --color-status-unread: #ae360e;
-  --color-quote-ink: #3b121d;
-  --color-success-500: #218c21;
+  --color-status-success: #8e8e8e;
+  --color-status-unread: #606060;
+  --color-quote-ink: #202020;
+  --color-success-500: #797979;
 
   /* Colors — semantic */
   --color-text-primary: var(--color-standards-screen-black);
@@ -77,6 +80,27 @@
   --color-surface-disabled: var(--color-standards-warm-gray);
   --gradient-accent: var(--gradient-standards-gold);
   --color-accent-highlight: var(--color-standards-highlight);
+  --color-on-accent: var(--color-text-primary);   /* text on accent fills (primary buttons, badges) */
+  --color-control-edge: var(--color-accent);      /* edges of buttons, fields and choices (3:1 against the page) */
+  --color-focus: var(--color-accent);             /* focus outlines (3:1 against the page) */
+
+  /* App shell, cards and tables (site header, side menu, stat cards, notices, data tables, progress bars) */
+  --color-header-background: var(--color-standards-screen-black);
+  --color-header-text: var(--color-text-on-dark);
+  --color-header-accent: var(--color-accent-light);      /* app title and the current page's underline */
+  --color-card-background: var(--color-surface-warm);
+  --color-card-border: var(--color-accent);
+  --color-table-head: var(--color-secondary);
+  --color-on-table-head: var(--color-on-secondary);
+  --color-table-row-alt: var(--color-surface-page);
+  --color-notice-background: var(--color-accent-highlight);
+  --color-notice-text: var(--color-text-standards-strong);
+  --color-notice-heading: var(--color-text-secondary-strong);
+  --color-menu-current: var(--color-secondary);           /* the side menu's current page */
+  --color-on-menu-current: var(--color-on-secondary);
+  --color-menu-heading: var(--color-text-secondary-strong);
+  --color-progress-track: var(--color-border-subtle);
+  --color-progress-fill: var(--color-secondary);
 
   /* Status and dark surface semantics */
   --color-status-online: var(--color-word-pill-twist);
@@ -130,29 +154,29 @@
   --radius-full: 9999px;
 
   /* Story Element deck colours (printed cards). A World Builder theme overrides these. */
-  --deck-character: #ca7040;
+  --deck-character: #888888;
   --deck-setting: var(--color-secondary);
-  --deck-theme: #edb54c;
-  --deck-conflict: #31a4b0;
-  --deck-twist: #729a3f;
-  --deck-object: #63659f;
-  --deck-genre: #e57784;
+  --deck-theme: #bebebe;
+  --deck-conflict: #969696;
+  --deck-twist: #8e8e8e;
+  --deck-object: #6a6a6a;
+  --deck-genre: #989898;
 
   /* More surface and text colours used by templates and pages */
-  --color-wood: #3b2a20;                 /* behind the wood texture while it loads */
-  --color-text-hint: #5b5346;            /* small hints on settings pages */
-  --color-text-placeholder: #b8ae92;     /* empty editor prompt */
-  --color-border-tabs: #b9b09a;          /* line under tab rows */
-  --color-success-soft: #9cc39f;         /* "all owned" outline */
-  --color-pattern-border: #e59501;       /* Plot Pattern card outline */
+  --color-wood: #2e2e2e;
+  --color-text-hint: #545454;
+  --color-text-placeholder: #aeaeae;
+  --color-border-tabs: #b1b1b1;
+  --color-success-soft: #b9b9b9;
+  --color-pattern-border: #a6a6a6;
 
   /* Colour channels for see-through shades and shadows: rgb(var(--rgb-ink) / 25%).
      Keep them in step with the colours they come from when rebranding. */
-  --rgb-ink: 56 46 7;          /* --color-text-primary */
+  --rgb-ink: 47 47 47;
   --rgb-black: 0 0 0;
   --rgb-white: 255 255 255;
-  --rgb-gold: 224 168 0;       /* the accent gold */
-  --rgb-wood-scrim: 20 12 8;   /* dark wash over the wood texture */
+  --rgb-gold: 177 177 177;
+  --rgb-wood-scrim: 14 14 14;
 
   /* Fine type scale: in-between sizes used by templates and pages (name = rem x 100).
      Retune or merge them here; nothing else holds a font size. */
@@ -184,10 +208,10 @@
   --text-relative-small: 0.85em;  /* captions sized from their parent */
 
   /* Typography — families and weights */
-  --font-family-barlow: "Barlow", sans-serif;
-  --font-family-barlow-condensed: "Barlow Condensed", sans-serif;
-  --font-family-barlow-semi-condensed: "Barlow Semi Condensed", sans-serif;
-  --font-family-quicksand: "Quicksand", sans-serif;
+  --font-family-barlow: system-ui, sans-serif;
+  --font-family-barlow-condensed: system-ui, sans-serif;
+  --font-family-barlow-semi-condensed: system-ui, sans-serif;
+  --font-family-quicksand: system-ui, sans-serif;
 
   /* Typography — roles. Components, templates and pages use these, never a font's own name,
      so a rebrand (or a World Builder theme) changes the families above and nothing else. */
@@ -195,6 +219,9 @@
   --font-subheading: var(--font-family-barlow-semi-condensed);  /* h3, h6, small caps lines */
   --font-label: var(--font-family-barlow-condensed);            /* h5, buttons, pills, labels */
   --font-body: var(--font-family-barlow);                       /* paragraphs and UI text */
+  --font-button: var(--font-body);                              /* button text */
+  --size-target-min: 0px;   /* smallest height for buttons, fields and menu links; 2.75rem (44px) meets WCAG AAA 2.5.5 */
+  --text-transform-button: none;                                /* "uppercase" for brands that set buttons in capitals */
 
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
@@ -299,18 +326,18 @@
   --stroke-spinner-small: 3px;
   --stroke-spinner-medium: 4px;
   --stroke-spinner-large: 5px;
-  --shadow-quote-glow: 0 0 12px var(--color-white), 0 0 25px var(--color-white);
+  --shadow-quote-glow: 0 0 12px var(--color-white-panel, var(--color-white)), 0 0 25px var(--color-white-panel, var(--color-white));
 
   /* Molecule palette */
-  --color-breadcrumb-active: #841132;
+  --color-breadcrumb-active: #434343;
 
   /* Interactive atom tokens */
-  --color-secondary-700: #993854;
-  --color-filter-border: rgb(56 46 7 / 13.33%);
-  --color-slider-dot: rgb(56 46 7 / 20%);
-  --color-slider-dot-dark: rgb(237 234 223 / 40%);
-  --color-menu-hover: rgb(242 193 133 / 15%);
-  --shadow-range-active: 0 0 8px 2px rgb(153 56 84 / 30%);
+  --color-secondary-700: #5a5a5a;
+  --color-filter-border: rgb(47 47 47 / 13.33%);
+  --color-slider-dot: rgb(47 47 47 / 20%);
+  --color-slider-dot-dark: rgb(234 234 234 / 40%);
+  --color-menu-hover: rgb(201 201 201 / 15%);
+  --shadow-range-active: 0 0 8px 2px rgb(90 90 90 / 30%);
   --size-control-44: 2.75rem;
   --size-date-picker-width: 10rem;
   --size-date-picker-height: 2.5625rem;
@@ -336,8 +363,8 @@
 
   /* Accessible foregrounds; original brand colours retained. */
   --color-text-secondary-strong: var(--color-secondary-700);
-  --color-text-standards-strong: #675e4b;
-  --color-text-success-strong: #376d25;
+  --color-text-standards-strong: #5f5f5f;
+  --color-text-success-strong: #616161;
   --color-text-error-dark: var(--color-word-pill-genre);
 
   /* Effects */

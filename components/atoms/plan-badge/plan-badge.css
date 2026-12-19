@@ -5,5 +5,5 @@
 small { color:var(--color-text-primary);font-size:var(--text-tiny);font-weight:var(--font-weight-semibold);line-height:1.1667; }
 :host([size="compact"]) .tier { font-size:var(--text-regular);line-height:1.4; }
 :host([size="compact"]) small { font-size:var(--text-badge);line-height:1.2; }
-:host([theme="dark"]) .tier { color:var(--color-secondary-300); }
+:host([theme="dark"]) .tier { color:var(--color-highlight-on-dark,var(--color-secondary-300)); }
 :host([theme="dark"]) small { color:var(--color-text-on-dark); }
