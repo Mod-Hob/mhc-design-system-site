@@ -64,8 +64,12 @@ const assets = {
     }
 };
 
+// brand="modhob": the cooperative's own logo. The colour artwork is for light backgrounds, the white one for dark.
+const modhob = { "horizontal": [371, 134], "semi-horizontal": [305, 133], "vertical": [164, 213] };
+
 export class PWLogo extends LitElement {
     static properties = {
+        brand: { type: String, reflect: true },
         variant: { type: String, reflect: true },
         size: { type: String, reflect: true },
         theme: { type: String, reflect: true },
@@ -75,14 +79,20 @@ export class PWLogo extends LitElement {
     };
     constructor() {
         super();
+        this.brand = "";
         this.variant = "wordmark";
         this.size = "small";
         this.theme = "light";
         this.href = "";
-        this.alt = brandName();
         this.width = "";
     }
+    get brandName() { return this.brand === "modhob" ? "Mod Hob Cooperative" : brandName(); }
     get asset() {
+        if (this.brand === "modhob") {
+            const variant = Object.hasOwn(modhob, this.variant) ? this.variant : "horizontal";
+            const [width, height] = modhob[variant];
+            return { width, height, src: new URL(`../../../images/logos/mhc-logo-${variant}${this.theme === "dark" ? "-white" : ""}.svg`, import.meta.url).href };
+        }
         const variant = Object.hasOwn(assets, this.variant) ? this.variant : "wordmark";
         const requestedSize = this.size === "large" ? "large" : "small";
         const theme = this.theme === "dark" ? "dark" : "light";
@@ -93,7 +103,7 @@ export class PWLogo extends LitElement {
             src: new URL(`../../../images/logos/logo-${variant}-${theme}-${size}.svg`, import.meta.url).href };
     }
     updated() {
-        const width = this.width?.trim();
+        const width = this.width?.trim() || (this.brand === "modhob" ? String(this.asset.width) : "");
         const cssWidth = width && /^\d+(?:\.\d+)?$/.test(width) ? width + "px" : width;
         if (cssWidth && CSS.supports("width", cssWidth)) {
             this.style.setProperty("--logo-custom-width", cssWidth);
@@ -105,7 +115,7 @@ export class PWLogo extends LitElement {
         const asset = this.asset;
         const image = html`<img class="logo__image" src=${asset.src}
             width=${asset.width} height=${asset.height}
-            alt=${this.href && !this.alt ? brandName() : this.alt ?? brandName()}>`;
+            alt=${this.href && !this.alt ? this.brandName : this.alt ?? this.brandName}>`;
         return html`<link rel="stylesheet" href=${styleUrl("atoms/logo", new URL("./logo.css", import.meta.url))}>
             ${this.href ? html`<a class="logo__link" href=${this.href}>${image}</a>` : image}`;
     }
