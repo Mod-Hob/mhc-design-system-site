@@ -53,7 +53,7 @@ export class PWButton extends LitElement {
         const classes = ["button", variant, size, this.disabled ? "disabled" : "", this.iconOnly ? "icon-only" : ""].join(" ");
         const content = html`
             <slot name="leading" @slotchange=${this.handleIconSlot}>${this.renderIcon(this.icon)}</slot>
-            ${this.iconOnly ? nothing : html`<slot></slot>`}
+            ${this.iconOnly ? nothing : html`<span class="button__label"><slot></slot></span>`}
             <slot name="trailing" @slotchange=${this.handleIconSlot}>${this.renderIcon(this.trailingIcon || (this.dropdown ? "navigation/ArrowDropDown.svg" : ""))}</slot>`;
         return html`<link rel="stylesheet" href=${styleUrl("atoms/button", new URL("./button.css", import.meta.url))}>
             ${this.href !== null ? html`<a part="button" class=${classes} aria-current=${this.current ? "page" : nothing} href=${this.disabled ? nothing : this.href} target=${this.target || nothing} rel=${this.target === "_blank" ? "noopener" : nothing} role=${this.disabled ? "link" : nothing}
