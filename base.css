@@ -520,6 +520,21 @@ p {
   line-height: var(--line-height-paragraph);
 }
 
+/* Words over a photo (pw-photo-panel) take the colour made for the panel: light on a dark panel, dark on a pale one. The page's own heading and link colours are made for pale
+   surfaces, and they win over ::slotted(), so this rule is here and not in the part. A theme can pick another
+   colour for the headings with --photo-panel-heading. Cards placed over the photo keep their own colours. */
+pw-photo-panel > :is(h1, h2, h3, h4, h5, h6),
+pw-photo-panel > div > :is(h1, h2, h3, h4, h5, h6) { color: var(--photo-panel-heading, var(--color-on-table-head)); }
+pw-photo-panel:not([open]) a:not(pw-button) { color: inherit; }
+pw-photo-panel:not([open]) > pw-button { --color-focus: var(--color-on-table-head); }
+pw-photo-panel:not([open]) > pw-button[variant="secondary"] {
+  --color-secondary: transparent;
+  --color-on-secondary: var(--color-on-table-head);
+  --gradient-secondary: none;
+  border-radius: var(--radius-md);
+  box-shadow: 0 0 0 2px var(--color-on-table-head);
+}
+
 :focus-visible {
   outline: 0;
   box-shadow: var(--focus-ring);
