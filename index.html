@@ -144,6 +144,11 @@
   <script type="module" src="./components/molecules/stat-card/stat-card.js"></script>
   <script type="module" src="./components/molecules/notice/notice.js"></script>
   <script type="module" src="./components/molecules/side-menu/side-menu.js"></script>
+  <script type="module" src="./components/molecules/nav-submenu/nav-submenu.js"></script>
+  <script type="module" src="./components/molecules/section-tabs/section-tabs.js"></script>
+  <script type="module" src="./components/molecules/trail/trail.js"></script>
+  <script type="module" src="./components/organisms/app-nav/app-nav.js"></script>
+  <script type="module" src="./components/templates/app/app.js"></script>
   <script type="module" src="./components/organisms/data-table/data-table.js"></script>
   <script type="module" src="./components/organisms/site-header/site-header.js"></script>
   <script type="module" src="./components/organisms/site-footer/site-footer.js"></script>
@@ -334,6 +339,10 @@
         <ul>
           <li><a href="#app-site-header">Site headers</a></li>
           <li><a href="#app-side-menu">Side menus</a></li>
+          <li><a href="#app-nav">App navigation</a></li>
+          <li><a href="#app-nav-submenu">Submenus</a></li>
+          <li><a href="#app-section-tabs">Section tabs</a></li>
+          <li><a href="#app-trail">Trails</a></li>
           <li><a href="#app-stat-card">Stat cards</a></li>
           <li><a href="#app-notice">Notices</a></li>
           <li><a href="#app-progress-bar">Progress bars</a></li>
@@ -1895,6 +1904,19 @@
       <section id="app-side-menu" aria-labelledby="app-side-menu-title"><h3 id="app-side-menu-title">Side menus</h3>
         <div class="foundation-panel"><pw-side-menu id="demo-side-menu" label="Workspace" style="max-width:16rem"></pw-side-menu></div>
       </section>
+      <section id="app-nav" aria-labelledby="app-nav-title"><h3 id="app-nav-title">App navigation</h3>
+        <p>The frame of a signed-in app: a bar at the bottom on phones, a narrow rail on tablets, a wide rail on large screens. Resize the window to see each one.</p>
+        <div class="foundation-panel" style="contain:layout paint;block-size:34rem;padding:0;overflow:auto"><pw-app-template style="min-block-size:100%"><pw-app-nav id="demo-app-nav" label="App example" home="#app-nav"><img slot="logo" src="./images/logos/mhc-mark-white.svg" alt="Mod Hob home" width="42" height="44"></pw-app-nav><p style="padding:var(--space-6)">The page goes here.</p></pw-app-template></div>
+      </section>
+      <section id="app-nav-submenu" aria-labelledby="app-nav-submenu-title"><h3 id="app-nav-submenu-title">Submenus</h3>
+        <div class="foundation-panel" style="min-block-size:14rem"><pw-nav-submenu id="demo-nav-submenu" label="About"></pw-nav-submenu></div>
+      </section>
+      <section id="app-section-tabs" aria-labelledby="app-section-tabs-title"><h3 id="app-section-tabs-title">Section tabs</h3>
+        <div class="foundation-panel"><pw-section-tabs id="demo-section-tabs" label="PlotWeaver pod"></pw-section-tabs></div>
+      </section>
+      <section id="app-trail" aria-labelledby="app-trail-title"><h3 id="app-trail-title">Trails</h3>
+        <div class="foundation-panel"><pw-trail id="demo-trail"></pw-trail></div>
+      </section>
       <section id="app-stat-card" aria-labelledby="app-stat-card-title"><h3 id="app-stat-card-title">Stat cards</h3>
         <div class="foundation-panel"><div class="samples">
 <pw-stat-card label="Quarter EP balance" value="42 EP" hint="Confirmed · pending 3 EP kept separate"></pw-stat-card>
@@ -2072,6 +2094,17 @@
       const here = "#app-shell";
       document.getElementById("demo-site-header").links = [
         {label: "Circles of interest", href: here}, {label: "Product pods", href: here}, {label: "Storefront", href: here}, {label: "Tate Young", href: here, current: true}];
+      const inside = [{label: "How it works", href: here}, {label: "How we run Mod Hob", href: here, current: true}, {label: "Words we use", href: here}];
+      document.getElementById("demo-nav-submenu").items = inside;
+      document.getElementById("demo-app-nav").items = [
+        {label: "Home", href: "#app-nav", icon: "navigation/Home.svg", iconCurrent: "navigation/HomeFilled.svg"},
+        {label: "Work", href: "#app-nav-title", icon: "navigation/Assignment.svg", iconCurrent: "navigation/AssignmentFilled.svg"},
+        {label: "Circles", href: "#app-side-menu", icon: "navigation/Groups.svg", iconCurrent: "navigation/GroupsFilled.svg"},
+        {label: "Pods", href: "#app-shell", icon: "navigation/Pods.svg", iconCurrent: "navigation/PodsFilled.svg", children: [{label: "PlotWeaver", href: here, current: true}, {label: "House", href: here}, {label: "All pods", href: here}]},
+        {label: "Decisions", href: "#app-trail", icon: "navigation/Decisions.svg", iconCurrent: "navigation/DecisionsFilled.svg", count: 3, countLabel: "3 waiting for you"}];
+      document.getElementById("demo-app-nav").extra = [{label: "Help", href: here}, {label: "Public website", href: "https://modhob.ca/", external: true}];
+      document.getElementById("demo-section-tabs").items = [{label: "Overview", href: "./#app-section-tabs", current: true}, {label: "Work", href: "./#app-shell"}, {label: "Sites", href: "./#app-shell"}, {label: "People", href: "./#app-shell"}, {label: "Requests", href: "./#app-shell", count: 2, countLabel: "2 waiting"}];
+      document.getElementById("demo-trail").items = [{label: "Pods", href: here}, {label: "PlotWeaver", href: here}, {label: "Sites"}];
       document.getElementById("demo-side-menu").sections = [
         {heading: "Collective work", items: [{label: "My workspace", href: here, current: true}, {label: "Pod sprint board", href: here}, {label: "Quarterly planning", href: here}, {label: "Member effort ledger", href: here}]},
         {heading: "Tools & documents", items: [{label: "Nextcloud", href: "https://nextcloud.com/", external: true}, {label: "GitHub", href: "https://github.com/", external: true}]}];

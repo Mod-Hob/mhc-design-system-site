@@ -1,0 +1,22 @@
+/* The button takes its colour and font from the bar it sits in; the list is a card. */
+:host{display:inline-block;max-width:100%;color:inherit;}
+:host([fold]){display:block;}
+*,*::before,*::after{box-sizing:border-box;}
+.submenu{position:relative;}
+button{display:inline-flex;align-items:center;gap:var(--space-1-5);min-block-size:max(var(--size-target-min),2.75rem);min-inline-size:2.75rem;margin:0;padding:var(--space-1) 0;border:0;border-block-end:var(--border-width-medium) solid transparent;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:start;text-transform:inherit;cursor:pointer;}
+button:hover .label{text-decoration:underline;}
+button[aria-current]{border-block-end-color:var(--submenu-accent,currentColor);}
+button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:2px;}
+.arrow{flex:none;transition:rotate .15s ease;}
+button[aria-expanded="true"] .arrow{rotate:180deg;}
+.panel{position:absolute;z-index:40;inset-block-start:calc(100% + var(--space-1));inset-inline-start:calc(-1 * var(--space-3));display:grid;gap:var(--space-2);inline-size:max-content;min-inline-size:14rem;max-inline-size:min(20rem,calc(100vw - 2rem));padding:var(--space-2);border:var(--border-width-default) solid var(--color-card-border);border-radius:var(--radius-md);background:var(--color-surface-subtle);color:var(--color-text-primary);box-shadow:0 .5rem 1.5rem rgb(var(--rgb-black) / 22%);}
+:host([align="end"]) .panel{inset-inline:auto 0;}
+.panel[hidden]{display:none;}
+ul{display:grid;gap:var(--space-0-5);margin:0;padding:0;list-style:none;}
+a{display:flex;align-items:center;min-block-size:max(var(--size-target-min),2.75rem);padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.4 var(--font-body);letter-spacing:normal;text-decoration:none;text-transform:none;}
+a:hover{background:var(--color-menu-hover,var(--color-accent-highlight));text-decoration:underline;}
+a[aria-current="page"]{background:var(--color-menu-current);color:var(--color-on-menu-current);font-weight:var(--font-weight-semibold);}
+:host([fold]) .panel{position:static;inline-size:auto;max-inline-size:none;margin-block:var(--space-1) var(--space-2);box-shadow:none;}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@media (prefers-reduced-motion:reduce){.arrow{transition:none;}}
+@media (max-width:37.49rem){:host([compact]) button .label{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}}
