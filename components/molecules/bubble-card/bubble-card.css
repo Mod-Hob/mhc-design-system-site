@@ -1,0 +1,6 @@
+:host { display: block; --bubble-radius: var(--radius-panel, 2rem); }
+:host([centre]) { align-self: center; max-inline-size: 48rem; text-align: center; }
+* { box-sizing: border-box; }
+.bubble { display: flex; flex-direction: column; gap: var(--space-3); block-size: 100%; padding: var(--space-8); border: 2px solid var(--color-card-border); border-radius: var(--bubble-radius); background: var(--color-card-background); color: var(--color-text-primary); }
+:host([tone="bright"]) .bubble { background: var(--color-surface-subtle); }
+:host([tone="page"]) .bubble { background: var(--color-surface-page); }

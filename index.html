@@ -188,6 +188,10 @@
   <script type="module" src="./components/organisms/cookie-banner/cookie-banner.js"></script>
   <script type="module" src="./components/organisms/disconnect-banner/disconnect-banner.js"></script>
   <script type="module" src="./components/organisms/empty-state/empty-state.js"></script>
+  <script type="module" src="./components/organisms/photo-panel/photo-panel.js"></script>
+  <script type="module" src="./components/organisms/band/band.js"></script>
+  <script type="module" src="./components/molecules/bubble-card/bubble-card.js"></script>
+  <script type="module" src="./components/molecules/founder-card/founder-card.js"></script>
   <script type="module" src="./components/organisms/past-sessions-header/past-sessions-header.js"></script>
   <script type="module" src="./components/organisms/session-history-card/session-history-card.js"></script>
   <script type="module" src="./components/organisms/story-history-card/story-history-card.js"></script>
@@ -316,6 +320,9 @@
           <li><a href="#organism-cookie-banner">Cookie banners</a></li>
           <li><a href="#organism-disconnect-banner">Disconnect banners</a></li>
           <li><a href="#organism-empty-state">Empty states</a></li>
+          <li><a href="#organism-photo-panel">Photo panels</a></li>
+          <li><a href="#organism-band">Bands</a></li>
+          <li><a href="#organism-bubble-card">Bubble and founder cards</a></li>
           <li><a href="#organism-feedback-form">Feedback forms</a></li>
           <li><a href="#organism-past-sessions-header">Past sessions headers</a></li>
           <li><a href="#organism-session-history-card">Session history cards</a></li>
@@ -1831,6 +1838,27 @@
         <h3 id="organism-empty-state-title">Empty states</h3>
         <div class="foundation-panel">
 <div class="organism-grid"><div class="organism-example"><h5>With action</h5><pw-empty-state heading="No stories yet" action-label="Back to dashboard" action-href="#organism-empty-state">Finish a session to see its story here.</pw-empty-state></div><div class="organism-example"><h5>Message only</h5><pw-empty-state icon="status/Info.svg" heading="No sessions booked">Book a Play &amp; Ponder session to see it here.</pw-empty-state></div></div>
+</div>
+      </section>
+      <section id="organism-photo-panel" aria-labelledby="organism-photo-panel-title">
+        <h3 id="organism-photo-panel-title">Photo panels</h3>
+        <p>A photo behind a veil, with the page's own words on a panel in front. The photo goes in <code>slot="photo"</code>. <code>tall</code> for the first band, <code>wide</code> for a wider panel, <code>open</code> for cards over the photo.</p>
+        <div class="foundation-panel">
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Panel</h5><pw-photo-panel><img slot="photo" src="./images/logos/logo-bug-light-large.svg" alt=""><h2>Our vision</h2><p>We believe effective change happens when common purpose comes before individual profit.</p><pw-button variant="secondary">Read more</pw-button></pw-photo-panel></div></div>
+</div>
+      </section>
+      <section id="organism-band" aria-labelledby="organism-band-title">
+        <h3 id="organism-band-title">Bands</h3>
+        <p>A full-width band with a centred head (<code>slot="head"</code>) and whatever the page puts below. <code>pale</code> sets one band apart from the next.</p>
+        <div class="foundation-panel">
+<div class="organism-grid organism-wide"><div class="organism-example"><h5>Pale, with two cards</h5><pw-band pale><div slot="head"><h2>Our work</h2><p>Our team brings expertise across education, design and software.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-6)"><pw-bubble-card tone="page"><h3>Together, we're building</h3><p>Games, tools and a co-op.</p></pw-bubble-card><pw-bubble-card tone="bright"><h3>Our growing impact</h3><p>More tools as we grow.</p></pw-bubble-card></div></pw-band></div></div>
+</div>
+      </section>
+      <section id="organism-bubble-card" aria-labelledby="organism-bubble-card-title">
+        <h3 id="organism-bubble-card-title">Bubble and founder cards</h3>
+        <p>Round-cornered cards that hold the page's own heading and words. A founder card puts a round photo (<code>slot="photo"</code>) above them.</p>
+        <div class="foundation-panel">
+<div class="organism-grid"><div class="organism-example"><h5>Bubble card</h5><pw-bubble-card><h3>Learning together</h3><p>We grow by sharing what we know.</p></pw-bubble-card></div><div class="organism-example"><h5>Founder card</h5><pw-founder-card><img slot="photo" src="./images/logos/logo-bug-light-large.svg" alt="" width="90" height="90"><h3>A member's name</h3><p>What they do</p><p>“A line in their own words.”</p></pw-founder-card></div></div>
 </div>
       </section>
       <section id="organism-feedback-form" aria-labelledby="organism-feedback-form-title">

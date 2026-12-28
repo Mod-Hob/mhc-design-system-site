@@ -64,6 +64,21 @@ const assets = {
     }
 };
 
+// A brand's own logos. The page lists them, and any variant it doesn't list keeps the artwork above:
+//   <script type="application/json" id="brand-logos">
+//     {"wordmark-light": {"src": "/static/brand/logos/wordmark-light.svg", "width": 250, "height": 43}}
+//   </script>
+// "light" is the logo for light backgrounds. With only one of the two, both use it, so two brands never mix.
+function ownLogo(variant, theme) {
+    const list = document.getElementById("brand-logos");
+    if (!list) return null;
+    try {
+        const all = JSON.parse(list.textContent) || {};
+        const own = all[`${variant}-${theme}`] || all[`${variant}-${theme === "dark" ? "light" : "dark"}`];
+        return own?.src ? { width: own.width, height: own.height, src: new URL(own.src, document.baseURI).href } : null;
+    } catch (error) { console.warn("brand-logos is not valid JSON, so the logos stay as they are.", error); return null; }
+}
+
 // brand="modhob": the cooperative's own logo. The colour artwork is for light backgrounds, the white one for dark.
 const modhob = { "horizontal": [371, 134], "semi-horizontal": [305, 133], "vertical": [164, 213] };
 
@@ -98,6 +113,8 @@ export class PWLogo extends LitElement {
         const theme = this.theme === "dark" ? "dark" : "light";
         // Stacked has only small source artwork. Never request a nonexistent SVG.
         const size = Object.hasOwn(assets[variant], requestedSize) ? requestedSize : "small";
+        const own = ownLogo(variant, theme);
+        if (own) return own;
         const [width, height] = assets[variant][size][theme];
         return { variant, size, theme, width, height,
             src: new URL(`../../../images/logos/logo-${variant}-${theme}-${size}.svg`, import.meta.url).href };
