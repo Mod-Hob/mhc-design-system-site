@@ -146,6 +146,7 @@
   <script type="module" src="./components/molecules/side-menu/side-menu.js"></script>
   <script type="module" src="./components/molecules/nav-submenu/nav-submenu.js"></script>
   <script type="module" src="./components/molecules/section-tabs/section-tabs.js"></script>
+  <script type="module" src="./components/molecules/getting-started/getting-started.js"></script>
   <script type="module" src="./components/molecules/trail/trail.js"></script>
   <script type="module" src="./components/organisms/app-nav/app-nav.js"></script>
   <script type="module" src="./components/templates/app/app.js"></script>
@@ -342,6 +343,7 @@
           <li><a href="#app-nav">App navigation</a></li>
           <li><a href="#app-nav-submenu">Submenus</a></li>
           <li><a href="#app-section-tabs">Section tabs</a></li>
+          <li><a href="#app-getting-started">Getting started</a></li>
           <li><a href="#app-trail">Trails</a></li>
           <li><a href="#app-stat-card">Stat cards</a></li>
           <li><a href="#app-notice">Notices</a></li>
@@ -1910,6 +1912,10 @@
       </section>
       <section id="app-nav-submenu" aria-labelledby="app-nav-submenu-title"><h3 id="app-nav-submenu-title">Submenus</h3>
         <div class="foundation-panel" style="min-block-size:14rem"><pw-nav-submenu id="demo-nav-submenu" label="About"></pw-nav-submenu></div>
+      </section>
+      <section id="app-getting-started" aria-labelledby="app-getting-started-title"><h3 id="app-getting-started-title">Getting started</h3>
+        <div class="foundation-panel"><pw-getting-started open style="max-width:20rem" note="Sample steps. They tick themselves off as you go." items='[{"key":"agreement","label":"Read your pod’s agreement","done":true,"href":"./#app-getting-started"},{"key":"task","label":"Create a task","href":"./#app-getting-started"},{"key":"effort","label":"Log your effort on a task"}]'></pw-getting-started></div>
+        <div class="foundation-panel"><pw-getting-started items='[{"key":"a","label":"Create a task","done":true},{"key":"b","label":"Log your effort on a task"}]'></pw-getting-started></div>
       </section>
       <section id="app-section-tabs" aria-labelledby="app-section-tabs-title"><h3 id="app-section-tabs-title">Section tabs</h3>
         <div class="foundation-panel"><pw-section-tabs id="demo-section-tabs" label="PlotWeaver pod"></pw-section-tabs></div>
