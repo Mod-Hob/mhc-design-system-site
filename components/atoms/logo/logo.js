@@ -102,15 +102,23 @@ export class PWLogo extends LitElement {
         this.width = "";
     }
     get brandName() { return this.brand === "modhob" ? "Mod Hob Cooperative" : brandName(); }
+    // theme="auto": the artwork for the page's own background, which a visitor can change (themes/theme.js).
+    get shade() { return this.theme !== "auto" ? this.theme : (document.documentElement.dataset.theme || "").startsWith("dark") ? "dark" : "light"; }
+    connectedCallback() {
+        super.connectedCallback();
+        this.watch ||= new MutationObserver(() => { if (this.theme === "auto") this.requestUpdate(); });
+        this.watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    }
+    disconnectedCallback() { super.disconnectedCallback(); this.watch?.disconnect(); }
     get asset() {
         if (this.brand === "modhob") {
             const variant = Object.hasOwn(modhob, this.variant) ? this.variant : "horizontal";
             const [width, height] = modhob[variant];
-            return { width, height, src: new URL(`../../../images/logos/mhc-logo-${variant}${this.theme === "dark" ? "-white" : ""}.svg`, import.meta.url).href };
+            return { width, height, src: new URL(`../../../images/logos/mhc-logo-${variant}${this.shade === "dark" ? "-white" : ""}.svg`, import.meta.url).href };
         }
         const variant = Object.hasOwn(assets, this.variant) ? this.variant : "wordmark";
         const requestedSize = this.size === "large" ? "large" : "small";
-        const theme = this.theme === "dark" ? "dark" : "light";
+        const theme = this.shade === "dark" ? "dark" : "light";
         // Stacked has only small source artwork. Never request a nonexistent SVG.
         const size = Object.hasOwn(assets[variant], requestedSize) ? requestedSize : "small";
         const own = ownLogo(variant, theme);

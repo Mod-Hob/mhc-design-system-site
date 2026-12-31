@@ -10,5 +10,7 @@ html:has(pw-app-template) { scroll-padding-block: 5.5rem 6rem; }
   pw-app-template { padding-inline-start: var(--app-rail-wide); }
   pw-app-template:has(pw-app-nav[narrow]) { padding-inline-start: var(--app-rail); }
 }
+pw-app-template:has(pw-app-nav[over]) { padding-inline-start: 0; padding-block-end: 0; }
 @media (max-height: 26rem) { pw-app-template { padding-block-end: 0; padding-inline-start: 0; } html:has(pw-app-template) { scroll-padding-block: 1rem; } }
 @media print { pw-app-template { padding: 0; } }
+pw-app-template:has(pw-app-nav[plain]) { --app-rail-wide: 13.75rem; }

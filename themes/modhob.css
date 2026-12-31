@@ -98,7 +98,7 @@
      Large headings keep the guide's own colours (AAA for large text is 4.5:1). */
   --color-accent: #992f0c;
   --color-accent-light: #f3d87c;
-  --gradient-accent: linear-gradient(180deg, #992f0c 0%, #7f290a 100%);
+  --gradient-accent: linear-gradient(180deg, #a1320d 0%, #8d2c0b 100%);   /* Figma #ae360e to #8d2c0b; the top darkened for 7:1 */
   --color-on-accent: #fff;
   --color-text-muted: #3f4b50;
   --color-border-subtle: #e6c98e;
@@ -120,15 +120,22 @@
   --color-header-accent: #f3d87c;
   --color-card-background: #f6f1e8;
   --color-card-border: #d89b2c;
-  --color-table-head: #164b56;
+  /* Buttons as in the internal tools' design: a gold edge, a teal gradient (top darkened from #24707f for 7:1), 44 high */
+  --color-button-edge: #d89b2c;
+  --color-button-secondary: linear-gradient(180deg, #1a5a67 0%, #164b56 100%);
+  --button-padding-block: var(--space-2);
+  --color-table-head: #1a5a67;   /* with pure white text: 7.77:1 */
   --color-on-table-head: #ffffff;
+  --color-search-field: #ffffff; /* the dashboard's search box is white, as in the design */
+  --color-search-edge: #a67722;  /* its edge, as the tracker's: 3:1 on the page */
+  --color-panel-title: #164b56;  /* panel titles in the internal tools: the brief's #1a5a67 darkened for 7:1 */
   --color-table-row-alt: #f6ecd4;
   --color-notice-background: #f8ebc8;
   --color-notice-text: #3f4b50;
   --color-notice-heading: #7f290a;
-  --color-menu-current: #164b56;
+  --color-menu-current: #1a5a67;
   --color-on-menu-current: #ffffff;
-  --color-menu-heading: #7f290a;
+  --color-menu-heading: #8d2c0b;   /* Figma #992f0c, darkened for 7:1 on the side menu */
   --color-progress-track: #d7d1c5;
   --color-progress-fill: #164b56;
 
@@ -155,6 +162,7 @@ h6 { color: var(--color-heading-6); }
    Mod Hob dark: the brand on deep navy. Fills turn light, so text on them turns dark.
    --------------------------------------------------------------------------------------------------------------- */
 :root[data-theme="dark"] {
+  --color-button-edge: var(--color-control-edge); --color-button-secondary: var(--color-secondary); --color-panel-title: var(--color-heading-1); --color-search-field: var(--color-card-background); --color-search-edge: var(--color-control-edge);
   color-scheme: dark;
   --color-gray-500: #b4c2cd;
   --color-standards-highlight: #2e2b1f;
@@ -241,6 +249,7 @@ h6 { color: var(--color-heading-6); }
    High contrast light: black on white, every text colour at least 7:1 (WCAG AAA), strong black edges.
    --------------------------------------------------------------------------------------------------------------- */
 :root[data-theme="light-hc"] {
+  --color-button-edge: var(--color-control-edge); --color-button-secondary: var(--color-secondary); --color-panel-title: var(--color-heading-1); --color-search-field: var(--color-card-background); --color-search-edge: var(--color-control-edge);
   color-scheme: light;
   --color-gray-500: #333333;
   --color-standards-highlight: #fff3c4;
@@ -319,6 +328,7 @@ h6 { color: var(--color-heading-6); }
    High contrast dark: white on black, every text colour at least 7:1 (WCAG AAA). Fills are bright with black text.
    --------------------------------------------------------------------------------------------------------------- */
 :root[data-theme="dark-hc"] {
+  --color-button-edge: var(--color-control-edge); --color-button-secondary: var(--color-secondary); --color-panel-title: var(--color-heading-1); --color-search-field: var(--color-card-background); --color-search-edge: var(--color-control-edge);
   color-scheme: dark;
   --color-gray-500: #e0e0e0;
   --color-standards-highlight: #2b2200;

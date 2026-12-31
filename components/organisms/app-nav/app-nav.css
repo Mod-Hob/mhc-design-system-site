@@ -1,37 +1,56 @@
-/* Sizes that the page also needs (--app-bar, --app-rail, --app-foot) are set in templates/app.css. */
+/* Sizes that the page also needs (--app-bar, --app-rail, --app-foot) are set in templates/app.css.
+   --app-rail-foot: room at the foot of the side rail, for a button the page pins there. */
 :host{display:block;color:var(--color-text-primary);font:var(--font-weight-medium) var(--text-regular)/1.3 var(--font-body);}
 *,*::before,*::after{box-sizing:border-box;}
 ul{margin:0;padding:0;list-style:none;}
 a{color:inherit;text-decoration:none;}
-button{margin:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;}
+button{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;}
+.row{inline-size:100%;}
 a:focus-visible,button:focus-visible{outline:2px solid var(--nav-focus,var(--color-secondary));outline-offset:-2px;}
 .sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
 .top{--nav-focus:currentColor;position:fixed;z-index:30;inset:0 0 auto;display:flex;align-items:center;gap:var(--space-3);block-size:var(--app-bar,4.5rem);padding-inline:var(--space-4);border-block-end:var(--border-width-default) solid var(--color-card-border);background:var(--color-header-background);color:var(--color-header-text);}
 .menu{display:inline-flex;align-items:center;gap:var(--space-2);min-block-size:2.75rem;min-inline-size:2.75rem;padding-inline:var(--space-2);border-radius:var(--radius-md);font:var(--font-weight-bold) var(--text-regular)/1 var(--font-label);}
 .brand{display:flex;align-items:center;min-block-size:2.75rem;min-inline-size:2.75rem;}
-.title{min-inline-size:0;color:var(--color-header-accent);font:var(--font-weight-medium) var(--text-scale-150)/1.2 var(--font-heading);}
+.title{min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--color-header-accent);font:var(--font-weight-medium) var(--text-scale-150)/1.2 var(--font-heading);}
 .actions{display:flex;align-items:center;gap:var(--space-3);margin-inline-start:auto;}
 
 /* Phones: the places along the bottom */
 .rail{position:fixed;z-index:20;inset:auto 0 0;block-size:var(--app-foot,5rem);border-block-start:var(--border-width-default) solid var(--color-card-border);background:var(--color-surface-warm);}
 .rail .places{display:flex;block-size:100%;}
 .rail .place{flex:1 1 0;min-inline-size:0;}
-.rail .place>a{display:grid;align-content:center;justify-items:center;gap:var(--space-1);block-size:100%;min-block-size:4rem;font:var(--font-weight-semibold) var(--text-small)/1.2 var(--font-label);text-align:center;}
+@media (max-width:37.49rem){.rail .place[data-menu-only]{display:none;}}
+.rail .place>:is(a,.row){display:grid;align-content:center;justify-items:center;gap:var(--space-1);block-size:100%;min-block-size:4rem;font:var(--font-weight-semibold) var(--text-small)/1.2 var(--font-label);text-align:center;}
 .rail .more,.rail .inside,.rail .extra{display:none;}
 .pill{position:relative;display:grid;place-items:center;inline-size:3.5rem;block-size:2rem;border-radius:var(--radius-full);}
-.place>a:hover .pill{background:var(--color-menu-hover,var(--color-accent-highlight));}
-.place[data-here]>a .pill{background:var(--color-menu-current);color:var(--color-on-menu-current);}
-.place[data-here]>a{font-weight:var(--font-weight-bold);}
+.place>:is(a,.row):hover .pill{background:var(--color-menu-hover,var(--color-accent-highlight));}
+.place[data-here]>:is(a,.row) .pill{background:var(--color-menu-current);color:var(--color-on-menu-current);}
+.place[data-here]>:is(a,.row){font-weight:var(--font-weight-bold);}
 .count{position:absolute;inset:-.2rem 0 auto auto;min-inline-size:1.25rem;padding:.1rem .3rem;border-radius:var(--radius-full);background:var(--color-accent);color:var(--color-on-accent);font:var(--font-weight-bold) .8125rem/1.2 var(--font-label);text-align:center;}
 
 /* Tablets and small windows: a narrow rail */
 @media (min-width:37.5rem){
   .top{padding-inline:var(--space-6);}
-  .rail{inset:var(--app-bar,4.5rem) auto 0 0;inline-size:var(--app-rail,6rem);block-size:auto;padding-block:var(--space-5);border-block-start:0;border-inline-end:var(--border-width-default) solid var(--color-card-border);overflow-y:auto;}
+  .rail{inset:var(--app-bar,4.5rem) auto var(--app-rail-lift,0px) 0;inline-size:var(--app-rail,6rem);block-size:auto;padding-block:var(--space-5);border-block-start:0;border-inline-end:var(--border-width-default) solid var(--color-card-border);overflow-y:auto;}
   .rail:dir(rtl){inset-inline:0 auto;}
+  .rail .places{margin-block-end:var(--app-rail-foot,0rem);}
   .rail .places{display:grid;gap:var(--space-3);block-size:auto;}
 }
+
+/* The setting at the foot of the menu stays in view however long the menu is. */
+.foot{padding-block:var(--space-3);border-block-start:var(--border-width-default) solid var(--color-border-subtle);background:var(--color-surface-warm);}
+.rail .foot{display:none;}
+@media (min-width:37.5rem){
+  .rail:has(.foot){display:flex;flex-direction:column;padding-block-end:0;scroll-padding-block-end:calc(7rem + var(--app-rail-foot,0rem));}
+  .rail:has(.foot)>*{flex:none;}
+  .rail:has(.foot) .places{margin-block-end:0;}
+  .rail .foot{display:block;position:sticky;inset-block-end:0;margin-block-start:auto;padding-block-end:calc(var(--space-3) + var(--app-rail-foot,0rem));}
+  .foot-short button{display:grid;justify-items:center;gap:var(--space-1);inline-size:100%;min-block-size:3.5rem;font:var(--font-weight-semibold) var(--text-small)/1.2 var(--font-label);}
+  .foot-short button:hover .pill{background:var(--color-menu-hover,var(--color-accent-highlight));}
+}
+.sheet:has(.foot){grid-template-rows:auto 1fr auto;padding-block-end:0;}
+.sheet .foot{position:sticky;inset-block-end:0;}
+dialog:has(.foot){scroll-padding-block-end:7rem;}
 
 /* Large windows: the wide rail, with the pages inside each place */
 .inside[hidden]{display:none!important;}
@@ -42,11 +61,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--nav-focus,var(--col
   :host(:not([narrow])) .rail .more{display:grid;}
   :host(:not([narrow])) .rail .inside{display:grid;}
   :host(:not([narrow])) .rail .place{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;}
-  :host(:not([narrow])) .rail .place>a{grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr) auto;justify-items:start;align-items:center;gap:var(--space-3);block-size:auto;min-block-size:3rem;padding-inline:var(--space-4);border-radius:var(--radius-full);font:var(--font-weight-semibold) var(--text-regular)/1.3 var(--font-body);text-align:start;}
-  :host(:not([narrow])) .rail .place[data-here]>a{background:var(--color-menu-current);color:var(--color-on-menu-current);}
+  :host(:not([narrow])) .rail .place>:is(a,.row){grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr) auto;justify-items:start;align-items:center;gap:var(--space-3);block-size:auto;min-block-size:3rem;padding-inline:var(--space-4);border-radius:var(--radius-full);font:var(--font-weight-semibold) var(--text-regular)/1.3 var(--font-body);text-align:start;}
+  :host(:not([narrow])) .rail .place[data-here]>:is(a,.row){background:var(--color-menu-current);color:var(--color-on-menu-current);}
   :host(:not([narrow])) .rail .pill{display:contents;}
   :host(:not([narrow])) .rail .count{position:static;order:3;}
 }
+
+:host([over]) .rail{display:none;}
 
 /* The full menu, over the page */
 dialog{position:fixed;inset:0 auto 0 0;inline-size:min(22.5rem,calc(100vw - 3rem));max-inline-size:none;block-size:100dvh;max-block-size:none;margin:0;padding:0;border:0;border-inline-end:var(--border-width-default) solid var(--color-card-border);background:var(--color-surface-warm);color:inherit;overflow-y:auto;overscroll-behavior:contain;}
@@ -56,28 +77,58 @@ dialog::backdrop{background:rgb(var(--rgb-black) / 50%);}
 .close{display:inline-flex;align-items:center;gap:var(--space-2);justify-self:start;min-block-size:2.75rem;padding-inline:var(--space-3);border-radius:var(--radius-md);font:var(--font-weight-bold) var(--text-regular)/1 var(--font-label);}
 dialog .places{display:grid;gap:var(--space-1);}
 dialog .place{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;}
-dialog .place>a{display:grid;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-block-size:3.5rem;padding-inline:var(--space-4);border-radius:var(--radius-full);font-weight:var(--font-weight-semibold);}
-dialog .place[data-here]>a{background:var(--color-menu-current);color:var(--color-on-menu-current);}
+dialog .place>:is(a,.row){display:grid;grid-auto-flow:column;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:var(--space-3);min-block-size:3.5rem;padding-inline:var(--space-4);border-radius:var(--radius-full);font-weight:var(--font-weight-semibold);}
+dialog .place[data-here]>:is(a,.row){background:var(--color-menu-current);color:var(--color-on-menu-current);}
 dialog .pill{display:contents;}
 dialog .count{position:static;order:3;}
-.place>a:hover .name,.inside a:hover,.extra a:hover,.menu:hover,.close:hover{text-decoration:underline;}
+.place>:is(a,.row):hover .name,.inside a:hover,.extra a:hover,.menu:hover,.close:hover{text-decoration:underline;}
 
 /* Shared by the wide rail and the full menu */
 .more{display:grid;place-items:center;inline-size:2.75rem;block-size:2.75rem;border-radius:var(--radius-full);}
 .more:hover,.inside a:hover,.extra a:hover{background:var(--color-menu-hover,var(--color-accent-highlight));}
 .more pw-icon{transition:rotate .15s ease;}
-.more[aria-expanded="true"] pw-icon{rotate:180deg;}
+.more:is([aria-expanded="true"],[data-open]) pw-icon{rotate:180deg;}
 .inside{display:grid;grid-column:1/-1;gap:var(--space-0-5);margin:var(--space-1) 0 var(--space-2) var(--space-8);padding-inline-start:var(--space-2);border-inline-start:var(--border-width-default) solid var(--color-card-border);}
 .inside a,.extra a{display:flex;align-items:center;gap:var(--space-1);min-block-size:2.75rem;padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);}
 .inside a[aria-current],.extra a[aria-current]{background:var(--color-accent-highlight);font-weight:var(--font-weight-bold);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em;}
 .extra{display:grid;gap:var(--space-0-5);margin-block-start:var(--space-4);padding-block-start:var(--space-4);border-block-start:var(--border-width-default) solid var(--color-border-subtle);}
 
+/* grouped: the internal tools' "Menu with icons". The place you're in is one dark pill, arrow included. Its pages hang
+   from a thin line under the icon, and the page you're on has its own light colour (--color-menu-page). The full menu
+   looks the same, with taller links for fingers. */
+:host([grouped]) dialog .place>:is(a,.row){grid-column:1/-1;grid-row:1;min-block-size:3rem;padding-inline-end:3.25rem;font:var(--font-weight-semibold) var(--text-regular)/1.3 var(--font-label);}
+:host([grouped]) .place[data-here]>:is(a,.row){--nav-focus:var(--color-on-menu-current);}
+:host([grouped]) .place[data-here]>:is(a,.row) .count{box-shadow:0 0 0 1.5px var(--color-on-menu-current);} /* the dark count stands out from the dark pill */
+:host([grouped]) dialog .row{text-align:start;}
+:host([grouped]) .row + .more{pointer-events:none;} /* the arrow is a picture on the row, which is the button */
+:host([grouped]) dialog .more{grid-column:2;grid-row:1;position:relative;}
+:host([grouped]) dialog .place[data-here]>.more{color:var(--color-on-menu-current);--nav-focus:currentColor;}
+:host([grouped]) dialog .place[data-here]>.more:hover{background:none;}
+:host([grouped]) dialog .inside{gap:0;margin-block:0 var(--space-2);margin-inline:1.75rem 0;padding-inline-start:.8125rem;}
+:host([grouped]) dialog .inside a{padding:var(--space-1) .625rem;font:var(--font-weight-medium) var(--text-regular)/1.3 var(--font-label);}
+:host([grouped]) dialog .inside a[aria-current]{background:var(--color-menu-page,var(--color-accent-highlight));color:var(--color-on-menu-page,inherit);font-weight:var(--font-weight-bold);text-decoration:none;}
+@media (min-width:75rem){
+  :host([grouped]:not([narrow])) .rail{padding:.875rem .625rem;}
+  :host([grouped]:not([narrow])) .rail:has(.foot){padding-block-end:0;}
+  :host([grouped]:not([narrow])) .rail .places{gap:0;}
+  :host([grouped]:not([narrow])) .rail .place>:is(a,.row){grid-column:1/-1;grid-row:1;min-block-size:2.875rem;padding-inline:.75rem 3.25rem;font:var(--font-weight-semibold) var(--text-regular)/1.3 var(--font-label);}
+  :host([grouped]:not([narrow])) .rail .more{grid-column:2;grid-row:1;position:relative;}
+  :host([grouped]:not([narrow])) .rail .place[data-here]>.more{color:var(--color-on-menu-current);--nav-focus:currentColor;}
+  :host([grouped]:not([narrow])) .rail .place[data-here]>.more:hover{background:none;}
+  :host([grouped]:not([narrow])) .rail .inside{gap:0;margin-block:0 var(--space-0-5);margin-inline:1.5rem 0;padding-inline-start:.8125rem;}
+  :host([grouped]:not([narrow])) .rail .inside a{min-block-size:2.25rem;padding:var(--space-1) .625rem;font:var(--font-weight-medium) var(--text-regular)/1.3 var(--font-label);}
+  :host([grouped]:not([narrow])) .rail .inside a[aria-current]{background:var(--color-menu-page,var(--color-accent-highlight));color:var(--color-on-menu-page,inherit);font-weight:var(--font-weight-bold);text-decoration:none;}
+}
+
 /* Very short windows (a phone on its side, or 400% zoom): nothing stays pinned over the page. The Menu button has it all. */
 @media (max-width:37.49rem){.menu-word{display:none;}}
+/* The narrowest phones: the page's own heading says where you are, and five long names still fit side by side. */
+@media (max-width:29.99rem){.title{font-size:var(--text-large);}}
+@media (max-width:22.49rem){slot[name="title"],::slotted([slot="title"]){display:none!important;}.rail .place>:is(a,.row){font-size:.75rem;}}
 @media (max-height:26rem){
   .top{position:absolute;}
   .rail{display:none;}
 }
 @media (prefers-reduced-motion:reduce){.more pw-icon{transition:none;}}
-@media (forced-colors:active){.place[data-here]>a{outline:2px solid Highlight;outline-offset:-4px;}}
+@media (forced-colors:active){.inside a[aria-current]{outline:2px solid Highlight;outline-offset:-4px;}.place[data-here]>:is(a,.row){outline:2px solid Highlight;outline-offset:-4px;}}
 @media print{.top,.rail{display:none;}}

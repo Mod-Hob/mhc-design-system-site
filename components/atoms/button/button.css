@@ -11,13 +11,13 @@
 /* One flex item for all the words, so screen-reader-only text inside a button doesn't add a gap and push the label off centre. */
 .button__label { min-inline-size: 0; }
 .button.icon-only { min-inline-size: var(--size-target-min); }
-.button.large { gap: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-button); }
+.button.large { gap: var(--space-2); padding: var(--button-padding-block, var(--space-3)) var(--space-4); border-radius: var(--radius-md); font-size: var(--text-button); }
 .button.small { gap: var(--space-1-5); padding: var(--space-1-5) var(--space-3); border-radius: var(--radius-md); font-size: var(--text-button-medium); }
-.button.primary { border-color: var(--color-control-edge); color: var(--color-on-button-primary, var(--color-on-accent)); background: var(--color-button-primary, var(--gradient-accent)); }
+.button.primary { border-color: var(--color-button-edge, var(--color-control-edge)); color: var(--color-on-button-primary, var(--color-on-accent)); background: var(--color-button-primary, var(--gradient-accent)); }
 .button.primary:is(:hover,[data-state="hover"]):not(:disabled,.disabled) { box-shadow: var(--shadow-inset-hover); }
 .button.primary:is(:active,[data-state="pressed"]):not(:disabled,.disabled) { color: var(--color-on-accent); background: var(--color-accent); box-shadow: var(--shadow-inset-pressed); }
 .button.primary:is(:disabled,.disabled) { border-color: var(--color-border-subtle); color: var(--color-text-muted); background: var(--color-surface-warm); }
-.button.secondary { color: var(--color-on-secondary); background: var(--color-secondary); }
+.button.secondary { border-color: var(--color-button-edge, transparent); color: var(--color-on-secondary); background: var(--color-button-secondary, var(--color-secondary)); }
 .button.secondary.small { border-color: var(--color-field-dark); }
 .button.secondary:is(:hover,[data-state="hover"]):not(:disabled,.disabled) { border-color: var(--color-accent-highlight); background: var(--gradient-secondary); box-shadow: var(--shadow-inset-pressed); }
 .button.secondary:is(:active,[data-state="pressed"]):not(:disabled,.disabled) { background: var(--color-secondary-pressed); color:var(--color-text-primary); border-color: transparent; box-shadow: var(--shadow-inset-pressed); }
