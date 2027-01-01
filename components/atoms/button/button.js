@@ -22,9 +22,18 @@ export class PWButton extends LitElement {
         if (this.disabled) { event.preventDefault(); event.stopImmediatePropagation(); return; }
         if (this.href === null && !event.defaultPrevented) {
             const form = this.closest("form") || (this.getAttribute("form") && this.ownerDocument.getElementById(this.getAttribute("form")));
-            if (this.type === "submit") form?.requestSubmit();
+            if (this.type === "submit" && form) this.submit(form);
             if (this.type === "reset") form?.reset();
         }
+    }
+    /** Sends the form. With a name, its value goes along, as with a native button: "Approve" and "Send back" in one form. */
+    submit(form) {
+        const name = this.getAttribute("name");
+        if (!name) { form.requestSubmit(); return; }
+        const button = this.ownerDocument.createElement("button");
+        button.type = "submit"; button.name = name; button.value = this.getAttribute("value") ?? ""; button.hidden = true;
+        form.append(button);
+        try { form.requestSubmit(button); } finally { button.remove(); }
     }
     focus(options) { this.renderRoot.querySelector(".button")?.focus(options); }
     iconMask(url) {
