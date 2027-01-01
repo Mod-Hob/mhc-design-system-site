@@ -6,6 +6,9 @@
 // for one it doesn't have gets the nearest: contrast matters more than light or dark. The site's usual colours are "light".
 // Apps that should always look alike, such as the workspace and the EP tracker, share the choice: put data-shared on this script
 // in each. It is then kept in a cookie, which apps on one host share. For apps on subdomains, name the parent: data-shared="modhob.ca".
+// A site that should only change when a visitor asks names its usual version: data-default="light". "Match my device" is then a
+// choice like any other, except for devices that ask for more contrast, which are still followed.
+// Any <button data-mh-theme="dark"> turns the dark version on and off, and says which with aria-pressed.
 // Any <select data-mh-theme> on the page chooses the theme, with nothing else to load.
 (function () {
   var KEY = "mh-theme";
@@ -17,6 +20,7 @@
     ["dark-hc", "High contrast dark"],
   ];
   var shared = document.currentScript ? document.currentScript.getAttribute("data-shared") : null;
+  var usual = document.currentScript ? document.currentScript.getAttribute("data-default") : null;
   var named = document.currentScript && document.currentScript.getAttribute("data-versions");
   var has = named === null || named === undefined ? null : ("light " + named).split(/\s+/);
   var NEAREST = {"dark": ["dark", "light"], "light-hc": ["light-hc", "dark-hc", "light"], "dark-hc": ["dark-hc", "light-hc", "dark", "light"], "light": ["light"]};
@@ -36,7 +40,7 @@
     var saved = cookie();
     if (saved) return saved;
     try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked: fall back to system */ }
-    return valid(saved) ? saved : "system";
+    return valid(saved) ? saved : valid(usual) && !more.matches ? usual : "system";
   }
   function resolve(choice) {
     var wanted = choice !== "system" ? choice : (dark.matches ? "dark" : "light") + (more.matches ? "-hc" : "");
@@ -53,7 +57,7 @@
     try { localStorage.setItem(KEY, choice); } catch (e) { /* not saved, still applied for this page */ }
     apply();
   }
-  function onSystemChange() { if (get() === "system") apply(); }
+  function onSystemChange() { apply(); }
   [dark, more].forEach(function (mq) {
     if (mq.addEventListener) mq.addEventListener("change", onSystemChange); else mq.addListener(onSystemChange);
   });
@@ -67,6 +71,12 @@
   }
 
   function choosers() {
+    document.querySelectorAll('button[data-mh-theme="dark"]').forEach(function (button) {
+      function show() { button.setAttribute("aria-pressed", String(resolve(get()).indexOf("dark") === 0)); }
+      show();
+      button.addEventListener("click", function () { set(button.getAttribute("aria-pressed") === "true" ? "light" : "dark"); });
+      document.addEventListener("mh-theme-change", show);
+    });
     document.querySelectorAll("select[data-mh-theme]").forEach(function (box) {
       var offered = Array.prototype.some.call(box.options, function (o) { return o.value === get(); });
       box.value = offered ? get() : "system";

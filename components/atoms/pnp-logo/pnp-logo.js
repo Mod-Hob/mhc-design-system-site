@@ -32,12 +32,20 @@ export class PWPnpLogo extends LitElement {
         this.alt = null;
         this.width = "";
     }
+    // theme="auto": the artwork for the page's own background, which a visitor can change (themes/theme.js).
+    get shade() { return this.theme !== "auto" ? this.theme : (document.documentElement.dataset.theme || "").startsWith("dark") ? "dark" : "light"; }
+    connectedCallback() {
+        super.connectedCallback();
+        this.watch ||= new MutationObserver(() => { if (this.theme === "auto") this.requestUpdate(); });
+        this.watch.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    }
+    disconnectedCallback() { super.disconnectedCallback(); this.watch?.disconnect(); }
     get asset() {
         const variant = Object.hasOwn(assets, this.variant) ? this.variant : "regular";
         const entry = assets[variant];
         const requestedSize = this.size === "small" ? "small" : "large";
         const size = Object.hasOwn(entry.sizes, requestedSize) ? requestedSize : "large";
-        const theme = this.theme === "dark" ? "dark" : "light";
+        const theme = this.shade === "dark" ? "dark" : "light";
         const [width, height] = entry.sizes[size][theme];
         return {
             variant, size, theme, width, height, label: entry.label,

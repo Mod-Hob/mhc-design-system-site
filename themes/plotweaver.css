@@ -79,4 +79,85 @@
   --color-label-finished: #a3c873;   /* AAA with the dark label text; the status colour itself is unchanged */
   --color-label-cancelled: #96300d;
   --color-status-loading: #5f480c;
+
+  /* Printed things keep their printed colours in every version: Story Element cards and the Whiteboard's paper. */
+  --color-print-ink: #382e07;
+  --color-print-paper: #edeadf;
+  --color-print-sheet: #f7f5f0;
+  --color-print-white: #fff;
+  --color-print-quiet: #564c38;
+  --color-print-line: #d4cfbe;
+}
+
+/* Dark version, made only from the colours above (Matt, 1 Jan 2027). Pages are the wood's dark wash (#140c08), raised
+   surfaces the wood (#3b2a20), and bars and panels the step halfway between them (#281b14). Words are the page cream,
+   links and headings the light rose, buttons the same gold and wine. All text is 7:1 or better (scripts/qa-contrast.mjs). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-white: #3b2a20;
+  --color-white-50: rgb(59 42 32 / 50%);
+  --color-white-panel: #3b2a20;
+  --color-gray-500: #d4cfbe;
+  --color-standards-background: #281b14;
+  --color-standards-warm-white: #3b2a20;
+  --color-standards-near-white: #3b2a20;
+  --color-standards-warm-gray: #140c08;
+  --color-standards-screen-black: #edeadf;
+  --color-standards-muted-text: #d4cfbe;
+  --color-standards-highlight: #382e07;
+  --color-border-subtle: #564c38;
+  --color-border-tabs: #807660;
+  --color-filter-border: rgb(237 234 223 / 40%);
+  --color-slider-dot: rgb(237 234 223 / 40%);
+  --color-surface-disabled: #281b14;
+  --color-progress-track: #564c38;
+  --color-table-row-alt: #281b14;
+
+  --color-text-primary: #edeadf;
+  --color-text-on-dark: #edeadf;
+  --color-text-muted: #d4cfbe;
+  --color-text-standards: #d4cfbe;
+  --color-text-standards-strong: #d4cfbe;
+  --color-text-hint: #d4cfbe;
+  --color-text-placeholder: #d4cfbe;
+  --color-quote-ink: #edeadf;
+  --color-error: #f8a9a9;
+  --color-status-unread: #f8a9a9;
+  --color-success: #a3c873;
+  --color-text-success-strong: #a3c873;
+  --color-status-loading: #e9cf72;
+
+  --color-secondary: #e0b5bb;
+  --color-secondary-700: #e0b5bb;
+  --color-text-secondary-strong: #e0b5bb;
+  --color-breadcrumb-active: #e0b5bb;
+  --color-on-secondary: #3b121d;
+  --color-secondary-pressed: #382e07;
+  --color-secondary-disabled: #564c38;
+  --color-button-secondary: #823148;         /* the wine rose button, with a light rose edge so it stands out */
+  --color-on-button-secondary: #f7f5f0;
+  --color-button-secondary-edge: #e0b5bb;
+  --color-side-panel: #823148;               /* large wine rose panels, such as Story Elements in play */
+  --color-on-side-panel: #f7f5f0;
+
+  --color-chip-chosen: #382e07;              /* a chosen filter or drawing tool */
+  --color-chip-chosen-edge: #e5b80b;
+  --color-arrow-ink: #382e07;                /* next and previous arrows, which are gold */
+
+  --color-on-accent: #382e07;
+  --color-on-chosen: #382e07;
+  --color-on-word-pill: #382e07;
+  --color-label-ink: #382e07;
+  --color-label-cancelled-ink: #fff;
+  --color-dark-panel: #382e07;
+  --color-heading-on-dark: #e9cf72;
+  --color-header-background: #140c08;
+  --color-control-edge: #e5b80b;
+  --color-focus: #f7deb0;
+  --focus-ring: 0 0 0 0.1875rem #f7deb0;
+  --color-backdrop: #140c08;                 /* behind a dialog */
+  --rgb-ink: 0 0 0;                          /* shadows */
+  --gradient-word-pill-theme: linear-gradient(180deg, #f7deb0 0%, #fff 50%, #f7deb0 98%);
+  --logo-on-light: none;
+  --logo-on-dark: block;
 }
